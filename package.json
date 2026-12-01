@@ -8,7 +8,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "fmt": "oxfmt",
-    "lint": "oxlint"
+    "lint": "oxlint",
+    "pw": "playwright"
   },
   "dependencies": {
     "@astrojs/alpinejs": "^1.0.0",
@@ -20,6 +21,8 @@
     "astro": "^7.4.13"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0"
   },
