@@ -7,11 +7,11 @@ import { Check } from "@lucide/astro";
 <div
   x-data
   x-checkbox="{
-	id: $id('checkbox'),
-	name: 'checkbox',
-	disabled: false,
-	value: 'on',
-	readOnly: false,
+    id: $id('checkbox'),
+    name: 'checkbox',
+    disabled: false,
+    value: 'on',
+    readOnly: false,
   }"
 >
   <form @change="(e) => console.log(e.currentTarget)">
