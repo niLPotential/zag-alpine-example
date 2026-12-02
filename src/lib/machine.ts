@@ -42,6 +42,7 @@ export function useMachine<T extends MachineSchema>(
 ): { service: Service<T>; init: VoidFunction; destroy: VoidFunction } {
   const bindable = useBindable(Alpine);
   const track = useTrack(Alpine);
+  const effectSync = useEffectSync(Alpine);
 
   const scopeRef = Alpine.reactive({ value: {} as Scope });
   Alpine.effect(() => {
@@ -303,15 +304,15 @@ export function useMachine<T extends MachineSchema>(
 
   const send = (event: any) => {
     const key = event.replaces;
-    if (!key) return transition(event);
+    if (!key) return processEvent(event);
     const token = replaceTracker.claim(key);
     queueMicrotask(() => {
       if (replaceTracker.isReplaced(key, token)) return;
-      transition(event);
+      processEvent(event);
     });
   };
 
-  const transition = (event: any) => {
+  const processEvent = (event: any) => {
     if (status !== MachineStatus.Started) return;
 
     previousEvent = currentEvent;
@@ -345,7 +346,7 @@ export function useMachine<T extends MachineSchema>(
 
   machine.watch?.(getParams());
 
-  notify = useEffectSync(reconcileEffects);
+  notify = effectSync(reconcileEffects);
 
   return {
     service: {
@@ -362,11 +363,13 @@ export function useMachine<T extends MachineSchema>(
       getStatus: () => status,
     },
     init() {
-      const started = status === MachineStatus.Started;
-      status = MachineStatus.Started;
-      debug(started ? "rehydrating..." : "initializing...");
+      queueMicrotask(() => {
+        const started = status === MachineStatus.Started;
+        status = MachineStatus.Started;
+        debug(started ? "rehydrating..." : "initializing...");
 
-      state.invoke(state.initial, INIT_STATE);
+        state.invoke(state.initial, INIT_STATE);
+      });
     },
     destroy() {
       status = MachineStatus.Stopped;

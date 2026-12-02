@@ -7,23 +7,27 @@ export function useBindable(Alpine: Alpine) {
     const initial = props().value ?? props().defaultValue;
     const eq = props().isEqual ?? Object.is;
 
+    const v = Alpine.reactive({ value: initial });
+
     const controlled = () => props().value !== undefined;
 
-    const valueRef = Alpine.reactive({ value: controlled() ? props().value : initial });
+    const valueRef = {
+      value: controlled() ? props().value : v.value,
+    };
 
     return {
       initial,
       ref: valueRef,
       get(): T {
-        return (controlled() ? props().value : valueRef.value) as T;
+        return (controlled() ? props().value : v.value) as T;
       },
       set(val: T | ((prev: T) => T)) {
-        const prev = controlled() ? props().value : valueRef.value;
+        const prev = controlled() ? props().value : v.value;
         const next = isFunction(val) ? val(prev as T) : val;
         if (props().debug) {
           console.log(`[bindable > ${props().debug}] setValue`, { next, prev });
         }
-        if (!controlled()) valueRef.value = next;
+        if (!controlled()) v.value = next;
         if (!eq(next, prev)) {
           props().onChange?.(next, prev);
         }
@@ -38,7 +42,7 @@ export function useBindable(Alpine: Alpine) {
   }
 
   bindable.cleanup = (fn: VoidFunction) => {
-    fn;
+    fn();
   };
 
   bindable.ref = <T>(defaultValue: T) => {

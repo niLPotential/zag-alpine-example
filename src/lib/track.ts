@@ -1,4 +1,4 @@
-import { isEqual, noop } from "@zag-js/utils";
+import { isEqual } from "@zag-js/utils";
 import type { Alpine } from "alpinejs";
 
 export function useTrack(Alpine: Alpine) {
@@ -21,6 +21,15 @@ export function useTrack(Alpine: Alpine) {
   };
 }
 
-export function useEffectSync(reconcile: VoidFunction): VoidFunction {
-  return noop;
+export function useEffectSync(Alpine: Alpine) {
+  return function (reconcile: VoidFunction): VoidFunction {
+    const version = Alpine.reactive({ value: 0 });
+    Alpine.effect(() => {
+      version.value;
+      reconcile();
+    });
+    return () => {
+      version.value++;
+    };
+  };
 }
