@@ -3,7 +3,7 @@ import { createNormalizer } from "@zag-js/types";
 const propMap: Record<string, string> = {
   onFocus: "onFocusin",
   onBlur: "onFocusout",
-  onChnge: "onInput",
+  onChange: "onInput",
   onDoubleClick: "onDblclick",
   htmlFor: "for",
   className: "class",
