@@ -1,0 +1,77 @@
+---
+import { Check, Minus } from "@lucide/astro";
+
+import "~/styles/checkbox.css"
+import "~/styles/global.css"
+import "~/styles/playground.css"
+---
+
+<script src="~/scripts/checkbox.ts"></script>
+<script src="~/scripts/data-ready.ts"></script>
+
+<div class="pg">
+  <div class="pg-body" x-data="{toppings: ['Cheese', 'Mushrooms', 'Olives'], selected: ['Cheese']}">
+    <main
+      class="checkbox"
+      x-checkbox="{
+		id: $id('checkbox'),
+		name: 'all',
+		get checked() {
+		  return selected.length === 0
+			? false
+			: selected.length === toppings.length
+			  ? true
+			  : 'indeterminate';
+		},
+		onCheckedChange({ checked }) {
+		  selected = checked === true ? toppings : [];
+		}
+	  }"
+    >
+      <label x-checkbox:root>
+        <div x-checkbox:control>
+          <span x-checkbox:indicator>
+            <template x-if="$checkbox().indeterminate">
+              <Minus />
+            </template>
+            <template x-if="! $checkbox().indeterminate">
+              <Check />
+            </template>
+          </span>
+        </div>
+        <span x-checkbox:label>All toppings</span>
+        <input x-checkbox:hidden-input data-testid="hidden-input" />
+      </label>
+
+      <div class="checkbox-children">
+        <template x-for="topping in toppings" :key="topping">
+          <label
+            x-checkbox="{
+			  id: $id('checkbox'),
+			  checked: selected.includes(topping),
+			  onCheckedChange({ checked }) {
+				selected = checked
+				  ? [...selected, topping]
+				  : selected.filter((item) => item !== topping);
+			  },
+			}"
+            x-checkbox:root
+          >
+            <div x-checkbox:control>
+              <span x-checkbox:indicator>
+                <template x-if="$checkbox().indeterminate">
+                  <Minus />
+                </template>
+                <template x-if="! $checkbox().indeterminate">
+                  <Check />
+                </template>
+              </span>
+            </div>
+            <span x-checkbox:label x-text="topping"></span>
+            <input x-checkbox:hidden-input />
+          </label>
+        </template>
+      </div>
+    </main>
+  </div>
+</div>
