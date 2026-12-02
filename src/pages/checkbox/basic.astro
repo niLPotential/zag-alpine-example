@@ -3,40 +3,43 @@ import { Check } from "@lucide/astro";
 ---
 
 <script src="~/scripts/checkbox.ts"></script>
+<script src="~/scripts/data-ready.ts"></script>
 
-<div
-  x-data
-  x-checkbox="{
-    id: $id('checkbox'),
-    name: 'checkbox',
-    disabled: false,
-    value: 'on',
-    readOnly: false,
-  }"
->
-  <form @change="(e) => console.log(e.currentTarget)">
-    <label x-checkbox:root>
-      <div x-checkbox:control>
-        <span x-checkbox:indicator>
-          <Check />
-        </span>
+<main>
+  <div
+    x-data
+    x-checkbox="{
+      id: $id('checkbox'),
+      name: 'checkbox',
+      disabled: false,
+      value: 'on',
+      readOnly: false,
+    }"
+  >
+    <form @change="(e) => console.log(e.currentTarget)">
+      <label x-checkbox:root>
+        <div x-checkbox:control>
+          <span x-checkbox:indicator>
+            <Check />
+          </span>
+        </div>
+        <span x-checkbox:label>Accept terms and conditions</span>
+        <input x-checkbox:hidden-input data-testid="hidden-input" />
+      </label>
+
+      <div>
+        <button type="button" :disabled="$checkbox().checked" @click="$checkbox().setChecked(true)">
+          Check
+        </button>
+        <button
+          type-="button"
+          :disabled="! $checkbox().checked"
+          @click="$checkbox().setChecked(false)"
+        >
+          Uncheck
+        </button>
+        <button type="reset">Reset From</button>
       </div>
-      <span x-checkbox:label>Accept terms and conditions</span>
-      <input x-checkbox:hidden-input data-testid="hidden-input" />
-    </label>
-
-    <div>
-      <button type="button" :disabled="$checkbox().checked" @click="$checkbox().setChecked(true)">
-        Check
-      </button>
-      <button
-        type-="button"
-        :disabled="! $checkbox().checked"
-        @click="$checkbox().setChecked(false)"
-      >
-        Uncheck
-      </button>
-      <button type="reset">Reset From</button>
-    </div>
-  </form>
-</div>
+    </form>
+  </div>
+</main>

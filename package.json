@@ -24,6 +24,7 @@
     "astro": "^7.4.13"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.11",
     "oxfmt": "^0.80.0",
