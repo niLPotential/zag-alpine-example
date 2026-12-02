@@ -53,7 +53,7 @@ export function useZagPlugin<T extends MachineSchema>(
           .map((v) => v.at(0)?.toUpperCase() + v.substring(1).toLowerCase())
           .join("")}Props`;
 
-        const evaluateProps = evaluateLater(expression ?? "{}");
+        const evaluateProps = evaluateLater(expression || "{}");
         const propsRef = Alpine.reactive({ value: {} as Record<string, any> });
         effect(() => {
           evaluateProps((props) => {
