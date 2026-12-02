@@ -1,19 +1,21 @@
 ---
 import { Check } from "@lucide/astro";
+
+import Controls from "~/components/Controls.astro";
+import { checkboxControls, getControlDefaults } from "~/shared";
 ---
 
 <script src="~/scripts/checkbox.ts"></script>
 <script src="~/scripts/data-ready.ts"></script>
 
-<main>
+<main x-data={JSON.stringify(getControlDefaults(checkboxControls))}>
   <div
-    x-data
     x-checkbox="{
       id: $id('checkbox'),
-      name: 'checkbox',
-      disabled: false,
-      value: 'on',
-      readOnly: false,
+      name,
+      disabled,
+      value,
+      readOnly,
     }"
   >
     <form @change="(e) => console.log(e.currentTarget)">
@@ -42,4 +44,6 @@ import { Check } from "@lucide/astro";
       </div>
     </form>
   </div>
+
+  <Controls config={checkboxControls} />
 </main>

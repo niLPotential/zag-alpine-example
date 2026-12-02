@@ -1,0 +1,61 @@
+---
+const { config } = Astro.props;
+
+const isBoolean = (control) => control?.type === "boolean";
+
+const keys = Object.keys(config).sort(
+  (a, b) => Number(isBoolean(config[a])) - Number(isBoolean(config[b])),
+);
+---
+
+<div>
+  {keys.map((key) => {
+    const { type, label = key, options, placeholder, min, max } = config[key];
+    switch (type) {
+      case "boolean":
+        return (
+          <div>
+            <input data-testid={key} id={label} type="checkbox" x-model={key} />
+            <label for={label}>{label}</label>
+          </div>
+        );
+      case "string":
+        return (
+          <div>
+            <label for={label}>{label}</label>
+            <input
+              data-testid={key}
+              id={label}
+              type="text"
+              placeholder={placeholder}
+              x-model={key}
+            />
+          </div>
+        );
+      case "select":
+        return (
+          <div>
+            <label for={label}>{label}</label>
+            <select data-testid={key} id={label} x-model={key}>
+              <option>-----</option>
+              {options.map((option: string) => (
+                <option value={option}>{option}</option>
+              ))}
+            </select>
+          </div>
+        );
+      case "number":
+        return (
+          <div>
+            <label for={label}>{label}</label>
+            <input data-testid={key} id={label} type="number" min={min} max={max} x-model={key} />
+          </div>
+        );
+      case "date":
+        <div>
+          <label for={label}>{label}</label>
+          <input data-testid={key} id={label} type="date" placeholder={placeholder} x-model={key} />
+        </div>;
+    }
+  })}
+</div>
