@@ -3,47 +3,60 @@ import { Check } from "@lucide/astro";
 
 import Controls from "~/components/Controls.astro";
 import { checkboxControls, getControlDefaults } from "~/shared";
+
+import "~/styles/checkbox.css";
+import "~/styles/global.css";
+import "~/styles/playground.css";
 ---
 
 <script src="~/scripts/checkbox.ts"></script>
 <script src="~/scripts/data-ready.ts"></script>
 
-<div x-data={JSON.stringify(getControlDefaults(checkboxControls))}>
-  <main
-    x-checkbox="{
-      id: $id('checkbox'),
-      name,
-      disabled,
-      value,
-      readOnly,
-    }"
-  >
-    <form @change="(e) => console.log(e.currentTarget)">
-      <label x-checkbox:root>
-        <div x-checkbox:control>
-          <span x-checkbox:indicator>
-            <Check />
-          </span>
+<div class="pg">
+  <div class="pg-body" x-data={JSON.stringify(getControlDefaults(checkboxControls))}>
+    <main
+      class="checkbox"
+      x-checkbox="{
+        id: $id('checkbox'),
+        name,
+        disabled,
+        value,
+        readOnly,
+      }"
+    >
+      <form class="vstack gap-4">
+        <label x-checkbox:root>
+          <div x-checkbox:control>
+            <span x-checkbox:indicator>
+              <Check />
+            </span>
+          </div>
+          <span x-checkbox:label>Accept terms and conditions</span>
+          <input x-checkbox:hidden-input data-testid="hidden-input" />
+        </label>
+
+        <div class="hstack">
+          <button
+            type="button"
+            :disabled="$checkbox().checked"
+            @click="$checkbox().setChecked(true)"
+          >
+            Check
+          </button>
+          <button
+            type-="button"
+            :disabled="! $checkbox().checked"
+            @click="$checkbox().setChecked(false)"
+          >
+            Uncheck
+          </button>
+          <button type="reset">Reset Form</button>
         </div>
-        <span x-checkbox:label>Accept terms and conditions</span>
-        <input x-checkbox:hidden-input data-testid="hidden-input" />
-      </label>
+      </form>
+    </main>
 
-      <div>
-        <button type="button" :disabled="$checkbox().checked" @click="$checkbox().setChecked(true)">
-          Check
-        </button>
-        <button
-          type-="button"
-          :disabled="! $checkbox().checked"
-          @click="$checkbox().setChecked(false)"
-        >
-          Uncheck
-        </button>
-        <button type="reset">Reset From</button>
-      </div>
-    </form>
-  </main>
-
-  <Controls config={checkboxControls} />
+    <div class="toolbar">
+      <Controls config={checkboxControls} />
+    </div>
+  </div>
 </div>

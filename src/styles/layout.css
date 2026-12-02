@@ -1,0 +1,289 @@
+:root {
+  --ring-color: var(--z-accent);
+}
+
+body {
+  position: relative;
+  font-family: var(--z-font-sans);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Form controls don't inherit the font by default */
+:is(button, input, select, textarea) {
+  font-family: inherit;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+*:focus {
+  outline: none;
+}
+
+/* Fields get their ring from base.css */
+:focus-visible:not(input, select, textarea) {
+  outline: 2px solid var(--ring-color);
+  outline-offset: 2px;
+}
+
+button {
+  flex-shrink: 0;
+}
+
+.root {
+  margin: 24px;
+}
+
+ul {
+  padding-inline-start: 0;
+}
+
+/* `until-found` must keep the UA's content-visibility so find-in-page can search it */
+[hidden]:not([hidden="until-found"]) {
+  display: none !important;
+}
+
+.pre {
+  background: rgba(0, 0, 0, 0.05);
+  padding: 20px;
+  margin-bottom: 40px;
+  border-radius: 10px;
+  font-family: monospace;
+}
+
+.index-nav {
+  line-height: 1em;
+  flex: 1;
+  padding: 40px;
+  overflow-y: auto;
+}
+
+.index-nav ul {
+  list-style-type: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-gap: 20px;
+  padding: 0;
+}
+
+.index-nav a {
+  display: block;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  text-transform: capitalize;
+  text-decoration: none;
+}
+
+.component-index-nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.component-search {
+  margin-bottom: 20px;
+}
+
+.component-search input {
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid #d7e0da;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.empty-state {
+  color: #667085;
+}
+
+.backlink {
+  margin: 16px 12px;
+}
+
+body {
+  margin: 0;
+  font-size: 14px;
+  overflow: hidden;
+}
+
+.page {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.page main {
+  flex: auto;
+  /* Without this, wide content sets an automatic min-width that pushes the row wider and
+     squeezes the sidebar instead of scrolling here. */
+  min-width: 0;
+  display: flex;
+  gap: 10px;
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 40px;
+  overflow-y: auto;
+}
+
+/* Window virtualizer: document is the scrollport, not `.page main`.
+   Keep html/body `overflow: visible` so the library binds to `window`
+   (`overflow: auto` on body makes body the scroller and its clientHeight
+   grows with the list, so every item looks visible). */
+html:has(.window-list-virtualizer),
+body:has(.window-list-virtualizer) {
+  overflow: visible;
+  height: auto;
+}
+
+.page:has(.window-list-virtualizer) {
+  height: auto;
+  min-height: 100vh;
+  overflow: visible;
+}
+
+.page:has(.window-list-virtualizer) main {
+  overflow: visible;
+}
+
+.page:has(.window-list-virtualizer) aside {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  height: 100vh;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  width: 292px;
+  flex-shrink: 0;
+  border-right: solid 1px #d7e0da;
+  overflow-y: scroll;
+}
+
+.nav header {
+  padding: 8px;
+  font-size: larger;
+  font-weight: 600;
+}
+
+.nav a {
+  padding: 6px 14px;
+  border-left: solid 4px transparent;
+  text-decoration: none;
+  color: black;
+  text-transform: none;
+}
+
+.nav a:hover {
+  background-color: rgba(124, 128, 125, 0.4);
+}
+
+.nav a:focus {
+  outline: none;
+}
+
+.nav a[data-active],
+a[aria-current="page"] {
+  border-color: green;
+  font-weight: 500;
+}
+
+.controls-container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  order: 1;
+  padding: 12px 22px;
+}
+.controls-container .text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.controls-container .text label {
+  font-weight: 500;
+}
+.controls-container .text input,
+.controls-container .text select {
+  padding: 4px;
+  border: solid 1px black;
+  border-radius: 4px;
+}
+
+div.toolbar {
+  border-left: solid 1px #d7e0da;
+  width: 400px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+div.toolbar nav {
+  padding: 16px;
+  display: flex;
+  gap: 24px;
+  border-bottom: solid 1px #d7e0da;
+}
+
+div.toolbar nav button {
+  all: unset;
+  font-weight: 500;
+}
+
+div.toolbar nav button[data-active] {
+  color: green;
+}
+
+div.toolbar > div {
+  max-height: 100%;
+  overflow: hidden;
+}
+
+div.toolbar [data-content] {
+  display: none;
+}
+
+.toolbar [data-content][data-active] {
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+}
+
+.toolbar .viz {
+  font-size: 13px;
+  --viz-font: SF Mono, Menlo, monospace;
+  padding-left: 14px;
+  flex: 1;
+  overflow: auto;
+  /* Reserve the scrollbar gutter so the panel does not jitter as the state grows. */
+  scrollbar-gutter: stable;
+  border-bottom: solid 1px #d7e0da;
+}
+
+.toolbar .viz summary {
+  margin-bottom: 24;
+  font-family: var(--viz-font);
+  font-weight: bold;
+}
+
+.toolbar .viz summary + div > * {
+  font-family: var(--viz-font);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
