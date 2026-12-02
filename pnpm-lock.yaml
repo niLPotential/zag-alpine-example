@@ -11,10 +11,19 @@ importers:
       '@astrojs/alpinejs':
         specifier: ^1.0.0
         version: 1.0.0(@types/alpinejs@3.17.0)(alpinejs@3.17.5)
+      '@lucide/astro':
+        specifier: ^1.84.0
+        version: 1.84.0(astro@7.4.13(@types/node@26.6.11)(yaml@2.9.1))
       '@types/alpinejs':
         specifier: ^3.17.0
         version: 3.17.0
+      '@zag-js/checkbox':
+        specifier: 2.0.0-next.4
+        version: 2.0.0-next.4
       '@zag-js/core':
+        specifier: 2.0.0-next.4
+        version: 2.0.0-next.4
+      '@zag-js/dom-query':
         specifier: 2.0.0-next.4
         version: 2.0.0-next.4
       '@zag-js/types':
@@ -423,6 +432,11 @@ packages:
 
   '@jridgewell/sourcemap-codec@1.6.0':
     resolution: {integrity: sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw==}
+
+  '@lucide/astro@1.84.0':
+    resolution: {integrity: sha512-AwgNQFbLsOZVS6xwdJvZOqGLR98DpD014i0/3adS4CAQQjjeoTrI6uY7ccP9NSahVkX/+cwxsXeoXCC7O0f5iQ==}
+    peerDependencies:
+      astro: ^4 || ^5 || ^6 || ^7
 
   '@napi-rs/wasm-runtime@1.2.6':
     resolution: {integrity: sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw==}
@@ -968,11 +982,20 @@ packages:
   '@vue/shared@3.5.46':
     resolution: {integrity: sha512-P1WePbdzHrcIciWtmY2Im9EFhdakd3rZxYqvalOa3SfoxtF35Q8Uhmj1tKn6bWP4utcOpN8ao6BoJUItq0Uf+g==}
 
+  '@zag-js/anatomy@2.0.0-next.4':
+    resolution: {integrity: sha512-uq84ASdEh3iinTmOg9kHKHI/qF0qpPls24xLrfqvy/w/YXBvBbrOwAi3ZtxaaRHItC+j4+V9b0YdgoqUvlWmfA==}
+
+  '@zag-js/checkbox@2.0.0-next.4':
+    resolution: {integrity: sha512-dMCtYTSW5M6rUsofXipZTsCCmvRDB/HRXhS4L2WvPS+NLCeLLhV6dKALHQGwZ1b7KHtYWLhdVE0nju8jcoO8IA==}
+
   '@zag-js/core@2.0.0-next.4':
     resolution: {integrity: sha512-h8AHt6pFc8M6V9ErE+6bqy9yTylr20U+2r46qHmuvZF3hCyCdb1p8pGUvGIVmbAA0YwEtQGVU4xr65Tyl+Xikg==}
 
   '@zag-js/dom-query@2.0.0-next.4':
     resolution: {integrity: sha512-PS/RcCu+X2rdjsh7+BoHZRurZhJCsrpOPeKFw5knooP3yoQW4YegYINebe6r+lcTXdMh7GegjbgjTgZz60GPXg==}
+
+  '@zag-js/focus-visible@2.0.0-next.4':
+    resolution: {integrity: sha512-Mzgr9flka+PU4CWXsD5Zt8ETmtAGoKBr2nue2dz0aRT4fsIT2FgUjrZo86CdDxpzB4cv20zvFTN3+tnmhnQR3A==}
 
   '@zag-js/types@2.0.0-next.4':
     resolution: {integrity: sha512-kA/gdHvljyV4HpZmLBtx5Imfebt7BSk7Seh5pSek+oIPlRu3SBWjPNy+g05YBVxgyhg1l1VHemmPr5nLraLF/w==}
@@ -2068,6 +2091,10 @@ snapshots:
 
   '@jridgewell/sourcemap-codec@1.6.0': {}
 
+  '@lucide/astro@1.84.0(astro@7.4.13(@types/node@26.6.11)(yaml@2.9.1))':
+    dependencies:
+      astro: 7.4.13(@types/node@26.6.11)(yaml@2.9.1)
+
   '@napi-rs/wasm-runtime@1.2.6(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)':
     dependencies:
       '@emnapi/core': 2.0.0-beta.2
@@ -2396,6 +2423,17 @@ snapshots:
 
   '@vue/shared@3.5.46': {}
 
+  '@zag-js/anatomy@2.0.0-next.4': {}
+
+  '@zag-js/checkbox@2.0.0-next.4':
+    dependencies:
+      '@zag-js/anatomy': 2.0.0-next.4
+      '@zag-js/core': 2.0.0-next.4
+      '@zag-js/dom-query': 2.0.0-next.4
+      '@zag-js/focus-visible': 2.0.0-next.4
+      '@zag-js/types': 2.0.0-next.4
+      '@zag-js/utils': 2.0.0-next.4
+
   '@zag-js/core@2.0.0-next.4':
     dependencies:
       '@zag-js/dom-query': 2.0.0-next.4
@@ -2404,6 +2442,10 @@ snapshots:
   '@zag-js/dom-query@2.0.0-next.4':
     dependencies:
       '@zag-js/types': 2.0.0-next.4
+
+  '@zag-js/focus-visible@2.0.0-next.4':
+    dependencies:
+      '@zag-js/dom-query': 2.0.0-next.4
 
   '@zag-js/types@2.0.0-next.4':
     dependencies:
