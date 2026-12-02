@@ -8,8 +8,8 @@ import { checkboxControls, getControlDefaults } from "~/shared";
 <script src="~/scripts/checkbox.ts"></script>
 <script src="~/scripts/data-ready.ts"></script>
 
-<main x-data={JSON.stringify(getControlDefaults(checkboxControls))}>
-  <div
+<div x-data={JSON.stringify(getControlDefaults(checkboxControls))}>
+  <main
     x-checkbox="{
       id: $id('checkbox'),
       name,
@@ -43,7 +43,7 @@ import { checkboxControls, getControlDefaults } from "~/shared";
         <button type="reset">Reset From</button>
       </div>
     </form>
-  </div>
+  </main>
 
   <Controls config={checkboxControls} />
-</main>
+</div>
