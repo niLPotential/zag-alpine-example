@@ -20,6 +20,9 @@ importers:
       '@zag-js/accordion':
         specifier: 2.0.0-next.4
         version: 2.0.0-next.4
+      '@zag-js/angle-slider':
+        specifier: 2.0.0-next.4
+        version: 2.0.0-next.4
       '@zag-js/avatar':
         specifier: 2.0.0-next.4
         version: 2.0.0-next.4
@@ -1003,6 +1006,9 @@ packages:
   '@zag-js/anatomy@2.0.0-next.4':
     resolution: {integrity: sha512-uq84ASdEh3iinTmOg9kHKHI/qF0qpPls24xLrfqvy/w/YXBvBbrOwAi3ZtxaaRHItC+j4+V9b0YdgoqUvlWmfA==}
 
+  '@zag-js/angle-slider@2.0.0-next.4':
+    resolution: {integrity: sha512-8A1gcAEzqcYzfCFU0tZrVJxjwniN/cb26CKEt8aV17bVFAgMQpvlWCM371y2Can+xjXyo8e1Q4FBuhm/YC0wFQ==}
+
   '@zag-js/avatar@2.0.0-next.4':
     resolution: {integrity: sha512-DCF2mRW8A9rdsz9h/xRVacLk6z0vT81+Pwa4scP7t7YOcU98lnudmbotRImSZcDRGGMETVvecqMUBNnkgHeXbQ==}
 
@@ -1017,6 +1023,9 @@ packages:
 
   '@zag-js/focus-visible@2.0.0-next.4':
     resolution: {integrity: sha512-Mzgr9flka+PU4CWXsD5Zt8ETmtAGoKBr2nue2dz0aRT4fsIT2FgUjrZo86CdDxpzB4cv20zvFTN3+tnmhnQR3A==}
+
+  '@zag-js/rect-utils@2.0.0-next.4':
+    resolution: {integrity: sha512-+xYNUI55aB6IBgQHYb0uNQC6rKV1V8YSWPgcE37VPlMtb7Za9CprQcGRczjMw4Q5h/A7EElu+/2Pl7jSQ+SZpQ==}
 
   '@zag-js/types@2.0.0-next.4':
     resolution: {integrity: sha512-kA/gdHvljyV4HpZmLBtx5Imfebt7BSk7Seh5pSek+oIPlRu3SBWjPNy+g05YBVxgyhg1l1VHemmPr5nLraLF/w==}
@@ -2463,6 +2472,15 @@ snapshots:
 
   '@zag-js/anatomy@2.0.0-next.4': {}
 
+  '@zag-js/angle-slider@2.0.0-next.4':
+    dependencies:
+      '@zag-js/anatomy': 2.0.0-next.4
+      '@zag-js/core': 2.0.0-next.4
+      '@zag-js/dom-query': 2.0.0-next.4
+      '@zag-js/rect-utils': 2.0.0-next.4
+      '@zag-js/types': 2.0.0-next.4
+      '@zag-js/utils': 2.0.0-next.4
+
   '@zag-js/avatar@2.0.0-next.4':
     dependencies:
       '@zag-js/anatomy': 2.0.0-next.4
@@ -2492,6 +2510,8 @@ snapshots:
   '@zag-js/focus-visible@2.0.0-next.4':
     dependencies:
       '@zag-js/dom-query': 2.0.0-next.4
+
+  '@zag-js/rect-utils@2.0.0-next.4': {}
 
   '@zag-js/types@2.0.0-next.4':
     dependencies:

@@ -1,0 +1,40 @@
+---
+import Controls from "~/components/Controls.astro";
+import Layout from "~/layouts/Layout.astro";
+import { angleSliderControls, getControlDefaults } from "~/shared";
+
+import "~/styles/angle-slider.css";
+
+const MARKERS = [0, 45, 90, 135, 180, 225, 270, 315];
+---
+
+<script src="~/scripts/angle-slider.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data={JSON.stringify(getControlDefaults(angleSliderControls))}>
+    <main
+      class="angle-slider"
+      x-angle-slider={`{id: $id('angle-slider'), ${Object.keys(angleSliderControls).join(",")}}`}
+    >
+      <div x-angle-slider:root>
+        <label x-angle-slider:label>
+          Rotation
+          <span x-angle-slider:value-text x-text="$angleSlider().valueAsDegree"></span>
+        </label>
+        <div x-angle-slider:control>
+          <div x-angle-slider:thumb />
+          <div x-angle-slider:marker-group>
+            {MARKERS.map((value) => (
+              <div x-angle-slider:marker={`{value: ${value}}`} />
+            ))}
+          </div>
+        </div>
+        <input x-angle-slider:hidden-input />
+      </div>
+    </main>
+
+    <div class="toolbar">
+      <Controls config={angleSliderControls} />
+    </div>
+  </div>
+</Layout>
