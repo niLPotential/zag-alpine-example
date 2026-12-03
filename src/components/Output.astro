@@ -1,0 +1,15 @@
+---
+const { label, value, ...rest } = Astro.props;
+---
+
+<div class="output">
+  <span class="output-label">{label}</span>
+  <pre
+    {...rest}
+    x-text="() => {
+      if (typeof value === 'string') return value;
+      const inline = JSON.stringify(value);
+      return inline && inline.length < 48 ? inline : JSON.stringify(value, null, 2);
+    }"
+  ></pre>
+</div>

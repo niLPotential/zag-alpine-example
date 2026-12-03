@@ -1,0 +1,66 @@
+---
+import { ArrowRight } from "@lucide/astro";
+
+import { accordionFaqData } from "~/shared";
+
+import "~/styles/global.css";
+import "~/styles/playground.css";
+import "~/styles/accordion.css";
+---
+
+<script src="~/scripts/accordion.ts"></script>
+<script src="~/scripts/data-ready.ts"></script>
+
+<div class="pg">
+  <div class="pg-body" x-data>
+    <main class="accordion" x-accordion="{id: $id('accordion'), hiddenUntilFound: true}">
+      <div class="accordion-layout">
+        <p class="accordion-hint">
+          Search the page for “refund” or “invoices” to open the matching answer.
+        </p>
+        <div x-accordion:root>
+          {accordionFaqData.map((item) => (
+            <div
+              x-accordion:item={JSON.stringify({
+                value: item.value,
+                disabled: item.value === "support",
+              })}
+            >
+              <h3
+                x-accordion:item-header={JSON.stringify({
+                  value: item.value,
+                  disabled: item.value === "support",
+                })}
+              >
+                <button
+                  x-accordion:item-trigger={JSON.stringify({
+                    value: item.value,
+                    disabled: item.value === "support",
+                  })}
+                >
+                  {item.title}
+                  <span
+                    x-accordion:item-indicator={JSON.stringify({
+                      value: item.value,
+                      disabled: item.value === "support",
+                    })}
+                  >
+                    <ArrowRight />
+                  </span>
+                </button>
+              </h3>
+              <div
+                x-accordion:item-content={JSON.stringify({
+                  value: item.value,
+                  disabled: item.value === "support",
+                })}
+              >
+                <div class="accordion-item-body">{item.content}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

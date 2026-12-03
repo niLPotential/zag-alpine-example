@@ -1,0 +1,53 @@
+---
+import { ArrowRight } from "@lucide/astro";
+
+import Controls from "~/components/Controls.astro";
+import { accordionControls, accordionData, getControlDefaults } from "~/shared";
+
+import "~/styles/global.css";
+import "~/styles/playground.css";
+import "~/styles/accordion.css";
+---
+
+<script src="~/scripts/accordion.ts"></script>
+<script src="~/scripts/data-ready.ts"></script>
+
+<div class="pg">
+  <div class="pg-body" x-data={JSON.stringify(getControlDefaults(accordionControls))}>
+    <main
+      class="accordion"
+      x-accordion={`{ id: $id('accordion'), ${Object.keys(accordionControls).join(",")}}`}
+    >
+      <div x-accordion:root>
+        {accordionData.map((item) => (
+          <div x-accordion:item={`{value: '${item.id}'}`}>
+            <h3 x-accordion:item-header={`{value: '${item.id}'}`}>
+              <button
+                data-testid={`${item.id}:trigger`}
+                x-accordion:item-trigger={`{value: '${item.id}'}`}
+              >
+                {item.label}
+                <div x-accordion:item-indicator={`{value: '${item.id}'}`}>
+                  <ArrowRight />
+                </div>
+              </button>
+            </h3>
+            <div
+              data-testid={`${item.id}:content`}
+              x-accordion:item-content={`{value: '${item.id}'}`}
+            >
+              <div className="accordion-item-body">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                incididunt ut labore et dolore magna aliqua.
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </main>
+
+    <div class="toolbar">
+      <Controls config={accordionControls} />
+    </div>
+  </div>
+</div>

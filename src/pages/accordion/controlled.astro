@@ -1,0 +1,55 @@
+---
+import { ArrowRight } from "@lucide/astro";
+
+import Output from "~/components/Output.astro";
+import { accordionFaqData } from "~/shared";
+
+import "~/styles/global.css";
+import "~/styles/playground.css";
+import "~/styles/accordion.css";
+---
+
+<script src="~/scripts/accordion.ts"></script>
+<script src="~/scripts/data-ready.ts"></script>
+
+<div class="pg">
+  <div
+    class="pg-body"
+    x-data={`{
+      accordionFaqData: ${JSON.stringify(accordionFaqData)},
+      value: ['shipping'],
+    }`}
+  >
+    <main
+      class="accordion"
+      x-accordion="{id: $id('accordion'), multiple: true, value, onValueChange(details){value = details.value}}"
+    >
+      <div class="accordion-layout">
+        <div class="accordion-toolbar">
+          <button @click="value = accordionFaqData.map((item) => item.value)">Expand all</button>
+          <button @click="value = []">Collapse all</button>
+        </div>
+
+        <div x-accordion:root>
+          {accordionFaqData.map((item) => (
+            <div x-accordion:item={`{value: '${item.value}'}`}>
+              <h3 x-accordion:item-header={`{value: '${item.value}'}`}>
+                <button x-accordion:item-trigger={`{value: '${item.value}'}`}>
+                  {item.title}
+                  <span x-accordion:item-indicator={`{value: '${item.value}'}`}>
+                    <ArrowRight />
+                  </span>
+                </button>
+              </h3>
+              <div x-accordion:item-content={`{value: '${item.value}'}`}>
+                <div class="accordion-item-body">{item.content}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <Output label="value" value="value" />
+      </div>
+    </main>
+  </div>
+</div>

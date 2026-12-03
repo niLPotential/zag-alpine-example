@@ -1,0 +1,61 @@
+---
+import { ArrowRight } from "@lucide/astro";
+
+import "~/styles/global.css";
+import "~/styles/playground.css";
+import "~/styles/accordion.css";
+
+const sections = [
+  {
+    value: "profile",
+    title: "Profile",
+    content: "Update your name, avatar, and the email shown to teammates.",
+  },
+  {
+    value: "notifications",
+    title: "Notifications",
+    content: "Choose which activity sends you an email or push alert.",
+  },
+  {
+    value: "billing",
+    title: "Billing",
+    content: "Manage the plan, payment method, and invoices for this workspace.",
+    disabled: true,
+  },
+  {
+    value: "security",
+    title: "Security",
+    content: "Turn on two-factor authentication and review active sessions.",
+  },
+];
+---
+
+<script src="~/scripts/accordion.ts"></script>
+<script src="~/scripts/data-ready.ts"></script>
+
+<div class="pg">
+  <div class="pg-body" x-data>
+    <main class="accordion" x-accordion="{id: $id('accordion'), defaultValue: ['profile']}">
+      <div class="accordion-layout">
+        <div x-accordion:root>
+          {sections.map(({ value, title, content, disabled }) => (
+            <div x-accordion:item={JSON.stringify({ value, disabled })}>
+              <h3 x-accordion:item-header={JSON.stringify({ value, disabled })}>
+                <button x-accordion:item-trigger={JSON.stringify({ value, disabled })}>
+                  {title}
+                  <span x-accordion:item-indicator={JSON.stringify({ value, disabled })}>
+                    <ArrowRight />
+                  </span>
+                </button>
+              </h3>
+              <div x-accordion:item-content={JSON.stringify({ value, disabled })}>
+                <div class="accordion-item-body">{content}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p class="accordion-hint">Billing is disabled: only workspace admins can change it.</p>
+      </div>
+    </main>
+  </div>
+</div>

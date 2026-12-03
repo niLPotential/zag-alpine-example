@@ -17,6 +17,9 @@ importers:
       '@types/alpinejs':
         specifier: ^3.17.0
         version: 3.17.0
+      '@zag-js/accordion':
+        specifier: 2.0.0-next.4
+        version: 2.0.0-next.4
       '@zag-js/checkbox':
         specifier: 2.0.0-next.4
         version: 2.0.0-next.4
@@ -990,6 +993,9 @@ packages:
 
   '@vue/shared@3.5.46':
     resolution: {integrity: sha512-P1WePbdzHrcIciWtmY2Im9EFhdakd3rZxYqvalOa3SfoxtF35Q8Uhmj1tKn6bWP4utcOpN8ao6BoJUItq0Uf+g==}
+
+  '@zag-js/accordion@2.0.0-next.4':
+    resolution: {integrity: sha512-XlHCKBLEZaKqdOeDFVPjgG7FKT1ieGZWkOoNvCDjxJNazTLQDrOdByOj1vAXeiCK5jMJn3hVV/erXb1dCnEGbQ==}
 
   '@zag-js/anatomy@2.0.0-next.4':
     resolution: {integrity: sha512-uq84ASdEh3iinTmOg9kHKHI/qF0qpPls24xLrfqvy/w/YXBvBbrOwAi3ZtxaaRHItC+j4+V9b0YdgoqUvlWmfA==}
@@ -2440,6 +2446,14 @@ snapshots:
       '@vue/shared': 3.5.46
 
   '@vue/shared@3.5.46': {}
+
+  '@zag-js/accordion@2.0.0-next.4':
+    dependencies:
+      '@zag-js/anatomy': 2.0.0-next.4
+      '@zag-js/core': 2.0.0-next.4
+      '@zag-js/dom-query': 2.0.0-next.4
+      '@zag-js/types': 2.0.0-next.4
+      '@zag-js/utils': 2.0.0-next.4
 
   '@zag-js/anatomy@2.0.0-next.4': {}
 
