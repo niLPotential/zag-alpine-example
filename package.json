@@ -9,7 +9,8 @@
     "astro": "astro",
     "fmt": "oxfmt",
     "lint": "oxlint",
-    "pw": "playwright"
+    "pw": "playwright",
+    "copy-component": "bash ./scripts/copy-component.sh"
   },
   "dependencies": {
     "@astrojs/alpinejs": "^1.0.0",
