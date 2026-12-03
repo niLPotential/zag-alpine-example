@@ -1,0 +1,29 @@
+---
+import "~/styles/avatar.css";
+import "~/styles/global.css";
+import "~/styles/playground.css";
+---
+
+<script src="~/scripts/avatar.ts"></script>
+<script src="~/scripts/data-ready.ts"></script>
+
+<div class="pg">
+  <div class="pg-body" x-data="{src: $images[0], showImage: true}">
+    <main class="avatar" x-avatar="{id: $id('avatar')}">
+      <div x-avatar:root>
+        <span x-avatar:fallback>PA</span>
+        <template x-if="showImage">
+          <img alt="" referrerPolicy="no-referrer" :src="src" x-avatar:image />
+        </template>
+      </div>
+
+      <div class="controls">
+        <button @click="src = $getRandomImage()">Change Image</button>
+        <button @click="src = $broken">Broken Image</button>
+        <button @click="showImage = ! showImage">Toggle Image</button>
+      </div>
+    </main>
+
+    <div class="toolbar"></div>
+  </div>
+</div>

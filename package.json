@@ -17,6 +17,7 @@
     "@lucide/astro": "^1.85.0",
     "@types/alpinejs": "^3.17.0",
     "@zag-js/accordion": "2.0.0-next.4",
+    "@zag-js/avatar": "2.0.0-next.4",
     "@zag-js/checkbox": "2.0.0-next.4",
     "@zag-js/core": "2.0.0-next.4",
     "@zag-js/dom-query": "2.0.0-next.4",

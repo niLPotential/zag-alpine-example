@@ -20,6 +20,9 @@ importers:
       '@zag-js/accordion':
         specifier: 2.0.0-next.4
         version: 2.0.0-next.4
+      '@zag-js/avatar':
+        specifier: 2.0.0-next.4
+        version: 2.0.0-next.4
       '@zag-js/checkbox':
         specifier: 2.0.0-next.4
         version: 2.0.0-next.4
@@ -999,6 +1002,9 @@ packages:
 
   '@zag-js/anatomy@2.0.0-next.4':
     resolution: {integrity: sha512-uq84ASdEh3iinTmOg9kHKHI/qF0qpPls24xLrfqvy/w/YXBvBbrOwAi3ZtxaaRHItC+j4+V9b0YdgoqUvlWmfA==}
+
+  '@zag-js/avatar@2.0.0-next.4':
+    resolution: {integrity: sha512-DCF2mRW8A9rdsz9h/xRVacLk6z0vT81+Pwa4scP7t7YOcU98lnudmbotRImSZcDRGGMETVvecqMUBNnkgHeXbQ==}
 
   '@zag-js/checkbox@2.0.0-next.4':
     resolution: {integrity: sha512-dMCtYTSW5M6rUsofXipZTsCCmvRDB/HRXhS4L2WvPS+NLCeLLhV6dKALHQGwZ1b7KHtYWLhdVE0nju8jcoO8IA==}
@@ -2456,6 +2462,14 @@ snapshots:
       '@zag-js/utils': 2.0.0-next.4
 
   '@zag-js/anatomy@2.0.0-next.4': {}
+
+  '@zag-js/avatar@2.0.0-next.4':
+    dependencies:
+      '@zag-js/anatomy': 2.0.0-next.4
+      '@zag-js/core': 2.0.0-next.4
+      '@zag-js/dom-query': 2.0.0-next.4
+      '@zag-js/types': 2.0.0-next.4
+      '@zag-js/utils': 2.0.0-next.4
 
   '@zag-js/checkbox@2.0.0-next.4':
     dependencies:
