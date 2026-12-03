@@ -4,9 +4,9 @@ import { Check } from "@lucide/astro";
 import Controls from "~/components/Controls.astro";
 import { checkboxControls, getControlDefaults } from "~/shared";
 
-import "~/styles/checkbox.css";
 import "~/styles/global.css";
 import "~/styles/playground.css";
+import "~/styles/checkbox.css";
 ---
 
 <script src="~/scripts/checkbox.ts"></script>
@@ -16,13 +16,7 @@ import "~/styles/playground.css";
   <div class="pg-body" x-data={JSON.stringify(getControlDefaults(checkboxControls))}>
     <main
       class="checkbox"
-      x-checkbox="{
-        id: $id('checkbox'),
-        name,
-        disabled,
-        value,
-        readOnly,
-      }"
+      x-checkbox={`{ id: $id('checkbox'), ${Object.keys(checkboxControls).join(",")}}`}
     >
       <form class="vstack gap-4">
         <label x-checkbox:root>
