@@ -38,6 +38,9 @@ importers:
       '@zag-js/radio-group':
         specifier: 2.0.0-next.4
         version: 2.0.0-next.4
+      '@zag-js/rating-group':
+        specifier: 2.0.0-next.4
+        version: 2.0.0-next.4
       '@zag-js/types':
         specifier: ^2.0.0-next.4
         version: 2.0.0-next.4
@@ -909,6 +912,9 @@ packages:
 
   '@zag-js/radio-group@2.0.0-next.4':
     resolution: {integrity: sha512-FbZM6TXZkda5iNoE4SapreRdKHnYHpSOon+iyBIehTQfiYgbrwcO1HMhYQSa3HDcg+Z2fOA3zWSL0GpNFvUDJg==}
+
+  '@zag-js/rating-group@2.0.0-next.4':
+    resolution: {integrity: sha512-WzYaciQR8QWYyKAAtJfFMx7DjSKoypHvtRmtOuBT/PTB281oj6Hs9AFbrq8Gu1xz/NgAcRJuA+fmtv/yWZsA3w==}
 
   '@zag-js/rect-utils@2.0.0-next.4':
     resolution: {integrity: sha512-+xYNUI55aB6IBgQHYb0uNQC6rKV1V8YSWPgcE37VPlMtb7Za9CprQcGRczjMw4Q5h/A7EElu+/2Pl7jSQ+SZpQ==}
@@ -2321,6 +2327,14 @@ snapshots:
       '@zag-js/core': 2.0.0-next.4
       '@zag-js/dom-query': 2.0.0-next.4
       '@zag-js/focus-visible': 2.0.0-next.4
+      '@zag-js/types': 2.0.0-next.4
+      '@zag-js/utils': 2.0.0-next.4
+
+  '@zag-js/rating-group@2.0.0-next.4':
+    dependencies:
+      '@zag-js/anatomy': 2.0.0-next.4
+      '@zag-js/core': 2.0.0-next.4
+      '@zag-js/dom-query': 2.0.0-next.4
       '@zag-js/types': 2.0.0-next.4
       '@zag-js/utils': 2.0.0-next.4
 

@@ -1,0 +1,47 @@
+---
+import Controls from "~/components/Controls.astro";
+import HalfStar from "~/components/HalfStar.svg";
+import Star from "~/components/Star.svg";
+import Layout from "~/layouts/Layout.astro";
+import { getControlDefaults, ratingControls } from "~/shared";
+
+import "~/styles/rating-group.css";
+---
+
+<script src="~/scripts/rating-group.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data={JSON.stringify(getControlDefaults(ratingControls))}>
+    <main
+      class="rating"
+      x-rating={`{id: $id('rating'), defaultValue: 2.5, ${Object.keys(ratingControls).join(",")}}`}
+    >
+      <form action="" class="vstack gap-4">
+        <div x-rating:root>
+          <label x-rating:label>Rate:</label>
+          <div x-rating:control>
+            <template x-for="index in $rating().items" :key="index">
+              <span
+                x-rating:item="{ index }"
+                x-data="{get state() { return  $rating().getItemState({ index })} }"
+              >
+                <template x-if="state.half">
+                  <HalfStar />
+                </template>
+                <template x-if="! state.half">
+                  <Star />
+                </template>
+              </span>
+            </template>
+          </div>
+          <input x-rating:hidden-input data-testid="hidden-input" />
+        </div>
+        <button type="reset">Reset</button>
+      </form>
+    </main>
+
+    <div class="toolbar">
+      <Controls config={ratingControls} />
+    </div>
+  </div>
+</Layout>

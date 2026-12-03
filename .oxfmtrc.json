@@ -2,5 +2,6 @@
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "ignorePatterns": [],
   "astro": true,
-  "sortImports": true
+  "sortImports": true,
+  "associations": [{ "files": ["*.svg"], "language": "html" }]
 }
