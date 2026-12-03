@@ -1,0 +1,195 @@
+/* Options stack by default; horizontal wraps them into a row, with the label kept on its own line above */
+[data-radio-group-root] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+
+  /* :where keeps this overridable by scoped variants (e.g. segmented-control.css) */
+  &:where([data-orientation="horizontal"]) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+
+    & [data-radio-group-label] {
+      flex-basis: 100%;
+    }
+  }
+}
+
+[data-radio-group-label] {
+  margin: 0 0 2px;
+  font-size: var(--z-text-md);
+  font-weight: 500;
+}
+
+[data-radio-group-item] {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--z-text-md);
+  cursor: default;
+  user-select: none;
+
+  &[data-disabled] {
+    opacity: var(--z-disabled-opacity);
+  }
+}
+
+/* A classic radio: a ring that fills with an accent dot when checked */
+[data-radio-group-item-control] {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  border: 1px solid var(--z-border-emphasis);
+  border-radius: var(--z-radius-full);
+  background: var(--z-bg);
+  box-shadow: var(--z-shadow-xs);
+  transition:
+    border-color var(--z-duration) var(--z-ease),
+    box-shadow var(--z-duration) var(--z-ease);
+
+  &::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: inherit;
+    background: var(--z-accent);
+    scale: 0;
+    transition: scale var(--z-duration) var(--z-ease);
+  }
+
+  &[data-hover]:not([data-disabled]) {
+    border-color: var(--z-fg-subtle);
+  }
+
+  &[data-state="checked"] {
+    border-color: var(--z-accent);
+
+    &::after {
+      scale: 1;
+    }
+  }
+
+  &[data-focus-visible] {
+    box-shadow: var(--z-focus-ring);
+  }
+
+  &[data-invalid] {
+    border-color: var(--z-danger);
+  }
+}
+
+/* The indicator has no look by default; segmented-control.css gives it one */
+[data-radio-group-indicator] {
+  z-index: 1;
+}
+
+/* The radio examples use a fieldset only to disable the group, not as a box */
+.radio fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+/* Card-style items: the whole card is the click target */
+.plan-picker,
+.radio-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 24rem;
+}
+
+.plan-picker .hint,
+.radio-form .hint {
+  margin: 0;
+  font-size: var(--z-text-md);
+  color: var(--z-fg-muted);
+}
+
+.plan-picker [data-radio-group-root] {
+  align-items: stretch;
+}
+
+.plan-picker [data-radio-group-item] {
+  box-sizing: border-box;
+  align-items: flex-start;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--z-border);
+  border-radius: var(--z-radius);
+  background: var(--z-bg);
+  cursor: pointer;
+
+  &[data-state="checked"] {
+    border-color: var(--z-accent);
+  }
+
+  &[data-focus-visible] {
+    box-shadow: var(--z-focus-ring);
+  }
+
+  &[data-disabled] {
+    cursor: not-allowed;
+  }
+}
+
+.plan-picker [data-radio-group-item-control] {
+  margin-top: 2px;
+}
+
+.plan-picker [data-radio-group-item-text] {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  flex: 1;
+  gap: 2px 12px;
+}
+
+.plan-picker .name {
+  font-weight: 500;
+}
+
+.plan-picker .detail {
+  grid-column: 1 / -1;
+  color: var(--z-fg-muted);
+}
+
+.plan-picker .selected,
+.radio-form .output,
+.radio-form .error {
+  margin: 0;
+  font-size: var(--z-text-md);
+}
+
+.plan-picker .actions,
+.radio-form .actions {
+  display: flex;
+  gap: 8px;
+}
+
+.radio-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.radio-form .error {
+  color: var(--z-danger-fg);
+}
+
+.radio-form .output {
+  padding: 0.75rem;
+  border-radius: 6px;
+  background: hsl(219, 14%, 96%);
+  overflow-x: auto;
+}
