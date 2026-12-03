@@ -1,13 +1,15 @@
 ---
+import Layout from "~/layouts/Layout.astro";
+
 import "~/styles/avatar.css";
 ---
 
 <script src="~/scripts/avatar.ts"></script>
-<script src="~/scripts/data-ready.ts"></script>
 
-<div
-  class="pg-body"
-  x-data="{
+<Layout>
+  <div
+    class="pg-body"
+    x-data="{
     log: [],
     index: 0,
     src: $images[0],
@@ -19,37 +21,41 @@ import "~/styles/avatar.css";
       this.src = $images[next];
     },
   }"
->
-  <main
-    class="avatar"
-    x-avatar="{id: $id('avatar'), onStatusChange({ status }) { log.push(status); }}"
   >
-    <div x-avatar:root>
-      <span x-avatar:fallback>PA</span>
-      <template x-if="showImage && wrapped">
-        <picture>
+    <main
+      class="avatar"
+      x-avatar="{id: $id('avatar'), onStatusChange({ status }) { log.push(status); }}"
+    >
+      <div x-avatar:root>
+        <span x-avatar:fallback>PA</span>
+        <template x-if="showImage && wrapped">
+          <picture>
+            <img alt="" referrerPolicy="no-referrer" :src="src" x-avatar:image />
+          </picture>
+        </template>
+        <template x-if="showImage && ! wrapped">
           <img alt="" referrerPolicy="no-referrer" :src="src" x-avatar:image />
-        </picture>
-      </template>
-      <template x-if="showImage && ! wrapped">
-        <img alt="" referrerPolicy="no-referrer" :src="src" x-avatar:image />
-      </template>
-    </div>
+        </template>
+      </div>
 
-    <div class="controls">
-      <button @click="nextImage">Next image</button>
-      <button @click="src = $broken">Broken image</button>
-      <button @click="showImage = ! showImage">Toggle image</button>
-      <button @click="wrapped = ! wrapped" x-text="'Wrap in picture: ' + String(wrapped)"></button>
-    </div>
+      <div class="controls">
+        <button @click="nextImage">Next image</button>
+        <button @click="src = $broken">Broken image</button>
+        <button @click="showImage = ! showImage">Toggle image</button>
+        <button
+          @click="wrapped = ! wrapped"
+          x-text="'Wrap in picture: ' + String(wrapped)"
+        ></button>
+      </div>
 
-    <p>
-      Status: <output aria-label="Load status" x-text="$avatar().status"></output>
-    </p>
-    <p>
-      onStatusChange: <output aria-label="Status reports" x-text="log.join(',') || '-'"></output>
-    </p>
-  </main>
+      <p>
+        Status: <output aria-label="Load status" x-text="$avatar().status"></output>
+      </p>
+      <p>
+        onStatusChange: <output aria-label="Status reports" x-text="log.join(',') || '-'"></output>
+      </p>
+    </main>
 
-  <div class="toolbar"></div>
-</div>
+    <div class="toolbar"></div>
+  </div>
+</Layout>

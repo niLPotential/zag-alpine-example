@@ -1,8 +1,8 @@
 ---
 import { ArrowRight } from "@lucide/astro";
 
-import "~/styles/global.css";
-import "~/styles/playground.css";
+import Layout from "~/layouts/Layout.astro";
+
 import "~/styles/accordion.css";
 
 const sections = [
@@ -31,9 +31,8 @@ const sections = [
 ---
 
 <script src="~/scripts/accordion.ts"></script>
-<script src="~/scripts/data-ready.ts"></script>
 
-<div class="pg">
+<Layout>
   <div class="pg-body" x-data>
     <main class="accordion" x-accordion="{id: $id('accordion'), defaultValue: ['profile']}">
       <div class="accordion-layout">
@@ -58,4 +57,4 @@ const sections = [
       </div>
     </main>
   </div>
-</div>
+</Layout>

@@ -1,13 +1,12 @@
 ---
+import Layout from "~/layouts/Layout.astro";
+
 import "~/styles/avatar.css";
-import "~/styles/global.css";
-import "~/styles/playground.css";
 ---
 
 <script src="~/scripts/avatar.ts"></script>
-<script src="~/scripts/data-ready.ts"></script>
 
-<div class="pg">
+<Layout>
   <div class="pg-body" x-data="{src: $images[0], showImage: true}">
     <main class="avatar" x-avatar="{id: $id('avatar')}">
       <div x-avatar:root>
@@ -26,4 +25,4 @@ import "~/styles/playground.css";
 
     <div class="toolbar"></div>
   </div>
-</div>
+</Layout>

@@ -1,17 +1,15 @@
 ---
 import { ArrowRight } from "@lucide/astro";
 
+import Layout from "~/layouts/Layout.astro";
 import { accordionFaqData } from "~/shared";
 
-import "~/styles/global.css";
-import "~/styles/playground.css";
 import "~/styles/accordion.css";
 ---
 
 <script src="~/scripts/accordion.ts"></script>
-<script src="~/scripts/data-ready.ts"></script>
 
-<div class="pg">
+<Layout>
   <div class="pg-body" x-data>
     <main class="accordion" x-accordion="{id: $id('accordion'), hiddenUntilFound: true}">
       <div class="accordion-layout">
@@ -63,4 +61,4 @@ import "~/styles/accordion.css";
       </div>
     </main>
   </div>
-</div>
+</Layout>

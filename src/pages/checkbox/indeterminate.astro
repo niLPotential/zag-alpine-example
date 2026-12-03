@@ -1,15 +1,14 @@
 ---
 import { Check, Minus } from "@lucide/astro";
 
+import Layout from "~/layouts/Layout.astro";
+
 import "~/styles/checkbox.css";
-import "~/styles/global.css";
-import "~/styles/playground.css";
 ---
 
 <script src="~/scripts/checkbox.ts"></script>
-<script src="~/scripts/data-ready.ts"></script>
 
-<div class="pg">
+<Layout>
   <div class="pg-body" x-data="{toppings: ['Cheese', 'Mushrooms', 'Olives'], selected: ['Cheese']}">
     <main
       class="checkbox"
@@ -74,4 +73,4 @@ import "~/styles/playground.css";
       </div>
     </main>
   </div>
-</div>
+</Layout>

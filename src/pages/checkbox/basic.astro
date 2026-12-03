@@ -2,17 +2,15 @@
 import { Check } from "@lucide/astro";
 
 import Controls from "~/components/Controls.astro";
+import Layout from "~/layouts/Layout.astro";
 import { checkboxControls, getControlDefaults } from "~/shared";
 
-import "~/styles/global.css";
-import "~/styles/playground.css";
 import "~/styles/checkbox.css";
 ---
 
 <script src="~/scripts/checkbox.ts"></script>
-<script src="~/scripts/data-ready.ts"></script>
 
-<div class="pg">
+<Layout>
   <div class="pg-body" x-data={JSON.stringify(getControlDefaults(checkboxControls))}>
     <main
       class="checkbox"
@@ -53,4 +51,4 @@ import "~/styles/checkbox.css";
       <Controls config={checkboxControls} />
     </div>
   </div>
-</div>
+</Layout>

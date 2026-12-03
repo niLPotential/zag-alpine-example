@@ -2,17 +2,14 @@
 import { ArrowRight } from "@lucide/astro";
 
 import Controls from "~/components/Controls.astro";
+import Layout from "~/layouts/Layout.astro";
 import { accordionControls, accordionData, getControlDefaults } from "~/shared";
 
-import "~/styles/global.css";
-import "~/styles/playground.css";
 import "~/styles/accordion.css";
 ---
 
-<script src="~/scripts/accordion.ts"></script>
-<script src="~/scripts/data-ready.ts"></script>
-
-<div class="pg">
+<script src="~/scripts/accordion.ts"></script>>
+<Layout>
   <div class="pg-body" x-data={JSON.stringify(getControlDefaults(accordionControls))}>
     <main
       class="accordion"
@@ -50,4 +47,4 @@ import "~/styles/accordion.css";
       <Controls config={accordionControls} />
     </div>
   </div>
-</div>
+</Layout>
