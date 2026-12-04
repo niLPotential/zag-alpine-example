@@ -1,0 +1,34 @@
+---
+const { hidden, lazyMount, skipAnimationOnMount, unmountOnExit, ...rest } = Astro.props;
+---
+
+<script src="~/scripts/presence.ts"></script>
+
+<template
+  x-data={`{
+    lazyMount: ${lazyMount},
+    skipAnimationOnMount : ${skipAnimationOnMount},
+    unmountOnExit: ${unmountOnExit},
+    wasEverPresent: false,
+    get present() {
+      return ! (${hidden})
+    },
+  }`}
+  x-presence="{ present }"
+  x-effect="if ($presence().present) wasEverPresent = true;"
+  x-if="! (((! $presence().present) && (! wasEverPresent) && lazyMount) || (unmountOnExit && (! $presence().present) && wasEverPresent))"
+>
+  <div
+    {...rest}
+    x-init="$presence().setNode($el)"
+    data-scope="presence"
+    :data-state="($presence().skip && skipAnimationOnMount)
+      ? undefined
+      : present
+        ? 'open'
+        : 'closed'"
+    :hidden="! $presence().present"
+  >
+    <slot />
+  </div>
+</template>

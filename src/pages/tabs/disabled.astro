@@ -1,0 +1,60 @@
+---
+import Controls from "~/components/Controls.astro";
+import Layout from "~/layouts/Layout.astro";
+
+import "~/styles/tabs.css";
+---
+
+<script src="~/scripts/tabs"></script>
+
+<Layout>
+  <div
+    class="pg-body"
+    x-data="{
+      disabled: false,
+      addedTabs: [],
+      get items() {
+        return  [...$tabsData, ...this.addedTabs];
+      },
+    }"
+  >
+    <main class="tabs" x-tabs="{id: $id('tabs'), defaultValue: 'nils'}">
+      <div x-tabs:root>
+        <div x-tabs:indicator />
+        <div x-tabs:list>
+          <template x-for="data in items" :key="data.id">
+            <button
+              x-tabs:trigger="{
+                value: data.id,
+                disabled: data.id === 'nils' && disabled,
+              }"
+              :data-testid="`${data.id}-tab`"
+              x-text="data.label"
+            ></button>
+          </template>
+        </div>
+        <template x-for="data in items" :key="data.id">
+          <div x-tabs:content="{value: data.id}" :data-testid="`${data.id}-tab-panel`">
+            <p x-text="data.content"></p>
+          </div>
+        </template>
+      </div>
+      <label>
+        <input type="checkbox" data-testid="disable-selected" x-model="disabled" />
+        Disable the selected tab
+      </label>
+      <button
+        @click="() => {
+          const n = addedTabs.length + 1;
+          const tab = { id: `tab-${n}`, label: `Tab ${n}`, content: `Content of tab ${n}` };
+          addedTabs.push(tab);
+          $tabs().setValue(tab.id);
+        }"
+      >
+        Add a tab
+      </button>
+    </main>
+
+    <div class="toolbar"></div>
+  </div>
+</Layout>

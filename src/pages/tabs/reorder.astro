@@ -1,0 +1,63 @@
+---
+import Layout from "~/layouts/Layout.astro";
+
+import "~/styles/tabs.css";
+import "~/styles/tabs-reorder.css";
+
+const hint = "Drag a tab to reorder, or press Alt + Left or Right.";
+---
+
+<script src="~/scripts/dnd.ts"></script>
+<script src="~/scripts/tabs.ts"></script>
+
+<Layout>
+  <div class="pg-class" x-data="{items: $tabsData}">
+    <main
+      class="tabs"
+      x-tabs="{id: $id('tabs'), defaultValue: 'nils'}"
+      x-dnd={`{
+        id: $id('dnd'),
+        orientation: 'horizontal',
+        activationConstraint: {distance: 4},
+        isActivationKey:() => false,
+        translations: {
+          instructions: '${hint}',
+          roleDescription: null,
+        },
+        onDrop(details) {
+          items = $reorder(items, {...details, itemToValue: (item) => item.id});
+        },
+      }`}
+    >
+      <div x-tabs:root>
+        <div x-tabs:indicator />
+        <div x-dnd:root x-tabs:list>
+          <template x-for="item in items" :key="item.id">
+            <button
+              x-dnd:draggable="{value: item.id}"
+              x-dnd:drop-target="{value: item.id}"
+              x-tabs:trigger="{value: item.id}"
+              @keydown="(event) => {
+                if (!event.altKey || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+                event.preventDefault();          
+                $dnd().move({value: item.id, to: event.key === 'ArrowLeft' ? 'prev' : 'next'});
+              }"
+            >
+              <span x-dnd:drop-indicator="{ value: item.id, placement: 'before' }" />
+              <span x-text="item.label"></span>
+              <span x-dnd:drop-indicator="{ value: item.id, placement: 'after' }" />
+            </button>
+          </template>
+        </div>
+        <template x-for="item in items" :key="item.id">
+          <div x-tabs:content="{value: item.id}">
+            <p x-text="item.content"></p>
+          </div>
+        </template>
+      </div>
+      <p className="tabs-reorder-hint">{hint}</p>
+    </main>
+
+    <div class="toolbar"></div>
+  </div>
+</Layout>

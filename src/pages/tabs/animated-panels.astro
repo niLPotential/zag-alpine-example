@@ -1,0 +1,40 @@
+---
+import Presence from "~/components/Presence.astro";
+import Layout from "~/layouts/Layout.astro";
+
+import "~/styles/tabs.css";
+
+const items = [
+  { value: "overview", label: "Overview", content: "Workspace stats and activity." },
+  { value: "projects", label: "Projects", content: "Milestones and deadlines." },
+  { value: "account", label: "Account", content: "Profile and preferences." },
+];
+---
+
+<script src="~/scripts/tabs.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data>
+    <main class="tabs" x-tabs="{id: $id('tabs'), defaultValue: 'overview'}">
+      <div x-tabs:root class="animated-tabs">
+        <div x-tabs:list>
+          {items.map((item) => (
+            <button x-tabs:trigger={`{value: '${item.value}'}`}>{item.label}</button>
+          ))}
+          <div x-tabs:indicator />
+        </div>
+        <div class="animated-tabs__viewport">
+          {items.map((item) => (
+            <Presence
+              x-tabs:content={`{value: '${item.value}'}`}
+              hidden={`$tabs().value !== '${item.value}'`}
+              skipAnimationOnMount
+            >
+              <p>{item.content}</p>
+            </Presence>
+          ))}
+        </div>
+      </div>
+    </main>
+  </div>
+</Layout>

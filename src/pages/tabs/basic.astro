@@ -1,0 +1,43 @@
+---
+import Controls from "~/components/Controls.astro";
+import Layout from "~/layouts/Layout.astro";
+import { getControlDefaults, tabsControls, tabsData } from "~/shared";
+
+import "~/styles/tabs.css";
+---
+
+<script src="~/scripts/tabs.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data={JSON.stringify(getControlDefaults(tabsControls))}>
+    <main
+      class="tabs"
+      x-tabs={`{
+        id: $id('tabs'),
+        defaultValue: 'nils',
+        ${Object.keys(tabsControls).join(",")},
+      }`}
+    >
+      <div x-tabs:root>
+        <div x-tabs:indicator />
+        <div data-stretch="" x-tabs:list>
+          {tabsData.map((data) => (
+            <button x-tabs:trigger={`{value: '${data.id}'}`} data-testid={`${data.id}-tab`}>
+              {data.label}
+            </button>
+          ))}
+        </div>
+        {tabsData.map((data) => (
+          <div x-tabs:content={`{value: '${data.id}'}`} data-testid={`${data.id}-tab-panel`}>
+            <p>{data.content}</p>
+            {data.id === "agnes" ? <input placeholder="Agnes" /> : null}
+          </div>
+        ))}
+      </div>
+    </main>
+
+    <div class="toolbar">
+      <Controls config={tabsControls} />
+    </div>
+  </div>
+</Layout>
