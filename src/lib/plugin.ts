@@ -89,7 +89,8 @@ export function useZagPlugin<T extends MachineSchema>(
         const $data = Alpine.$data(el) as any;
         return (modifier?: string) => {
           const api = $data[_x_snake_case + (modifier ? "_" + modifier : "")];
-          return api;
+          const service = $data[_x_snake_case + (modifier ? "_" + modifier : "") + "_service"];
+          return { service, ...api };
         };
       },
     );

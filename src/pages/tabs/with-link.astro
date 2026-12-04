@@ -1,0 +1,62 @@
+---
+import Layout from "~/layouts/Layout.astro";
+import { tabsData } from "~/shared";
+
+import "~/styles/tabs.css";
+---
+
+<script src="~/scripts/tabs.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data="{value: 'nils'}">
+    <main
+      class="tabs"
+      :data-ready="!$tabs().service.context.get('ssr')"
+      x-tabs="{
+        id: $id('tabs'),
+        defaultValue: 'nils',
+        value: $query('controlled') ? value : undefined,
+        onValueChage(details) {
+          value = details.value;
+        },
+        activationMode: $query('automatic') ? 'automatic' : 'manual',
+        ...(!$query('native') && {
+          navigate(details) {
+            document.location.replace('#' + details.value);
+          },
+        }),
+      }"
+    >
+      <div>
+        <button @click="$tabs().setValue('agnes')">Select Agnes with API</button>
+        <button @click="value = 'joke'">Select Joke with prop</button>
+      </div>
+      <p>
+        Selected: <output data-testid="value" x-text="$tabs().value ?? 'none'"></output>
+      </p>
+      <div
+        x-tabs:root
+        @click="(event) => {
+          if ($query('cancel')) event.preventDefault();
+        }"
+      >
+        <div x-tabs:indicator />
+        <div x-tabs:list>
+          {tabsData.map((data) => (
+            <a href={`#${data.id}`} x-tabs:trigger={`{value: '${data.id}'}`}>
+              {data.label}
+            </a>
+          ))}
+        </div>
+        {tabsData.map((data) => (
+          <div x-tabs:content={`{value: '${data.id}'}`}>
+            <p>{data.content}</p>
+            {data.id === "agnes" ? <input placeholder="Agnes" /> : null}
+          </div>
+        ))}
+      </div>
+    </main>
+
+    <div class="toolbar"></div>
+  </div>
+</Layout>
