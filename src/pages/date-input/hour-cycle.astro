@@ -1,0 +1,41 @@
+---
+import Layout from "~/layouts/Layout.astro";
+
+import "~/styles/date-input.css";
+---
+
+<script src="~/scripts/date-input.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data>
+    <main
+      class="date-input"
+      x-date-input="{
+        id: $id('date-input'),
+        locale: 'en-US',
+        granularity: 'minute',
+        hourCycle: 24,
+      }"
+    >
+      <div x-date-input:root>
+        <label x-date-input:label>Appointment time</label>
+
+        <div x-date-input:control>
+          <div x-date-input:segment-group>
+            <template x-for="(segment, i) in $dateInput().getSegments()" :key="i">
+              <span x-date-input:segment="{ segment }" x-text="segment.text"></span>
+            </template>
+          </div>
+        </div>
+
+        <input x-date-input:hidden-input />
+      </div>
+
+      <output class="date-output">
+        <div x-text="`Selected: ${$dateInput().valueAsString.join(', ') || '-'}`"></div>
+      </output>
+    </main>
+
+    <div class="toolbar"></div>
+  </div>
+</Layout>

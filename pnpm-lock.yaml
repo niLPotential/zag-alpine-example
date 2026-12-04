@@ -11,6 +11,9 @@ importers:
       '@astrojs/alpinejs':
         specifier: ^1.0.0
         version: 1.0.0(@types/alpinejs@3.17.0)(alpinejs@3.17.6)
+      '@internationalized/date':
+        specifier: ^3.12.4
+        version: 3.12.4
       '@lucide/astro':
         specifier: ^1.86.0
         version: 1.86.0(astro@7.4.14(@types/node@26.6.11)(yaml@2.9.1))

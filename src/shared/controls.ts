@@ -1,5 +1,6 @@
+import * as dateInput from "@zag-js/date-input";
+
 import { defineControls } from "./define-controls";
-// import * as dateInput from "@zag-js/date-input"
 
 export const schedulerControls = defineControls({
   dir: { type: "select", options: ["ltr", "rtl"] as const, defaultValue: "ltr" },
@@ -349,33 +350,33 @@ export const datePickerControls = defineControls({
   },
 });
 
-// export const dateInputControls = defineControls({
-// readOnly: { type: "boolean", defaultValue: false },
-// disabled: { type: "boolean", defaultValue: false },
-// shouldForceLeadingZeros: { type: "boolean", defaultValue: false },
-// dir: { type: "select", options: ["ltr", "rtl"] as const, defaultValue: "ltr" },
-// locale: {
-// type: "select",
-// options: ["en-US", "en-GB", "fr-FR", "de-DE", "cs-CZ", "ja-JP", "mk-MK", "zh-CN"] as const,
-// defaultValue: "en-US",
-// },
-// granularity: {
-// type: "select",
-// options: ["day", "hour", "minute", "second"] as const,
-// defaultValue: "day",
-// },
-// hourCycle: {
-// type: "select",
-// options: ["12", "24"] as const,
-// defaultValue: "",
-// transformValue: (value) => (value === "" ? undefined : (Number(value) as 12 | 24)),
-// },
-// placeholderValue: {
-// type: "date",
-// defaultValue: "",
-// transformValue: (value) => value !== "" && dateInput.parse(value),
-// },
-// })
+export const dateInputControls = defineControls({
+  readOnly: { type: "boolean", defaultValue: false },
+  disabled: { type: "boolean", defaultValue: false },
+  shouldForceLeadingZeros: { type: "boolean", defaultValue: false },
+  dir: { type: "select", options: ["ltr", "rtl"] as const, defaultValue: "ltr" },
+  locale: {
+    type: "select",
+    options: ["en-US", "en-GB", "fr-FR", "de-DE", "cs-CZ", "ja-JP", "mk-MK", "zh-CN"] as const,
+    defaultValue: "en-US",
+  },
+  granularity: {
+    type: "select",
+    options: ["day", "hour", "minute", "second"] as const,
+    defaultValue: "day",
+  },
+  hourCycle: {
+    type: "select",
+    options: ["12", "24"] as const,
+    defaultValue: "",
+    transformValue: (value) => (value === "" ? undefined : (Number(value) as 12 | 24)),
+  },
+  placeholderValue: {
+    type: "date",
+    defaultValue: "",
+    transformValue: (value) => value !== "" && dateInput.parse(value),
+  },
+});
 
 export const transitionControls = defineControls({
   duration: { type: "number", defaultValue: 200 },

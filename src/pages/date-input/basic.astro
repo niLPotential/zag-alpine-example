@@ -1,0 +1,42 @@
+---
+import Controls from "~/components/Controls.astro";
+import Layout from "~/layouts/Layout.astro";
+import { dateInputControls, getControlDefaults } from "~/shared";
+
+import "~/styles/date-input.css";
+---
+
+<script src="~/scripts/date-input.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data={JSON.stringify(getControlDefaults(dateInputControls))}>
+    <main
+      class="date-input"
+      x-date-input={`{id: $id('date-input'), ${Object.keys(dateInputControls).join(",")}}`}
+    >
+      <div x-date-input:root>
+        <label x-date-input:label>Date</label>
+
+        <div x-date-input:control>
+          <div x-date-input:segment-group>
+            <template x-for="(segment, i) in $dateInput().getSegments()" :key="i">
+              <span x-date-input:segment="{ segment }" x-text="segment.text"></span>
+            </template>
+          </div>
+        </div>
+
+        <input x-date-input:hidden-input />
+      </div>
+
+      <output class="date-output">
+        <div x-text="'Selected: ' + ($dateInput().valueAsString.join(', ') || '-')"></div>
+        <div x-text="'Placeholder: ' + $dateInput().placeholderValue.toString()"></div>
+        <div x-text="'Editing: ' + ($dateInput().displayValues?.[0]?.toString() ?? '-')"></div>
+      </output>
+    </main>
+
+    <div class="toolbar">
+      <Controls config={dateInputControls} />
+    </div>
+  </div>
+</Layout>
