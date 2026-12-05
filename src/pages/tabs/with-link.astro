@@ -1,4 +1,6 @@
 ---
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
 import Layout from "~/layouts/Layout.astro";
 import { tabsData } from "~/shared";
 
@@ -57,6 +59,8 @@ import "~/styles/tabs.css";
       </div>
     </main>
 
-    <div class="toolbar"></div>
+    <Toolbar>
+      <StateVisualizer name="tabs" />
+    </Toolbar>
   </div>
 </Layout>

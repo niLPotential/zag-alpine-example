@@ -1,5 +1,6 @@
 ---
-import Controls from "~/components/Controls.astro";
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
 import Layout from "~/layouts/Layout.astro";
 import { angleSliderControls, getControlDefaults } from "~/shared";
 
@@ -33,8 +34,8 @@ const MARKERS = [0, 45, 90, 135, 180, 225, 270, 315];
       </div>
     </main>
 
-    <div class="toolbar">
-      <Controls config={angleSliderControls} />
-    </div>
+    <Toolbar controls={angleSliderControls}>
+      <StateVisualizer name="angle-slider" />
+    </Toolbar>
   </div>
 </Layout>

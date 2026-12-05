@@ -1,6 +1,8 @@
 ---
 import { Check, Minus } from "@lucide/astro";
 
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
 import Layout from "~/layouts/Layout.astro";
 
 import "~/styles/checkbox.css";
@@ -72,5 +74,9 @@ import "~/styles/checkbox.css";
         </template>
       </div>
     </main>
+
+    <Toolbar>
+      <StateVisualizer name="checkbox" />
+    </Toolbar>
   </div>
 </Layout>

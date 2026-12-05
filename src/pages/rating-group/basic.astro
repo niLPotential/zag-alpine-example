@@ -1,7 +1,8 @@
 ---
-import Controls from "~/components/Controls.astro";
 import HalfStar from "~/components/HalfStar.svg";
 import Star from "~/components/Star.svg";
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
 import Layout from "~/layouts/Layout.astro";
 import { getControlDefaults, ratingControls } from "~/shared";
 
@@ -40,8 +41,8 @@ import "~/styles/rating-group.css";
       </form>
     </main>
 
-    <div class="toolbar">
-      <Controls config={ratingControls} />
-    </div>
+    <Toolbar controls={ratingControls}>
+      <StateVisualizer name="rating" />
+    </Toolbar>
   </div>
 </Layout>

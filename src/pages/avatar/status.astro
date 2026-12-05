@@ -1,4 +1,6 @@
 ---
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
 import Layout from "~/layouts/Layout.astro";
 
 import "~/styles/avatar.css";
@@ -10,17 +12,17 @@ import "~/styles/avatar.css";
   <div
     class="pg-body"
     x-data="{
-    log: [],
-    index: 0,
-    src: $images[0],
-    showImage: true,
-    wrapped: false,
-    nextImage() {
-      next = (this.index + 1) % $images.length;
-      this.index = next;
-      this.src = $images[next];
-    },
-  }"
+      log: [],
+      index: 0,
+      src: $images[0],
+      showImage: true,
+      wrapped: false,
+      nextImage() {
+        next = (this.index + 1) % $images.length;
+        this.index = next;
+        this.src = $images[next];
+      },
+    }"
   >
     <main
       class="avatar"
@@ -30,11 +32,11 @@ import "~/styles/avatar.css";
         <span x-avatar:fallback>PA</span>
         <template x-if="showImage && wrapped">
           <picture>
-            <img alt="" referrerPolicy="no-referrer" :src="src" x-avatar:image />
+            <img alt="" referrerpolicy="no-referrer" :src="src" x-avatar:image />
           </picture>
         </template>
         <template x-if="showImage && ! wrapped">
-          <img alt="" referrerPolicy="no-referrer" :src="src" x-avatar:image />
+          <img alt="" referrerpolicy="no-referrer" :src="src" x-avatar:image />
         </template>
       </div>
 
@@ -56,6 +58,8 @@ import "~/styles/avatar.css";
       </p>
     </main>
 
-    <div class="toolbar"></div>
+    <Toolbar>
+      <StateVisualizer name="avatar" />
+    </Toolbar>
   </div>
 </Layout>

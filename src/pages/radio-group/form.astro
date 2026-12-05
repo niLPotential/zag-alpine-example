@@ -1,5 +1,6 @@
 ---
-import Controls from "~/components/Controls.astro";
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
 import Layout from "~/layouts/Layout.astro";
 import { contactMethods } from "~/shared";
 
@@ -24,7 +25,7 @@ import "~/styles/radio-group.css";
       <div class="radio-form">
         <p class="hint">Save without choosing to see the invalid state, then pick one.</p>
         <form
-          noValidate
+          novalidate
           @submit="(e) => {
             e.preventDefault();
             submitted = true;
@@ -63,6 +64,8 @@ import "~/styles/radio-group.css";
       </div>
     </main>
 
-    <div class="toolbar"></div>
+    <Toolbar viz>
+      <StateVisualizer name="radio" />
+    </Toolbar>
   </div>
 </Layout>

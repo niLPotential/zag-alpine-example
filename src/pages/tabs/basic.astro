@@ -1,5 +1,6 @@
 ---
-import Controls from "~/components/Controls.astro";
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
 import Layout from "~/layouts/Layout.astro";
 import { getControlDefaults, tabsControls, tabsData } from "~/shared";
 
@@ -36,8 +37,8 @@ import "~/styles/tabs.css";
       </div>
     </main>
 
-    <div class="toolbar">
-      <Controls config={tabsControls} />
-    </div>
+    <Toolbar controls={tabsControls}>
+      <StateVisualizer name="tabs" />
+    </Toolbar>
   </div>
 </Layout>

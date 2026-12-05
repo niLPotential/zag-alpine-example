@@ -1,4 +1,6 @@
 ---
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
 import Layout from "~/layouts/Layout.astro";
 
 import "~/styles/tabs.css";
@@ -55,9 +57,12 @@ const hint = "Drag a tab to reorder, or press Alt + Left or Right.";
           </div>
         </template>
       </div>
-      <p className="tabs-reorder-hint">{hint}</p>
+      <p class="tabs-reorder-hint">{hint}</p>
     </main>
 
-    <div class="toolbar"></div>
+    <Toolbar>
+      <StateVisualizer name="tabs" />
+      <StateVisualizer name="dnd" />
+    </Toolbar>
   </div>
 </Layout>

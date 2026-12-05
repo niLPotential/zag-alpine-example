@@ -1,4 +1,6 @@
 ---
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
 import Layout from "~/layouts/Layout.astro";
 
 import "~/styles/avatar.css";
@@ -12,7 +14,7 @@ import "~/styles/avatar.css";
       <div x-avatar:root>
         <span x-avatar:fallback>PA</span>
         <template x-if="showImage">
-          <img alt="" referrerPolicy="no-referrer" :src="src" x-avatar:image />
+          <img alt="" referrerpolicy="no-referrer" :src="src" x-avatar:image />
         </template>
       </div>
 
@@ -23,6 +25,8 @@ import "~/styles/avatar.css";
       </div>
     </main>
 
-    <div class="toolbar"></div>
+    <Toolbar>
+      <StateVisualizer name="avatar" />
+    </Toolbar>
   </div>
 </Layout>

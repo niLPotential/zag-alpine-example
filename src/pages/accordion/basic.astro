@@ -1,7 +1,8 @@
 ---
 import { ArrowRight } from "@lucide/astro";
 
-import Controls from "~/components/Controls.astro";
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
 import Layout from "~/layouts/Layout.astro";
 import { accordionControls, accordionData, getControlDefaults } from "~/shared";
 
@@ -33,7 +34,7 @@ import "~/styles/accordion.css";
               data-testid={`${item.id}:content`}
               x-accordion:item-content={`{value: '${item.id}'}`}
             >
-              <div className="accordion-item-body">
+              <div class="accordion-item-body">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
                 incididunt ut labore et dolore magna aliqua.
               </div>
@@ -43,8 +44,8 @@ import "~/styles/accordion.css";
       </div>
     </main>
 
-    <div class="toolbar">
-      <Controls config={accordionControls} />
-    </div>
+    <Toolbar controls={accordionControls}>
+      <StateVisualizer name="accordion" />
+    </Toolbar>
   </div>
 </Layout>
