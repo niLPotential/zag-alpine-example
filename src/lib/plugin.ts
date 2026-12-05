@@ -19,14 +19,7 @@ export function useZagPlugin<T extends MachineSchema>(
       const key = _x_snake_case + (modifiers.at(0) ? "_" + modifiers.at(0) : "");
       if (!value) {
         const evaluateProps = evaluateLater<Partial<T["props"]>>(expression);
-        const userPropsRef = Alpine.reactive({ value: {} as Partial<T["props"]> });
-        effect(() => {
-          evaluateProps((props) => {
-            userPropsRef.value = props;
-          });
-        });
-
-        const machine = useMachine(component.machine, userPropsRef, Alpine);
+        const machine = useMachine(component.machine, evaluateProps, Alpine);
         Alpine.bind(el, {
           "x-data"() {
             return {

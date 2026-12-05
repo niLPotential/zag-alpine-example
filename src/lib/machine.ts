@@ -37,7 +37,7 @@ import { useTrack, useEffectSync } from "./track";
 
 export function useMachine<T extends MachineSchema>(
   machine: Machine<T>,
-  userPropsRef: { value: Partial<T["props"]> },
+  evaluateProps: (callback: (value: Partial<T["props"]>) => void) => void,
   Alpine: Alpine,
 ): { service: Service<T>; init: VoidFunction; destroy: VoidFunction } {
   const bindable = useBindable(Alpine);
@@ -46,8 +46,10 @@ export function useMachine<T extends MachineSchema>(
 
   const scopeRef = Alpine.reactive({ value: {} as Scope });
   Alpine.effect(() => {
-    const { id, ids, getRootNode } = userPropsRef.value as any;
-    scopeRef.value = createScope({ id, ids, getRootNode });
+    evaluateProps((props) => {
+      const { id, ids, getRootNode } = props as any;
+      scopeRef.value = createScope({ id, ids, getRootNode });
+    });
   });
 
   const debug = (...args: any[]) => {
@@ -56,12 +58,13 @@ export function useMachine<T extends MachineSchema>(
 
   const propsRef = { value: {} as T["props"] };
   Alpine.effect(() => {
-    const __props = userPropsRef.value;
-    propsRef.value =
-      machine.props?.({
-        props: compact(__props),
-        scope: scopeRef.value,
-      }) ?? __props;
+    evaluateProps((props) => {
+      propsRef.value =
+        machine.props?.({
+          props: compact(props),
+          scope: scopeRef.value,
+        }) ?? props;
+    });
   });
 
   const prop: PropFn<T> = (key: any) => propsRef.value?.[key];
