@@ -1,10 +1,10 @@
 import { createNormalizer } from "@zag-js/types";
 
 const propMap: Record<string, string> = {
-  onFocus: "onFocusin",
-  onBlur: "onFocusout",
-  onChange: "onInput",
-  onDoubleClick: "onDblclick",
+  onFocus: "onfocusin",
+  onBlur: "onfocusout",
+  onChange: "oninput",
+  onDoubleClick: "ondblclick",
   htmlFor: "for",
   className: "class",
   defaultValue: "value",
@@ -12,28 +12,23 @@ const propMap: Record<string, string> = {
   children: " x-html",
 };
 
-// SVG attributes that should preserve their case
-const caseSensitiveSvgAttrs = new Set<string>(["viewBox", "preserveAspectRatio"]);
+const preserveKeys = new Set<string>(
+  "viewBox,className,preserveAspectRatio,fillRule,clipPath,clipRule,strokeWidth,strokeLinecap,strokeLinejoin,strokeDasharray,strokeDashoffset,strokeMiterlimit".split(
+    ",",
+  ),
+);
 
-// Kept for callers that render props into an HTML string rather than through `spreadProps`
-// export function toStyleString(style: any) {
-// let string = "";
-// for (let key in style) {
-// const value = style[key];
-// if (value === null || value === undefined) continue;
-// if (!key.startsWith("--")) key = key.replace(/[A-Z]/g, (match) => `-${match.toLowerCase()}`);
-// string += `${key}:${value};`;
-// }
-// return string;
-// }
+function toAlpineProp(key: string) {
+  if (key in propMap) return propMap[key];
+  if (preserveKeys.has(key)) return key;
+  return key.toLowerCase();
+}
 
 export const normalizeProps = createNormalizer((props: Record<string, string>) => {
   const normalized: Record<string, string> = {};
-  for (const prop in props) {
-    const value = props[prop];
-    const key = propMap[prop] ?? prop;
-    // Preserve case for SVG Attributes, lowerCase everything else
-    normalized[caseSensitiveSvgAttrs.has(key) ? key : key.toLowerCase()] = value;
+  for (const key in props) {
+    const value = props[key];
+    normalized[toAlpineProp(key)] = value;
   }
   return normalized;
 });
