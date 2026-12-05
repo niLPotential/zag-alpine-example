@@ -1,4 +1,23 @@
 ---
+interface Props {
+  /**
+   * Alpine expression to evaluate `hidden`.
+   */
+  hidden: string;
+  /**
+   * Whether to enable lazy mounting.
+   */
+  lazyMount?: boolean;
+  /**
+   * Whether to skip the initial mount animation.
+   */
+  skipAnimationOnMount?: boolean;
+  /**
+   * Whether to unmount the component when it's not present.
+   */
+  unmountOnExit?: boolean;
+}
+
 const { hidden, lazyMount, skipAnimationOnMount, unmountOnExit, ...rest } = Astro.props;
 ---
 

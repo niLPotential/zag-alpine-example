@@ -1,5 +1,12 @@
 ---
+import type { ControlRecord } from "~/shared";
+
 import Controls from "./Controls.astro";
+
+interface Props {
+  controls?: ControlRecord;
+  viz?: boolean;
+}
 
 const { controls, viz, ...rest } = Astro.props;
 ---

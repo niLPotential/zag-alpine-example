@@ -1,8 +1,15 @@
 ---
+import type { ControlRecord } from "~/shared";
+
+interface Props {
+  config: ControlRecord;
+}
+
 const { config } = Astro.props;
 
-const isBoolean = (control) => control?.type === "boolean";
+const isBoolean = (control: ControlRecord[string]) => control.type === "boolean";
 
+// Toggles last, so they pack together instead of breaking up the inputs
 const keys = Object.keys(config).sort(
   (a, b) => Number(isBoolean(config[a])) - Number(isBoolean(config[b])),
 );
@@ -10,7 +17,7 @@ const keys = Object.keys(config).sort(
 
 <div class="controls-container">
   {keys.map((key) => {
-    const { type, label = key, options, placeholder, min, max } = config[key];
+    const { type, label = key } = config[key];
     switch (type) {
       case "boolean":
         return (
@@ -20,6 +27,7 @@ const keys = Object.keys(config).sort(
           </div>
         );
       case "string":
+        const { placeholder } = config[key];
         return (
           <div class="text">
             <label for={label}>{label}</label>
@@ -33,6 +41,7 @@ const keys = Object.keys(config).sort(
           </div>
         );
       case "select":
+        const { options } = config[key];
         return (
           <div class="text">
             <label for={label}>{label}</label>
@@ -45,6 +54,7 @@ const keys = Object.keys(config).sort(
           </div>
         );
       case "number":
+        const { min, max } = config[key];
         return (
           <div class="text">
             <label for={label}>{label}</label>
@@ -55,13 +65,7 @@ const keys = Object.keys(config).sort(
         return (
           <div class="text">
             <label for={label}>{label}</label>
-            <input
-              data-testid={key}
-              id={label}
-              type="date"
-              placeholder={placeholder}
-              x-model={key}
-            />
+            <input data-testid={key} id={label} type="date" x-model={key} />
           </div>
         );
       default:
