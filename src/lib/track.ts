@@ -23,9 +23,13 @@ export function useTrack(Alpine: Alpine) {
 
 export function useEffectSync(Alpine: Alpine) {
   return function (reconcile: VoidFunction): VoidFunction {
+    const version = Alpine.reactive({ value: 0 });
     Alpine.effect(() => {
+      version.value;
       reconcile();
     });
-    return noop;
+    return () => {
+      version.value++;
+    };
   };
 }
