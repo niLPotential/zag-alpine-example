@@ -444,7 +444,7 @@ Object.defineProperties(testArray, {
   anotherProperty: { value: 42, enumerable: false, writable: false },
 });
 
-const sparseArray = new Array(10);
+const sparseArray = Array.from({ length: 10 });
 sparseArray[9] = 9;
 
 class TestClass {
