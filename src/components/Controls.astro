@@ -8,20 +8,20 @@ const keys = Object.keys(config).sort(
 );
 ---
 
-<div>
+<div class="controls-container">
   {keys.map((key) => {
     const { type, label = key, options, placeholder, min, max } = config[key];
     switch (type) {
       case "boolean":
         return (
-          <div>
+          <div class="checkbox">
             <input data-testid={key} id={label} type="checkbox" x-model={key} />
             <label for={label}>{label}</label>
           </div>
         );
       case "string":
         return (
-          <div>
+          <div class="text">
             <label for={label}>{label}</label>
             <input
               data-testid={key}
@@ -34,7 +34,7 @@ const keys = Object.keys(config).sort(
         );
       case "select":
         return (
-          <div>
+          <div class="text">
             <label for={label}>{label}</label>
             <select data-testid={key} id={label} x-model={key}>
               <option>-----</option>
@@ -46,16 +46,26 @@ const keys = Object.keys(config).sort(
         );
       case "number":
         return (
-          <div>
+          <div class="text">
             <label for={label}>{label}</label>
             <input data-testid={key} id={label} type="number" min={min} max={max} x-model={key} />
           </div>
         );
       case "date":
-        <div>
-          <label for={label}>{label}</label>
-          <input data-testid={key} id={label} type="date" placeholder={placeholder} x-model={key} />
-        </div>;
+        return (
+          <div class="text">
+            <label for={label}>{label}</label>
+            <input
+              data-testid={key}
+              id={label}
+              type="date"
+              placeholder={placeholder}
+              x-model={key}
+            />
+          </div>
+        );
+      default:
+        return null;
     }
   })}
 </div>
