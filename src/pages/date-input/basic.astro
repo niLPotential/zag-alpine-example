@@ -1,5 +1,5 @@
 ---
-import Controls from "~/components/Controls.astro";
+import Toolbar from "~/components/Toolbar.astro";
 import Layout from "~/layouts/Layout.astro";
 import { dateInputControls, getControlDefaults } from "~/shared";
 
@@ -35,8 +35,6 @@ import "~/styles/date-input.css";
       </output>
     </main>
 
-    <div class="toolbar">
-      <Controls config={dateInputControls} />
-    </div>
+    <Toolbar viz controls={dateInputControls} />
   </div>
 </Layout>

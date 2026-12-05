@@ -1,0 +1,28 @@
+---
+import Controls from "./Controls.astro";
+
+const { controls, viz, ...rest } = Astro.props;
+---
+
+<div class="toolbar" x-data={`{active: ${viz ? 1 : !controls ? 1 : 0}}`} {...rest}>
+  <nav>
+    {controls && (
+      <button :data-active="active === 0" @click="active = 0">
+        Controls
+      </button>
+    )}
+    <button :data-active="active === 1" @click="active = 1">
+      Visualizer
+    </button>
+  </nav>
+  <div>
+    {controls && (
+      <div data-content :data-active="active === 0">
+        <Controls config={controls} />
+      </div>
+    )}
+    <div data-content :data-active="active === 1">
+      <slot />
+    </div>
+  </div>
+</div>
