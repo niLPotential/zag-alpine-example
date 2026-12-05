@@ -1,0 +1,21 @@
+---
+interface Props {
+  name: string;
+  modifier?: string;
+  omit?: string[];
+  context?: string[];
+}
+
+const { name, modifier, omit, context } = Astro.props;
+---
+
+<script src="~/scripts/state-visualizer.ts"></script>
+
+<div class="viz">
+  <pre dir="ltr">
+    <details open>
+      <summary>{modifier} {name} Visualizer</summary>
+      <div x-html={`$highlightState(${JSON.stringify({name, modifier, omit, context})})`}></div>
+    </details>
+  </pre>
+</div>

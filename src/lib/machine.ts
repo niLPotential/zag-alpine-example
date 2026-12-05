@@ -110,12 +110,12 @@ export function useMachine<T extends MachineSchema>(
   let transitionRef: Transition<T> | null = null;
 
   let previousEvent: T["event"] = { type: "" };
-  let currentEvent: T["event"] = { type: "" };
+  const eventRef = Alpine.reactive({ value: {} as T["event"] });
 
   const getEvent = () => ({
-    ...currentEvent,
+    ...eventRef.value,
     current() {
-      return currentEvent!;
+      return eventRef.value!;
     },
     previous() {
       return previousEvent!;
@@ -315,8 +315,8 @@ export function useMachine<T extends MachineSchema>(
   const processEvent = (event: any) => {
     if (status !== MachineStatus.Started) return;
 
-    previousEvent = currentEvent;
-    currentEvent = event;
+    previousEvent = eventRef.value;
+    eventRef.value = event;
 
     const currentState = state.get();
 

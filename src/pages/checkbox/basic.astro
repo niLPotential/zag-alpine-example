@@ -1,7 +1,8 @@
 ---
 import { Check } from "@lucide/astro";
 
-import Controls from "~/components/Controls.astro";
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
 import Layout from "~/layouts/Layout.astro";
 import { checkboxControls, getControlDefaults } from "~/shared";
 
@@ -47,8 +48,8 @@ import "~/styles/checkbox.css";
       </form>
     </main>
 
-    <div class="toolbar">
-      <Controls config={checkboxControls} />
-    </div>
+    <Toolbar controls={checkboxControls}>
+      <StateVisualizer name="checkbox" />
+    </Toolbar>
   </div>
 </Layout>
