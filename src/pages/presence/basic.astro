@@ -1,0 +1,35 @@
+---
+import Layout from "~/layouts/Layout.astro";
+
+import "~/styles/presence.css";
+---
+
+<script src="~/scripts/presence.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data="{present: false}">
+    <main
+      class="presence"
+      x-presence="{
+        present,
+        onEnterComplete() {
+          console.log('enter complete');
+        },
+        onExitComplete() {
+          console.log('exit complete');
+        },
+      }"
+    >
+      <button @click="present = ! present">Toggle</button>
+      <template x-if="$presence().present">
+        <div
+          x-init="$presence().setNode($el)"
+          data-presence-root
+          :data-state="$presence().skip ? undefined : present ? 'open' : 'closed'"
+        >
+          Content
+        </div>
+      </template>
+    </main>
+  </div>
+</Layout>
