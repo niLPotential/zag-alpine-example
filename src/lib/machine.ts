@@ -89,17 +89,17 @@ export function useMachine<T extends MachineSchema>(
 
   const ctx: BindableContext<T> = {
     get(key) {
-      return context?.[key]?.get()!;
+      return context?.[key].get() as T["context"][typeof key];
     },
     set(key, value) {
       context?.[key].set(value);
     },
     initial(key) {
-      return context?.[key].initial!;
+      return context?.[key].initial as T["context"][typeof key];
     },
     hash(key) {
-      const current = context?.[key].get()!;
-      return context?.[key].hash(current)!;
+      const current = context?.[key].get() as T["context"][typeof key];
+      return context?.[key].hash(current) as string;
     },
   };
 
