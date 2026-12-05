@@ -10,6 +10,7 @@
     "fmt": "oxfmt",
     "lint": "oxlint",
     "pw": "playwright",
+    "pw-report": "playwright show-report e2e/report",
     "copy-component": "bash ./scripts/copy-component.sh"
   },
   "dependencies": {
