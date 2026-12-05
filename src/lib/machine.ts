@@ -56,7 +56,7 @@ export function useMachine<T extends MachineSchema>(
     if (machine.debug) console.log(...args);
   };
 
-  const propsRef = { value: {} as T["props"] };
+  const propsRef = Alpine.reactive({ value: {} as T["props"] });
   Alpine.effect(() => {
     evaluateProps((props) => {
       propsRef.value =
