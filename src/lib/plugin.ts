@@ -16,7 +16,7 @@ export function useZagPlugin<T extends MachineSchema>(
 
   return function (Alpine: Alpine) {
     Alpine.directive(name, (el, { expression, value, modifiers }, { effect, evaluateLater }) => {
-      const _modifier = modifiers.at(0) ? "_" + modifiers.at(0) : "";
+      const key = _x_snake_case + (modifiers.at(0) ? "_" + modifiers.at(0) : "");
       if (!value) {
         const evaluateProps = evaluateLater<Partial<T["props"]>>(expression);
         const userPropsRef = Alpine.reactive({ value: {} as Partial<T["props"]> });
@@ -30,8 +30,8 @@ export function useZagPlugin<T extends MachineSchema>(
         Alpine.bind(el, {
           "x-data"() {
             return {
-              [_x_snake_case + _modifier + "_service"]: machine.service,
-              [_x_snake_case + _modifier]: component.connect(machine.service, normalizeProps),
+              [key + "_service"]: machine.service,
+              [key]: component.connect(machine.service, normalizeProps),
               init() {
                 machine.init();
               },
@@ -41,10 +41,7 @@ export function useZagPlugin<T extends MachineSchema>(
             };
           },
           "x-effect"() {
-            (this as any)[_x_snake_case + _modifier] = component.connect(
-              machine.service,
-              normalizeProps,
-            );
+            (this as any)[key] = component.connect(machine.service, normalizeProps);
           },
         });
       } else {
@@ -57,10 +54,7 @@ export function useZagPlugin<T extends MachineSchema>(
         const propsRef = Alpine.reactive({ value: {} as Record<string, any> });
         effect(() => {
           evaluateProps((props) => {
-            Object.assign(
-              propsRef.value,
-              (Alpine.$data(el) as any)[_x_snake_case + _modifier][getPartProps](props),
-            );
+            Object.assign(propsRef.value, (Alpine.$data(el) as any)[key][getPartProps](props));
           });
         });
 
@@ -88,9 +82,9 @@ export function useZagPlugin<T extends MachineSchema>(
       (el) => {
         const $data = Alpine.$data(el) as any;
         return (modifier?: string) => {
-          const machine = _x_snake_case + (modifier ? "_" + modifier : "");
-          const api = $data[machine];
-          const service = $data[machine + "_service"];
+          const key = _x_snake_case + (modifier ? "_" + modifier : "");
+          const api = $data[key];
+          const service = $data[key + "_service"];
           return { service, ...api };
         };
       },
