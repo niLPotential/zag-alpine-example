@@ -44,6 +44,9 @@ importers:
       '@zag-js/dom-query':
         specifier: 2.0.0-next.4
         version: 2.0.0-next.4
+      '@zag-js/listbox':
+        specifier: 2.0.0-next.4
+        version: 2.0.0-next.4
       '@zag-js/presence':
         specifier: 2.0.0-next.4
         version: 2.0.0-next.4
@@ -925,6 +928,9 @@ packages:
   '@zag-js/checkbox@2.0.0-next.4':
     resolution: {integrity: sha512-dMCtYTSW5M6rUsofXipZTsCCmvRDB/HRXhS4L2WvPS+NLCeLLhV6dKALHQGwZ1b7KHtYWLhdVE0nju8jcoO8IA==}
 
+  '@zag-js/collection@2.0.0-next.4':
+    resolution: {integrity: sha512-RuXNwK9m9sHBYXF++mtmYIlsjIJlCbz6gSLKkUXzATLVI7aXlzeRH5RmXFfjYW+fUfFmUWrLkh+Y3qA1mY5F+w==}
+
   '@zag-js/core@2.0.0-next.4':
     resolution: {integrity: sha512-h8AHt6pFc8M6V9ErE+6bqy9yTylr20U+2r46qHmuvZF3hCyCdb1p8pGUvGIVmbAA0YwEtQGVU4xr65Tyl+Xikg==}
 
@@ -946,6 +952,9 @@ packages:
 
   '@zag-js/focus-visible@2.0.0-next.4':
     resolution: {integrity: sha512-Mzgr9flka+PU4CWXsD5Zt8ETmtAGoKBr2nue2dz0aRT4fsIT2FgUjrZo86CdDxpzB4cv20zvFTN3+tnmhnQR3A==}
+
+  '@zag-js/listbox@2.0.0-next.4':
+    resolution: {integrity: sha512-297vNvvbl/i2E9fJd3+KTkr4dkGFROrfdKs4NUZKevYVmMIagPYb7ldIN/09+/+S+vhX18sRa5YW9QysypAGqw==}
 
   '@zag-js/live-region@2.0.0-next.4':
     resolution: {integrity: sha512-zqcoi8xWILjVJFc+jsQc18Ye1PsYDDMGOTkyQIsz0Cm8Bn8DBVbfpz220nLmSjl2A4whIHBR/YbEZUDZ1ZK9Yw==}
@@ -2364,6 +2373,10 @@ snapshots:
       '@zag-js/types': 2.0.0-next.4
       '@zag-js/utils': 2.0.0-next.4
 
+  '@zag-js/collection@2.0.0-next.4':
+    dependencies:
+      '@zag-js/utils': 2.0.0-next.4
+
   '@zag-js/core@2.0.0-next.4':
     dependencies:
       '@zag-js/dom-query': 2.0.0-next.4
@@ -2402,6 +2415,16 @@ snapshots:
   '@zag-js/focus-visible@2.0.0-next.4':
     dependencies:
       '@zag-js/dom-query': 2.0.0-next.4
+
+  '@zag-js/listbox@2.0.0-next.4':
+    dependencies:
+      '@zag-js/anatomy': 2.0.0-next.4
+      '@zag-js/collection': 2.0.0-next.4
+      '@zag-js/core': 2.0.0-next.4
+      '@zag-js/dom-query': 2.0.0-next.4
+      '@zag-js/focus-visible': 2.0.0-next.4
+      '@zag-js/types': 2.0.0-next.4
+      '@zag-js/utils': 2.0.0-next.4
 
   '@zag-js/live-region@2.0.0-next.4': {}
 
