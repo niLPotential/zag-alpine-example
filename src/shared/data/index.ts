@@ -1,7 +1,7 @@
 // import type { StepDetails } from "@zag-js/tour"
 // import type { HandlePlacement } from "@zag-js/image-cropper"
 
-// import { countryList } from "./country-list"
+import { countryList } from "./country-list";
 // export { paginationData } from "./pagination"
 // export { cascadeSelectData } from "./cascade-select"
 // export { listboxData, type ListboxOption } from "./listbox"
@@ -10,10 +10,10 @@
 // export * from "./marquee"
 export * from "./radio-group";
 
-// export const selectData = countryList.map((country) => ({
-// label: `${country.name} (${country.code})`,
-// value: country.code,
-// }))
+export const selectData = countryList.map((country) => ({
+  label: `${country.name} (${country.code})`,
+  value: country.code,
+}));
 
 export const accordionData = [
   { id: "home", label: "Home" },
