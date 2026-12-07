@@ -14,7 +14,7 @@ const { controls, viz, ...rest } = Astro.props;
 <div class="toolbar" x-data={`{active: ${viz ? 1 : !controls ? 1 : 0}}`} {...rest}>
   <nav>
     {controls && (
-      <button :data-active="active === 0" @click="active = 0">
+      <button x-bind:data-active="active === 0" x-on:click="active = 0">
         Controls
       </button>
     )}
@@ -24,7 +24,7 @@ const { controls, viz, ...rest } = Astro.props;
   </nav>
   <div>
     {controls && (
-      <div data-content :data-active="active === 0">
+      <div data-content x-bind:data-active="active === 0">
         <Controls config={controls} />
       </div>
     )}
