@@ -4,6 +4,13 @@ import Alpine from "alpinejs";
 import { useZagPlugin } from "~/lib";
 import { listboxData, selectData } from "~/shared";
 
+const items = [
+  { label: "React", value: "react" },
+  { label: "Vue", value: "vue" },
+  { label: "Solid", value: "solid" },
+];
+
+Alpine.magic("items", () => items);
 Alpine.magic("listboxData", () => listboxData);
 Alpine.magic("selectData", () => selectData);
 

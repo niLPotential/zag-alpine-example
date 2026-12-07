@@ -1,0 +1,50 @@
+---
+import Layout from "~/layouts/Layout.astro";
+
+import "~/styles/listbox.css";
+---
+
+<script src="~/scripts/listbox.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data="{value: ['react']}">
+    <main
+      class="listbox"
+      style={{ padding: "2rem" }}
+      x-listbox:collection="{
+        items: $items,
+        itemToValue: (item) => item.value,
+        itemToString: (item) => item.label,
+      }"
+      x-listbox="{
+        id: $id('listbox'),
+        collection,
+        value,
+        selectionMode: 'multiple',
+      }"
+    >
+      <div style={{ display: "flex", flexDirection: "column", gap: "1rem", maxWidth: "320px" }}>
+        <div style={{ fontSize: "0.875rem" }}>
+          <strong>Value (controlled, fixed):</strong> <span x-text="value.join(', ')"></span>
+        </div>
+        <div data-testid="selected-items" style={{ fontSize: "0.875rem" }}>
+          <strong>Selected items (from api):</strong>{" "}
+          <span x-text="$listbox().selectedItems.map((item) => item.label).join(', ')"></span>
+        </div>
+        <div x-listbox:root>
+          <label x-listbox:label>Select framework</label>
+          <div data-testid="listbox-content" x-listbox:content>
+            <ul x-listbox:list>
+              <template x-for="item in $items" :key="item.value">
+                <li :data-testid="item.value" x-listbox:item="{ item }">
+                  <span x-listbox:item-text="{ item }" x-text="item.label"></span>
+                  <span x-listbox:item-indicator="{ item }">✓</span>
+                </li>
+              </template>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</Layout>
