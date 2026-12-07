@@ -52,14 +52,14 @@ export function useZagPlugin<T extends MachineSchema>(
           },
         });
       } else if (value === "grid-collection") {
-        const evaluateGridCollection = evaluateLater(expression);
+        const evaluateCollection = evaluateLater(expression);
         Alpine.bind(el, {
           "x-data"() {
-            return { gridCollection: null };
+            return { collection: null };
           },
           "x-effect"() {
-            evaluateGridCollection((options) => {
-              (this as any).gridCollection = component.gridCollection?.(options);
+            evaluateCollection((options) => {
+              (this as any).collection = component.gridCollection?.(options);
             });
           },
         });

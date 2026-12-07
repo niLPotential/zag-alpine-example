@@ -1,0 +1,48 @@
+---
+import { Check } from "@lucide/astro";
+
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
+import Layout from "~/layouts/Layout.astro";
+import { getControlDefaults, listboxControls } from "~/shared";
+
+import "~/styles/listbox.css";
+---
+
+<script src="~/scripts/listbox.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data={JSON.stringify(getControlDefaults(listboxControls))}>
+    <main
+      class="listbox listbox-photos"
+      x-listbox:grid-collection="{items: $listboxData.photos, columnCount: 3}"
+      x-listbox={`{
+        collection,
+        id: $id('listbox'),
+        defaultValue: ['photo-43'],
+        ${Object.keys(listboxControls).join(",")},
+      }`}
+    >
+      <div x-listbox:root>
+        <label x-listbox:label>Cover photo</label>
+        <div x-listbox:content>
+          <ul x-listbox:list>
+            <template x-for="item in collection.items" :key="item.value">
+              <li x-listbox:item="{item, highlightOnHover: true}">
+                <img :src="item.src" alt="" loading="lazy" />
+                <span x-listbox:item-text="{ item }" x-text="item.label"></span>
+                <span x-listbox:item-indicator="{ item }">
+                  <Check stroke-width={3} />
+                </span>
+              </li>
+            </template>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <Toolbar controls={listboxControls} viz>
+      <StateVisualizer name="listbox" context={["value", "highlightedValue"]} />
+    </Toolbar>
+  </div>
+</Layout>
