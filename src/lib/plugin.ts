@@ -10,6 +10,8 @@ export function useZagPlugin<T extends MachineSchema>(
   component: {
     machine: Machine<T>;
     connect: (service: Service<T>, normalizeProps: NormalizeProps<PropTypes>) => any;
+    collection?: (options: any) => any;
+    gridCollection?: (options: any) => any;
   },
 ) {
   const _x_snake_case = "_x_" + name.replaceAll("-", "_");
@@ -35,6 +37,30 @@ export function useZagPlugin<T extends MachineSchema>(
           },
           "x-effect"() {
             (this as any)[key] = component.connect(machine.service, normalizeProps);
+          },
+        });
+      } else if (value === "collection") {
+        const evaluateCollection = evaluateLater(expression);
+        Alpine.bind(el, {
+          "x-data"() {
+            return { collection: null };
+          },
+          "x-effect"() {
+            evaluateCollection((options) => {
+              (this as any).collection = component.collection?.(options);
+            });
+          },
+        });
+      } else if (value === "grid-collection") {
+        const evaluateGridCollection = evaluateLater(expression);
+        Alpine.bind(el, {
+          "x-data"() {
+            return { gridCollection: null };
+          },
+          "x-effect"() {
+            evaluateGridCollection((options) => {
+              (this as any).gridCollection = component.gridCollection?.(options);
+            });
           },
         });
       } else {

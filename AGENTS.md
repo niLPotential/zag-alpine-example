@@ -103,6 +103,8 @@ import "~/styles/example-component.css";
   - React component `<Portal>` can be replaced with `<template x-teleport="body"><slot /></template>`
 - Components declared conditionally should use `<template x-if="condition"><slot /></template>`. For an else clause, use `<template x-if="! condition"><slot /></template>`.
 
+### Collections
+
 ### Data
 
 Handle as much data as possible in Astro.

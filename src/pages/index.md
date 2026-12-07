@@ -50,6 +50,8 @@ The following snippet shows a basic example.
 </div>
 ```
 
+## Collections
+
 ## Nesting components
 
 Internally, initializing a component with `x-example-component` adds the machine instance's service and api to the element's data scope.
