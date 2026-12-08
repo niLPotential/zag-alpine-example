@@ -248,4 +248,4 @@ export const countryList = [
   { code: "ZA", name: "South Africa" },
   { code: "ZM", name: "Zambia" },
   { code: "ZW", name: "Zimbabwe" },
-]
+];
