@@ -26,9 +26,9 @@ Alpine.plugin(useZagPlugin("example-component", component));
 ## Custom directives and magic
 
 The name passed to `useZagPlugin` earlier is used as custom directives.
-The custom directives alone do not initialzie Alpine, so `x-data` must be defined in some parent.
+The custom directives alone do not initialize Alpine, so `x-data` must be defined in some parent.
 To run a component instance, first define `x-example-component` with no value and initial props as its expression.
-Then to bind a DOM element as a component part, define `x-example-component:some-part`.
+Then bind a DOM element as a component part, by defining `x-example-component:some-part`.
 The value of custom directive should be kebab-case of the part's name.
 Props can be passed to a part as its expression.
 

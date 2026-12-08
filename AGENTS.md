@@ -47,13 +47,15 @@ The following are some common patterns while translating and how to handle them.
 
 - `~/scripts/*.ts` starts empty. Import the Zag machine, Alpine and `useZagPlugin`. Then register the plugin with a simple name.
 - Import `~/styles/example-component.css` in Astro frontmatter.
-- Add a script template with `src` as `~/scripts/*.ts` to the Astro page.
+- If icons are imported from `lucide-react`, replace it with `@lucide/astro`.
+- Add a script template with `src` as `~/scripts/example-component.ts` to the Astro page.
 - Page content should be wrapped in a `Layout` from `~/layouts/Layout.astro`.
 - `Layout` should contain a `div` element with class `pg-body` and `x-data` directive.
 - Inside `.pg-body` add `main` with directive `x-example-component`.
-- If the React page imports a `componentControls` from `@zag-js/shared`, the import should be moved to Astro frontmatter with source `~/shared`.
+- All imports from `@zag-js/shared` such as controls or data should be redirected to `~/shared` and moved to Astro frontmatter.
   - `componentControls` needs to be converted to an object with `getControlDefaults`, also imported from `~/shared`. Then call `JSON.stringify` to pass it as an expression for `x-data`.
   - `x-example-component` needs an expression with id and controls data. Call magic `$id` with the name to get the id. Controls data can be accessed by joining the keys from `componentControls` with a comma. Use string interpolation to pass it to `x-example-component` as its expression.
+  - Handling `componentData` is tricky. See [Data](#data)
 - Other general React to Astro conversions apply, such as `className` to `class`.
 
 Example snippet:
@@ -105,14 +107,51 @@ import "~/styles/example-component.css";
 
 ### Collections
 
+When the component uses a collection, declare a `x-example-component:collection` at `main` before the initializing directive `x-example-collection`.
+Its expression should mimic its React counterpart, but commonly the item field should have a magic as value.
+The collection data is often too large to be embedded directly in HTML, so import it in the client script and expose as an Alpine magic with the same name with the data variable.
+When using a grid collection, use directive `x-example-component:grid-collection` instead.
+For both regular and grid collections, the variable name in Alpine scope in `collection` and should be passed to initializer directive as such as props.
+
+```ts
+import { componentData } from "~/shared";
+
+Alpine.magic("componentData", () => componentData);
+```
+
+```html
+<div x-data>
+  <div
+    x-example-component:collection="{items: $componentData}"
+    x-example-component="{ collection }"
+  ></div>
+  <div
+    x-example-component:grid-collection="{items: $componentData}"
+    x-example-component="{ collection }"
+  ></div>
+</div>
+```
+
 ### Data
 
-Handle as much data as possible in Astro.
-Unless the data is referred to multiple times or accessed dynamically from the client, data is by default handled during template generation.
+Be aware of whether the data is used only during Astro template generation or required at the client.
+The client may need direct access to data when:
+
+- resetting to default after client state changed
+- a collection is too large to be embedded in HTML
+- data is referenced multiple times
+
+In such cases, import the data in the client script.
+Expose the data as custom magic with the same name as the data variable.
+Use `x-for` to generate items from Alpine scope.
+
+Unless the client side requires it, data should by default be handled during Astro template generation.
+Use for loops or mapping functions to generate items.
+Pass item specific values to Alpine expressions through string interpolation.
 
 For example, `~/pages/accordion/basic.astro` imports `accordionData` from `~/shared` in page frontmatter.
 Since the data is static, use a for loop in Astro templates to generate items.
-Use string interpolation to pass values such as `item.id` to Alpine expressions.
+`item.id` is passed to Alpine expressions through string interpolation.
 
 Simplified example snippet:
 
@@ -188,7 +227,6 @@ Alpine.magic("getRandomImage", () => () => images[Math.floor(Math.random() * ima
     <div class="controls">
       <button @click="src = $getRandomImage()">Change Image</button>
       <button @click="src = $broken">Broken Image</button>
-      <button @click="showImage = ! showImage">Toggle Image</button>
     </div>
   </main>
 </div>
