@@ -1,0 +1,45 @@
+---
+import { Eye, EyeOff } from "@lucide/astro";
+
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
+import Layout from "~/layouts/Layout.astro";
+import { getControlDefaults, passwordInputControls } from "~/shared";
+
+import "~/styles/password-input.css";
+---
+
+<script src="~/scripts/password-input.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data={JSON.stringify(getControlDefaults(passwordInputControls))}>
+    <main
+      class="password-input"
+      x-password-input={`{
+        id: $id('password-input'),
+        ${Object.keys(passwordInputControls).join(",")},
+      }`}
+    >
+      <div x-password-input:root>
+        <label x-password-input:label>Password</label>
+        <div x-password-input:control>
+          <input x-password-input:input />
+          <button x-password-input:visibility-trigger>
+            <span x-password-input:indicator>
+              <template x-if="$passwordInput().visible">
+                <Eye />
+              </template>
+              <template x-if="! $passwordInput().visible">
+                <EyeOff />
+              </template>
+            </span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <Toolbar controls={passwordInputControls}>
+      <StateVisualizer name="password-input" />
+    </Toolbar>
+  </div>
+</Layout>

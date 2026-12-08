@@ -47,6 +47,9 @@ importers:
       '@zag-js/listbox':
         specifier: 2.0.0-next.4
         version: 2.0.0-next.4
+      '@zag-js/password-input':
+        specifier: 2.0.0-next.4
+        version: 2.0.0-next.4
       '@zag-js/presence':
         specifier: 2.0.0-next.4
         version: 2.0.0-next.4
@@ -958,6 +961,9 @@ packages:
 
   '@zag-js/live-region@2.0.0-next.4':
     resolution: {integrity: sha512-zqcoi8xWILjVJFc+jsQc18Ye1PsYDDMGOTkyQIsz0Cm8Bn8DBVbfpz220nLmSjl2A4whIHBR/YbEZUDZ1ZK9Yw==}
+
+  '@zag-js/password-input@2.0.0-next.4':
+    resolution: {integrity: sha512-83xh+D7KIR2Q1CMjgAU8MQK0NBkCRmuZd0oWE2Pw1DCPMRoTDdVcZfvDuMGuE0rewWaLJNQ2QuVa8CNF/KkMew==}
 
   '@zag-js/presence@2.0.0-next.4':
     resolution: {integrity: sha512-o7WZHhBVS0i+bP2EnNfrC6RdMrtszu0hq4EPdEq5O+ur3HthJ8MzOb5wT+H6fkmVIcevxSjR9iIbvps1EXxBoA==}
@@ -2427,6 +2433,14 @@ snapshots:
       '@zag-js/utils': 2.0.0-next.4
 
   '@zag-js/live-region@2.0.0-next.4': {}
+
+  '@zag-js/password-input@2.0.0-next.4':
+    dependencies:
+      '@zag-js/anatomy': 2.0.0-next.4
+      '@zag-js/core': 2.0.0-next.4
+      '@zag-js/dom-query': 2.0.0-next.4
+      '@zag-js/types': 2.0.0-next.4
+      '@zag-js/utils': 2.0.0-next.4
 
   '@zag-js/presence@2.0.0-next.4':
     dependencies:
