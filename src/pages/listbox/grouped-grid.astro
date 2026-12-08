@@ -1,0 +1,54 @@
+---
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
+import Layout from "~/layouts/Layout.astro";
+import { getControlDefaults, listboxControls } from "~/shared";
+
+import "~/styles/listbox.css";
+---
+
+<script src="~/scripts/listbox.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data={JSON.stringify(getControlDefaults(listboxControls))}>
+    <main
+      class="listbox"
+      x-listbox:grid-collection="{
+        items: $groupedData,
+        columnCount: 2,
+        groupBy: (item) => item.type,
+      }"
+      x-listbox={`{
+        collection,
+        id: $id('listbox'),
+        ${Object.keys(listboxControls).join(",")},
+      }`}
+    >
+      <div x-listbox:root>
+        <label x-listbox:label>Label</label>
+        <div x-listbox:content>
+          <div x-listbox:list>
+            <template x-for="[type, items] in collection.group()" :key="type">
+              <div x-listbox:item-group="{id: type}" style={{ display: "contents" }}>
+                <div
+                  x-listbox:item-group-label="{htmlFor: type}"
+                  style={{ gridColumn: "1 / -1" }}
+                  x-text="type"
+                ></div>
+                <template x-for="item in items" :key="item.value">
+                  <div x-listbox:item="{ item }">
+                    <span x-listbox:item-text="{ item }" x-text="item.label"></span>
+                  </div>
+                </template>
+              </div>
+            </template>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <Toolbar controls={listboxControls} viz>
+      <StateVisualizer name="listbox" context={["highlightedValue"]} />
+    </Toolbar>
+  </div>
+</Layout>

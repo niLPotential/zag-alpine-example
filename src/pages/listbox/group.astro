@@ -1,0 +1,52 @@
+---
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
+import Layout from "~/layouts/Layout.astro";
+import { getControlDefaults, listboxControls } from "~/shared";
+
+import "~/styles/listbox.css";
+---
+
+<script src="~/scripts/listbox.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data={JSON.stringify(getControlDefaults(listboxControls))}>
+    <main
+      class="listbox"
+      x-listbox:collection="{
+        items: $listboxData.timezones,
+        groupBy: (item) => item.group ?? '',
+      }"
+      x-listbox={`{
+        collection,
+        id: $id('listbox'),
+        defaultValue: ['Europe/London'],
+        ${Object.keys(listboxControls).join(",")},
+      }`}
+    >
+      <div x-listbox:root>
+        <label x-listbox:label>Timezone</label>
+        <div x-listbox:content>
+          <div x-listbox:list>
+            <template x-for="[group,items] in collection.group()" :key="group">
+              <div x-listbox:item-group="{id: group}">
+                <div x-listbox:item-group-label="{htmlFor: group}" x-text="group"></div>
+                <template x-for="item in items" :key="item.value">
+                  <div x-listbox:item="{item, highlightOnHover: true}">
+                    <span x-listbox:item-text="{ item }" x-text="item.label"></span>
+                    <span class="listbox-item-description" x-text="item.description"></span>
+                    <span x-listbox:item-indicator="{ item }">✓</span>
+                  </div>
+                </template>
+              </div>
+            </template>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <Toolbar controls={listboxControls}>
+      <StateVisualizer name="listbox" context={["value", "highlightedValue"]} />
+    </Toolbar>
+  </div>
+</Layout>

@@ -2,7 +2,7 @@ import * as listbox from "@zag-js/listbox";
 import Alpine from "alpinejs";
 
 import { useZagPlugin } from "~/lib";
-import { listboxData, selectData } from "~/shared";
+import { groupedData, listboxData, selectData } from "~/shared";
 
 const items = [
   { label: "React", value: "react" },
@@ -11,6 +11,7 @@ const items = [
 ];
 
 Alpine.magic("items", () => items);
+Alpine.magic("groupedData", () => groupedData);
 Alpine.magic("listboxData", () => listboxData);
 Alpine.magic("selectData", () => selectData);
 
