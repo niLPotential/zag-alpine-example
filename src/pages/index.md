@@ -2,7 +2,7 @@
 
 Zag component machines can be used with Alpine through plugins.
 Each component's browser script registers the machine with the `useZagPlugin` helper.
-Then a machine can be initialized and bind its props to dom through custom `x-*` directives.
+Then a machine can be initialized and bind its props to DOM through custom `x-*` directives.
 To access the API within an Alpine expression, call a custom `$*` magic.
 
 The following explains how to add a fictitious Zag component `@zag-js/example-component`.
@@ -52,6 +52,20 @@ The following snippet shows a basic example.
 
 ## Collections
 
+Some Zag components require a collection to handle its items.
+In this example, these are handle by its own directive `x-example-component:collection`.
+Its expression is passed to the component's collection function like other custom directives.
+Then a `collection` variable is available in its scope, to be passed to the component's initializer as a prop.
+It is important that the collection directive is place before the initializer, to define a collection before it is referenced.
+When using grid collections, use `x-example-component:grid-collection`, although the variable name is still `collection`.
+
+```html
+<div x-data="{items: $items}">
+  <div x-listbox:collection="{ items }" x-listbox="{ collection }">Collection</div>
+  <div x-listbox:grid-collection="{ items }" x-listbox="{ collection }">Grid Collection</div>
+</div>
+```
+
 ## Nesting components
 
 Internally, initializing a component with `x-example-component` adds the machine instance's service and api to the element's data scope.
@@ -81,4 +95,13 @@ For magics, pass the modifier to the magic function.
   </div>
 ```
 
-## Multiple parts bound to same element
+## Single element bound to multiple instances
+
+When using multiple components, a single element may be bound as a part of different instances.
+In this case, duplicate attributes will be overwritten in the order a component is declared to Alpine as plugin,
+not the placement order of directives in the element.
+This quirk may have effect when Zag internally refers to DOM elements with id or attributes.
+
+For example, `/tabs/reorder` uses `dnd` and `tabs` components.
+Since a tabs trigger refers to sibling triggers by id, the id from tabs should be preserved.
+Therefore, the client script for tabs is imported after dnd to achieve this behavior.
