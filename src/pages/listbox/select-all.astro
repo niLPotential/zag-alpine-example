@@ -1,0 +1,83 @@
+---
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
+import Layout from "~/layouts/Layout.astro";
+import { listboxData } from "~/shared";
+
+import "~/styles/listbox.css";
+---
+
+<script src="~/scripts/listbox.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data>
+    <main
+      class="listbox"
+      x-listbox:collection="{items: $listboxData.notifications}"
+      x-listbox="{
+        collection,
+        id: $id('listbox'),
+        defaultValue: ['comments', 'mentions'],
+        selectionMode: 'multiple',
+      }"
+    >
+      <div x-listbox:root>
+        <label x-listbox:label>Email notifications</label>
+        <div x-listbox:content>
+          <div class="listbox-header">
+            <span
+              data-testid="value-text"
+              x-text="`${$listbox().value.length} of ${collection.size} selected`"
+            ></span>
+            <div>
+              <button
+                type="button"
+                @click="$listbox().selectAll()"
+                :disabled="$listbox().value.length === collection.size"
+              >
+                Select all
+              </button>
+              <button
+                type="button"
+                @click="$listbox().clearValue()"
+                :disabled="$listbox().value.length === 0"
+              >
+                Clear
+              </button>
+            </div>
+          </div>
+          <ul x-listbox:list>
+            <li x-listbox:select-all>
+              <span
+                class="listbox-item-body"
+                x-text="$listbox().getSelectAllState().checked ? 'Unselect all' : 'Select all'"
+              ></span>
+              <span
+                class="listbox-check"
+                aria-hidden
+                x-text="$listbox().getSelectAllState().checked
+                  ? '✓'
+                  : $listbox().getSelectAllState().indeterminate
+                    ? '–'
+                    : ''"
+              ></span>
+            </li>
+            {listboxData.notifications.map((item) => (
+              <li x-listbox:item={`{item: ${JSON.stringify(item)}, highlightOnHover: true}`}>
+                <div class="listbox-item-body">
+                  <span x-listbox:item-text={`{item: ${JSON.stringify(item)}}`}>{item.label}</span>
+                  <span class="listbox-item-description">{item.description}</span>
+                </div>
+                <span x-listbox:item-indicator={`{item: ${JSON.stringify(item)}}`}>✓</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <Toolbar viz>
+      <StateVisualizer name="listbox" context={["value", "highlightedValue"]} />
+    </Toolbar>
+  </div>
+</Layout>

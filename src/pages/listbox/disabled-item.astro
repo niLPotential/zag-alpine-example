@@ -1,0 +1,46 @@
+---
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
+import Layout from "~/layouts/Layout.astro";
+import { getControlDefaults, listboxControls, listboxData } from "~/shared";
+
+import "~/styles/listbox.css";
+---
+
+<script src="~/scripts/listbox.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data={JSON.stringify(getControlDefaults(listboxControls))}>
+    <main
+      class="listbox"
+      x-listbox:collection="{items: $listboxData.shippingMethods}"
+      x-listbox={`{
+        collection,
+        id: $id('listbox'),
+        defaultValue: ['standard'],
+        ${Object.keys(listboxControls).join(",")},
+      }`}
+    >
+      <div x-listbox:root>
+        <label x-listbox:label>Shipping method</label>
+        <div x-listbox:content>
+          <ul x-listbox:list>
+            {listboxData.shippingMethods.map((item) => (
+              <li x-listbox:item={`{item: ${JSON.stringify(item)}, highlightOnHover: true}`}>
+                <div class="listbox-item-body">
+                  <span x-listbox:item-text={`{item: ${JSON.stringify(item)}}`}>{item.label}</span>
+                  <span class="listbox-item-description">{item.description}</span>
+                </div>
+                <span x-listbox:item-indicator={`{item: ${JSON.stringify(item)}}`}>✓</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <Toolbar controls={listboxControls}>
+      <StateVisualizer name="listbox" context={["value", "highlightedValue"]} />
+    </Toolbar>
+  </div>
+</Layout>

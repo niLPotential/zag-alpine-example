@@ -1,0 +1,61 @@
+---
+import { Car, CookingPot, Coffee, Dumbbell, PawPrint, Snowflake, Waves, Wifi } from "@lucide/astro";
+
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
+import Layout from "~/layouts/Layout.astro";
+import { listboxData } from "~/shared";
+
+import "~/styles/listbox.css";
+
+const icons = {
+  wifi: Wifi,
+  parking: Car,
+  pool: Waves,
+  gym: Dumbbell,
+  breakfast: Coffee,
+  pets: PawPrint,
+  ac: Snowflake,
+  kitchen: CookingPot,
+};
+---
+
+<script src="~/scripts/listbox.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data>
+    <main
+      class="listbox listbox-tags"
+      x-listbox:collection="{items: $listboxData.amenities}"
+      x-listbox="{
+        collection,
+        id: $id('listbox'),
+        orientation: 'horizontal',
+        selectionMode: 'multiple',
+        defaultValue: ['wifi', 'breakfast'],
+      }"
+    >
+      <div x-listbox:root>
+        <label x-listbox:label>Amenities</label>
+        <div x-listbox:content>
+          <ul x-listbox:list>
+            {listboxData.amenities.map((item) => {
+              const Icon = icons[item.value as keyof typeof icons];
+              return (
+                <li x-listbox:item={`{item: ${JSON.stringify(item)}, highlightOnHover: true}`}>
+                  <Icon class="listbox-item-icon" aria-hidden />
+                  <span x-listbox:item-indicator={`{item : ${JSON.stringify(item)}}`}>✓</span>
+                  <span x-listbox:item-text={`{item: ${JSON.stringify(item)}}`}>{item.label}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <Toolbar viz>
+      <StateVisualizer name="listbox" context={["value", "highlightedValue"]} />
+    </Toolbar>
+  </div>
+</Layout>

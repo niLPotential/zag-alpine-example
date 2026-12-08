@@ -1,0 +1,52 @@
+---
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
+import Layout from "~/layouts/Layout.astro";
+import { listboxData } from "~/shared";
+
+import "~/styles/listbox.css";
+---
+
+<script src="~/scripts/listbox.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data>
+    <main
+      class="listbox listbox-segmented"
+      x-listbox:collection="{items: $listboxData.calendarViews}"
+      x-listbox="{
+        collection,
+        id: $id('listbox'),
+        defaultValue: ['week'],
+        orientation: 'horizontal',
+        selectionMode: 'single',
+        deselectable: false,
+        selectOnHighlight: true,
+      }"
+    >
+      <div class="listbox-stack">
+        <div x-listbox:root>
+          <label x-listbox:label>Calendar view</label>
+          <div x-listbox:content>
+            <ul x-listbox:list>
+              {listboxData.calendarViews.map((item) => (
+                <li x-listbox:item={`{item: ${JSON.stringify(item)}}`}>
+                  <span x-listbox:item-text={`{item: ${JSON.stringify(item)}}`}>{item.label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div
+          class="listbox-preview"
+          data-testid="preview"
+          x-text="`Showing the ${$listbox().valueAsString.toLowerCase()} view`"
+        ></div>
+      </div>
+    </main>
+
+    <Toolbar viz>
+      <StateVisualizer name="listbox" context={["value", "highlightedValue"]} />
+    </Toolbar>
+  </div>
+</Layout>
