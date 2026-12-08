@@ -52,11 +52,11 @@ The following snippet shows a basic example.
 
 ## Collections
 
-Some Zag components require a collection to handle its items.
-In this example, these are handle by its own directive `x-example-component:collection`.
+Some Zag components require a collection to handle their items.
+In this example, collections are handled by the `x-example-component:collection` directive.
 Its expression is passed to the component's collection function like other custom directives.
 Then a `collection` variable is available in its scope, to be passed to the component's initializer as a prop.
-It is important that the collection directive is place before the initializer, to define a collection before it is referenced.
+It is important that the collection directive is placed before the initializer, so the collection is defined before it is referenced.
 When using grid collections, use `x-example-component:grid-collection`, although the variable name is still `collection`.
 
 ```html
@@ -68,9 +68,9 @@ When using grid collections, use `x-example-component:grid-collection`, although
 
 ## Nesting components
 
-Internally, initializing a component with `x-example-component` adds the machine instance's service and api to the element's data scope.
-And parts and magic access them through calling `Alpine.$data(el)`.
-Therefore each part or magic will refer to the first instance through Alpine's scope.
+Internally, initializing a component with `x-example-component` adds the machine instance's service and API to the element's data scope.
+Parts and magics access them by calling `Alpine.$data(el)`.
+Therefore, each part or magic refers to the first instance in Alpine's scope.
 
 To use nested components explicitly, modifiers can be specified.
 The modifier is appended to the internal variable name of service and api.
@@ -98,9 +98,9 @@ For magics, pass the modifier to the magic function.
 ## Single element bound to multiple instances
 
 When using multiple components, a single element may be bound as a part of different instances.
-In this case, duplicate attributes will be overwritten in the order a component is declared to Alpine as plugin,
-not the placement order of directives in the element.
-This quirk may have effect when Zag internally refers to DOM elements with id or attributes.
+In this case, duplicate attributes will be overwritten in the order in which components are registered with Alpine as plugins,
+not in the order of the directives on the element.
+This quirk may affect how Zag internally refers to DOM elements by ID or attributes.
 
 For example, `/tabs/reorder` uses `dnd` and `tabs` components.
 Since a tabs trigger refers to sibling triggers by id, the id from tabs should be preserved.

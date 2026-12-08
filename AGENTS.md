@@ -6,24 +6,24 @@ While tests are included, as package version `2.0.0-next.4` is behind upstream c
 
 ## Project structure
 
-`~/lib/` contain an Alpine adapter for Zag.
-Its content resembles that of other frameworks (e.g. `@zag-js/react` or `@zag-js/vue`, etc.).
+`~/lib/` contains an Alpine adapter for Zag.
+Its content resembles that of other frameworks (e.g. `@zag-js/react` or `@zag-js/vue`).
 The only export is the `useZagPlugin` function, which should be used in every client script to register a Zag machine.
 
 These directories follow the [common structure](https://docs.astro.build/en/basics/project-structure/).
 
-- `./src/*` is replaced with a typescript path alias `~/*`.
-- `~/pages/` contain a `index.md` file and multiple component directories each with multiple `.astro` pages.
-- `~/scripts/` contain typescript files to be run in the client browser.
-- `~/styles/` contain css files to be imported in Astro frontmatter.
+- `./src/*` is mapped to the TypeScript path alias `~/*`.
+- `~/pages/` contains an `index.md` file and multiple component directories, each with multiple `.astro` pages.
+- `~/scripts/` contains TypeScript files to be run in the client browser.
+- `~/styles/` contains CSS files to be imported in Astro frontmatter.
 
 The other directories are specific to this project.
 These are necessary to present an interactive example and comply with e2e tests.
 
-- `~/components/` contain Astro components needed to interact with the example and visualize its state, alongside reused subcomponents.
-- `~/layouts/` contain a single `Layout.astro` file, which should be included in every page.
-- `~/shared/` is a modified copy of [`@zag-js/shared`](https://github.com/chakra-ui/zag/tree/v2/shared), which contain example data and control configs.
-- `./e2e/` contain playwright tests, but should be ignored by the agent.
+- `~/components/` contains Astro components needed to interact with the example and visualize its state, alongside reused subcomponents.
+- `~/layouts/` contains a single `Layout.astro` file, which should be included in every page.
+- `~/shared/` is a modified copy of [`@zag-js/shared`](https://github.com/chakra-ui/zag/tree/v2/shared), which contains example data and control configs.
+- `./e2e/` contains Playwright tests, which should be ignored by the agent.
 
 ## Adding Examples
 
@@ -34,8 +34,8 @@ Replace `example-component` with a real name, such as `checkbox` or `radio-group
 
 Command `pnpm copy-component example-component` copies related files to the given Zag component from a local clone of v2 branch.
 The agent's main job is to translate React `.tsx` files from the `next-ts` example into valid `.astro` files.
-The agent should only modify `~/pages/example-component/*.astro` and `~/scripts/example-component.ts`.
-`./e2e/` and `~/styles/` should remain untouched for compatability with other framework examples.
+The agent should only modify `~/pages/example-component/*.astro` and `~/scripts/example-component.ts` when adding an example.
+`./e2e/` and `~/styles/` should remain untouched for compatibility with other framework examples.
 
 ## Common patterns
 
@@ -96,22 +96,22 @@ import "~/styles/example-component.css";
 - Much markup from React examples can and should be reused.
 - Every element should have a one-on-one counterpart.
 - Elements with spread part attributes from `api.getSomePartProps()` should have a corresponding `x-example-component:some-part` directive.
-  - If `api.getSomePartProps` receives arguments, the same should be the expression for `x-example-component:some-part`.
+- If `api.getSomePartProps` receives arguments, pass those same arguments as the expression for `x-example-component:some-part`.
 - API calls should be replaced with magic `$exampleComponent()`.
 - When data in Alpine scope needs to be displayed, use `x-text` with string interpolation.
-- Keep all html tags unless it is a React component. When met with one, look for an Alpine implementation in `~/components/*.astro` or skip entirely and mark as TODO.
-  - `Toolbar` and accepts controls and viz props.
+- Keep all HTML tags unless the element is a React component. When you encounter one, look for an Alpine implementation in `~/components/*.astro`; otherwise, skip it and mark it as TODO.
+  - `Toolbar` accepts `controls` and `viz` props.
   - Instead of a `label` prop, `StateVisualizer` requires a `name` prop to specify which machine to look for. `modifier` is also optionally accepted. `omit` and `context` props are handled the same.
   - React component `<Portal>` can be replaced with `<template x-teleport="body"><slot /></template>`
 - Components declared conditionally should use `<template x-if="condition"><slot /></template>`. For an else clause, use `<template x-if="! condition"><slot /></template>`.
 
 ### Collections
 
-When the component uses a collection, declare a `x-example-component:collection` at `main` before the initializing directive `x-example-collection`.
+When the component uses a collection, declare `x-example-component:collection` on `main` before the initializing directive `x-example-component`.
 Its expression should mimic its React counterpart, but commonly the item field should have a magic as value.
-The collection data is often too large to be embedded directly in HTML, so import it in the client script and expose as an Alpine magic with the same name with the data variable.
+The collection data is often too large to be embedded directly in HTML, so import it in the client script and expose it as an Alpine magic with the same name as the data variable.
 When using a grid collection, use directive `x-example-component:grid-collection` instead.
-For both regular and grid collections, the variable name in Alpine scope in `collection` and should be passed to initializer directive as such as props.
+For both regular and grid collections, the variable name in Alpine scope is `collection`, and it should be passed to the initializer directive as a prop.
 
 ```ts
 import { componentData } from "~/shared";
@@ -184,8 +184,8 @@ Alpine.magic("tabsData", () => tabsData);
 <div
   x-data="{
     addedTabs: [],
-    get items() {
-      return [...$tabsData, this.addedTabs];
+   get items() {
+      return [...$tabsData, ...this.addedTabs];
     },
   }"
 >
