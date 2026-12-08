@@ -1,0 +1,42 @@
+---
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
+import Layout from "~/layouts/Layout.astro";
+import { getControlDefaults, progressControls } from "~/shared";
+
+import "~/styles/progress.css";
+---
+
+<script src="~/scripts/progress.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data={JSON.stringify(getControlDefaults(progressControls))}>
+    <main
+      class="progress"
+      x-data="{value: 40}"
+      x-progress={`{id: $id('progress'), value, ${Object.keys(progressControls).join(",")}}`}
+    >
+      <div class="vstack gap-4">
+        <div x-progress:root>
+          <span x-progress:label>Syncing</span>
+          <div class="progress-circle-wrap">
+            <svg x-progress:circle>
+              <circle x-progress:circle-track />
+              <circle x-progress:circle-range />
+            </svg>
+            <span x-progress:value-text x-text="$progress().percentAsString"></span>
+          </div>
+        </div>
+
+        <div class="hstack">
+          <button @click="value = ($progress().value ?? 0) - 20">Decrease</button>
+          <button @click="value = ($progress().value ?? 0) + 20">Increase</button>
+        </div>
+      </div>
+    </main>
+
+    <Toolbar controls={progressControls}>
+      <StateVisualizer name="progress" />
+    </Toolbar>
+  </div>
+</Layout>
