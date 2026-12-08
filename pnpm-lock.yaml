@@ -53,6 +53,9 @@ importers:
       '@zag-js/presence':
         specifier: 2.0.0-next.4
         version: 2.0.0-next.4
+      '@zag-js/progress':
+        specifier: 2.0.0-next.4
+        version: 2.0.0-next.4
       '@zag-js/radio-group':
         specifier: 2.0.0-next.4
         version: 2.0.0-next.4
@@ -967,6 +970,9 @@ packages:
 
   '@zag-js/presence@2.0.0-next.4':
     resolution: {integrity: sha512-o7WZHhBVS0i+bP2EnNfrC6RdMrtszu0hq4EPdEq5O+ur3HthJ8MzOb5wT+H6fkmVIcevxSjR9iIbvps1EXxBoA==}
+
+  '@zag-js/progress@2.0.0-next.4':
+    resolution: {integrity: sha512-5etSXIlLl9h9tneUcIhyvhzYb7O94ZpFXhFdKASn3iHmNrIOWw7RytUlKaeUGiT6mJrcrh7vxyNRHOc1UzCPkA==}
 
   '@zag-js/radio-group@2.0.0-next.4':
     resolution: {integrity: sha512-FbZM6TXZkda5iNoE4SapreRdKHnYHpSOon+iyBIehTQfiYgbrwcO1HMhYQSa3HDcg+Z2fOA3zWSL0GpNFvUDJg==}
@@ -2447,6 +2453,14 @@ snapshots:
       '@zag-js/core': 2.0.0-next.4
       '@zag-js/dom-query': 2.0.0-next.4
       '@zag-js/types': 2.0.0-next.4
+
+  '@zag-js/progress@2.0.0-next.4':
+    dependencies:
+      '@zag-js/anatomy': 2.0.0-next.4
+      '@zag-js/core': 2.0.0-next.4
+      '@zag-js/dom-query': 2.0.0-next.4
+      '@zag-js/types': 2.0.0-next.4
+      '@zag-js/utils': 2.0.0-next.4
 
   '@zag-js/radio-group@2.0.0-next.4':
     dependencies:

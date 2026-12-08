@@ -29,6 +29,7 @@
     "@zag-js/listbox": "2.0.0-next.4",
     "@zag-js/password-input": "2.0.0-next.4",
     "@zag-js/presence": "2.0.0-next.4",
+    "@zag-js/progress": "2.0.0-next.4",
     "@zag-js/radio-group": "2.0.0-next.4",
     "@zag-js/rating-group": "2.0.0-next.4",
     "@zag-js/tabs": "2.0.0-next.4",
