@@ -1,0 +1,122 @@
+---
+import { GripVertical } from "@lucide/astro";
+
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
+import Layout from "~/layouts/Layout.astro";
+
+import styles from "~/styles/dnd-grid.module.css";
+---
+
+<script src="~/scripts/dnd.ts"></script>
+
+<Layout>
+  <div
+    class="pg-body"
+    x-data="{
+      items: $gridItems,
+      placeholderStyle: null,
+    }"
+  >
+    <main
+      class={styles.main}
+      x-dnd="{
+        id: $id('dnd'),
+        columnCount: 3,
+        onDrop(details) {
+          items = $reorder(items, {...details, itemToValue: (i) => i.id});
+        },
+      }"
+      x-data="{
+        get draggedItem() {
+          return $dnd().dragSource ? items.find((item) => item.id === $dnd().dragSource) : null;
+        },
+        getInsertionIndex(items, dragValues, dropTarget, dropPlacement) {
+         if (dropPlacement === 'on') return null;
+
+        const dragSet = new Set(dragValues);
+        const remaining = items.filter((item) => !dragSet.has(item.id));
+        const targetIndex = remaining.findIndex((item) => item.id === dropTarget);
+        if (targetIndex === -1) return null;
+
+        return dropPlacement === 'after' ? targetIndex + 1 : targetIndex;
+        },
+        getGridSlotEl(gridEl, index) {
+          return Array.from(gridEl.querySelectorAll('[data-dnd-draggable]'))[index];
+        },
+      }"
+      x-effect="() => {
+        const api = $dnd();
+        const gridEl = $refs.grid;
+        if (!gridEl || !api.isDragging || !api.dropTarget || !api.dropPlacement) {
+          placeholderStyle = null;
+          return;
+        }
+
+        const insertionIndex = getInsertionIndex(
+          items,
+          api.dragValues,
+          api.dropTarget,
+          api.dropPlacement,
+        );
+        if (insertionIndex === null) {
+          placeholderStyle = null;
+          return;
+        }
+
+        const targetEl = getGridSlotEl(gridEl, insertionIndex);
+        if (!targetEl) return;
+
+        const gridRect = gridEl.getBoundingClientRect();
+        const targetRect = targetEl.getBoundingClientRect();
+        placeholderStyle = {
+          top: targetRect.top - gridRect.top,
+          left: targetRect.left - gridRect.left,
+          width: targetRect.width,
+          height: targetRect.height,
+        };
+      }"
+    >
+      <div x-dnd:root class={styles.root}>
+        <h3>Grid Layout (3 columns)</h3>
+        <div x-ref="grid" class={styles.grid}>
+          <template x-for="item in items" :key="item.id">
+            <div class={styles.item}>
+              <div
+                x-dnd:draggable="{value: item.id}"
+                x-dnd:drop-target="{value: item.id}"
+                class={styles.draggable}
+                :style="{'--item-color': item.color}"
+              >
+                <span x-dnd:drag-handle="{value: item.id}" class={styles.dragHandle}>
+                  <GripVertical size={14} />
+                </span>
+                <span x-text="item.label"></span>
+              </div>
+            </div>
+          </template>
+          <template x-if="placeholderStyle">
+            <div class={styles.placeholder} :style="placeholderStyle" />
+          </template>
+        </div>
+
+        <template x-if="$dnd().isDragging && draggedItem">
+          <div
+            x-dnd:drag-preview
+            class={styles.dragPreview}
+            :style="{'--item-color': draggedItem.color}"
+          >
+            <span class={styles.dragHandle}>
+              <GripVertical size={14} />
+            </span>
+            <span x-text="draggedItem.label"></span>
+          </div>
+        </template>
+      </div>
+    </main>
+
+    <Toolbar>
+      <StateVisualizer name="dnd" />
+    </Toolbar>
+  </div>
+</Layout>
