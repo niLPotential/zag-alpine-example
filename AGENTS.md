@@ -2,7 +2,7 @@
 
 This project is an example on how to use [Zag.js](https://zagjs.com/) UI components with [Alpine.js](https://alpinejs.dev/).
 The structure intentionally mirrors the [next-ts example](https://github.com/chakra-ui/zag/tree/v2/examples/next-ts).
-While tests are included, as package version `2.0.0-next.4` is behind upstream commits, many fail and thus should be ignored.
+While tests are included, as package version `2.0.0-next.5` is behind upstream commits, many fail and thus should be ignored.
 
 ## Project structure
 
