@@ -65,6 +65,9 @@ importers:
       '@zag-js/tabs':
         specifier: 2.0.0-next.6
         version: 2.0.0-next.6(@internationalized/date@3.12.4)
+      '@zag-js/testing':
+        specifier: 2.0.0-next.6
+        version: 2.0.0-next.6(@internationalized/date@3.12.4)(@playwright/test@1.66.0)(axe-core@4.14.1)
       '@zag-js/types':
         specifier: ^2.0.0-next.6
         version: 2.0.0-next.6
@@ -90,6 +93,9 @@ importers:
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
+      node:
+        specifier: runtime:26.15.0
+        version: runtime:26.15.0
       oxfmt:
         specifier: ^0.82.0
         version: 0.82.0
@@ -1069,6 +1075,20 @@ packages:
   '@zag-js/tabs@2.0.0-next.6':
     resolution: {integrity: sha512-U27wr4osN4/c2oiB6XN7WGWZNj/BIfX24Ejz3vn1+VELCAW/6QOuD14fK3U14b1V6zunsACqStPKCBnl3mzgdA==}
 
+  '@zag-js/testing@2.0.0-next.6':
+    resolution: {integrity: sha512-HR+Z73ZzTlaD2IWL6AEdG0Y/Jg1gfzryiahOhxf4YBaavcnoQcVkA8VQ29vO0uz0ycHieNvE6StblLly5h+zgw==}
+    peerDependencies:
+      '@playwright/test': '>=1.40.0'
+      axe-core: '>=4.0.0'
+      vitest: '>=3.0.0'
+    peerDependenciesMeta:
+      '@playwright/test':
+        optional: true
+      axe-core:
+        optional: true
+      vitest:
+        optional: true
+
   '@zag-js/types@2.0.0-next.6':
     resolution: {integrity: sha512-6ePXmZeRPd8LnNUPTfg7lLCvsK/5O/MCK1cU/97++uk5amMxuvL60sPyr+Mlw73qpKLXZvewKFh/fPuOr7naTg==}
 
@@ -1079,6 +1099,9 @@ packages:
     peerDependenciesMeta:
       '@internationalized/date':
         optional: true
+
+  '@zag-js/vanilla@2.0.0-next.6':
+    resolution: {integrity: sha512-v53taL4ai6B8fYRhrho0LzptMG9KPNxURv3xvay1MbHhPhAVkwBGrqheZkrKOFRl4aDvQUWgc1NS1IO6jDGTVQ==}
 
   ajv-draft-04@1.0.0:
     resolution: {integrity: sha512-mv00Te6nmYbRp5DCwclxtt7yV/joXJPGS7nM+97GdxvuttCOfgI3K4U25zboyeX0O+myI8ERluxQe5wljMmVIw==}
@@ -1525,6 +1548,138 @@ packages:
 
   node-mock-http@1.0.5:
     resolution: {integrity: sha512-KQyt/wLjG3TAc7DOUhpqWzgd4ERxR80JOlTK5VE5R1S12IaPVN5qkj4klBce9HPG1Njuup4Sb5bljaT34lIyjw==}
+
+  node@runtime:26.15.0:
+    resolution:
+      type: variations
+      variants:
+        - resolution:
+            archive: tarball
+            bin:
+              node: bin/node
+            integrity: sha256-LU4Gkh/r0e4TVq96a/sqVrJaGKZIqJ1gQebfvic4DMo=
+            type: binary
+            url: https://nodejs.org/download/release/v26.15.0/node-v26.15.0-aix-ppc64.tar.gz
+          targets:
+            - cpu: ppc64
+              os: aix
+        - resolution:
+            archive: tarball
+            bin:
+              node: bin/node
+            integrity: sha256-beYi3hCtG9ZqJdbV2c7wmq/JuZhaeeg9+g1S8Mk75AY=
+            type: binary
+            url: https://nodejs.org/download/release/v26.15.0/node-v26.15.0-darwin-arm64.tar.gz
+          targets:
+            - cpu: arm64
+              os: darwin
+        - resolution:
+            archive: tarball
+            bin:
+              node: bin/node
+            integrity: sha256-TLe7LUdX8hFZNZWI00CnffMcYFWvSUjgiR3pEEdPfwY=
+            type: binary
+            url: https://nodejs.org/download/release/v26.15.0/node-v26.15.0-darwin-x64.tar.gz
+          targets:
+            - cpu: x64
+              os: darwin
+        - resolution:
+            archive: tarball
+            bin:
+              node: bin/node
+            integrity: sha256-f+6DmyrE5fHtTPVsLkhLMX6cqOBreCn6ELpGWpglHmc=
+            type: binary
+            url: https://nodejs.org/download/release/v26.15.0/node-v26.15.0-linux-arm64.tar.gz
+          targets:
+            - cpu: arm64
+              os: linux
+        - resolution:
+            archive: tarball
+            bin:
+              node: bin/node
+            integrity: sha256-198gjx1DonnLzp6qnmOypXlFZALvJ/gIi2TYctXQQLw=
+            type: binary
+            url: https://nodejs.org/download/release/v26.15.0/node-v26.15.0-linux-ppc64le.tar.gz
+          targets:
+            - cpu: ppc64le
+              os: linux
+        - resolution:
+            archive: tarball
+            bin:
+              node: bin/node
+            integrity: sha256-GCuocbE0b8/d1D8JYRNUZMZpSGNmnYdvfoRjJWFsssQ=
+            type: binary
+            url: https://nodejs.org/download/release/v26.15.0/node-v26.15.0-linux-s390x.tar.gz
+          targets:
+            - cpu: s390x
+              os: linux
+        - resolution:
+            archive: tarball
+            bin:
+              node: bin/node
+            integrity: sha256-EYXA8MgeSuAPMHt4OyLWSxXp9rBIZm419NfBmYCO+CA=
+            type: binary
+            url: https://nodejs.org/download/release/v26.15.0/node-v26.15.0-linux-x64-musl.tar.gz
+          targets:
+            - cpu: x64
+              os: linux
+              libc: musl
+        - resolution:
+            archive: tarball
+            bin:
+              node: bin/node
+            integrity: sha256-pTH1wIFWgoUGyw2wKe8O1MRBFIKilhdjvLFAj/LbwMA=
+            type: binary
+            url: https://nodejs.org/download/release/v26.15.0/node-v26.15.0-linux-x64.tar.gz
+          targets:
+            - cpu: x64
+              os: linux
+        - resolution:
+            archive: zip
+            bin:
+              node: node.exe
+            integrity: sha256-vDFBlyUts1bZNvDj2cXm9/40QHadHjQ2CZTa6Zy98ys=
+            prefix: node-v26.15.0-win-arm64
+            type: binary
+            url: https://nodejs.org/download/release/v26.15.0/node-v26.15.0-win-arm64.zip
+          targets:
+            - cpu: arm64
+              os: win32
+        - resolution:
+            archive: zip
+            bin:
+              node: node.exe
+            integrity: sha256-h5QhpMT8THelXI4SrB4drbPE1KUiktidhqhTRoupf1M=
+            prefix: node-v26.15.0-win-x64
+            type: binary
+            url: https://nodejs.org/download/release/v26.15.0/node-v26.15.0-win-x64.zip
+          targets:
+            - cpu: x64
+              os: win32
+        - resolution:
+            archive: tarball
+            bin:
+              node: bin/node
+            integrity: sha256-BifWknLw9qXgOathgYhqWPthwqTwH3mIwEOTVREzAIw=
+            type: binary
+            url: https://unofficial-builds.nodejs.org/download/release/v26.15.0/node-v26.15.0-linux-arm64-musl.tar.gz
+          targets:
+            - cpu: arm64
+              os: linux
+              libc: musl
+        - resolution:
+            archive: tarball
+            bin:
+              node: bin/node
+            integrity: sha256-UzQB7aJdT1F9Zo0fk7xYbsoeEgyp1o+WZRj9QmjPo1I=
+            type: binary
+            url: https://unofficial-builds.nodejs.org/download/release/v26.15.0/node-v26.15.0-linux-x64-musl.tar.gz
+          targets:
+            - cpu: x64
+              os: linux
+              libc: musl
+    version: 26.15.0
+    hasBin: true
 
   normalize-path@3.0.0:
     resolution: {integrity: sha512-6eZs5Ls3WtCisHWp9S2GUy8dqkpGi4BVSz3GaqiE6ezub0512ESztXUwUB6C6IKbQkY2Pnb/mD4WYojCRwcwLA==}
@@ -2966,6 +3121,17 @@ snapshots:
     transitivePeerDependencies:
       - '@internationalized/date'
 
+  '@zag-js/testing@2.0.0-next.6(@internationalized/date@3.12.4)(@playwright/test@1.66.0)(axe-core@4.14.1)':
+    dependencies:
+      '@zag-js/core': 2.0.0-next.6(@internationalized/date@3.12.4)
+      '@zag-js/types': 2.0.0-next.6
+      '@zag-js/vanilla': 2.0.0-next.6(@internationalized/date@3.12.4)
+    optionalDependencies:
+      '@playwright/test': 1.66.0
+      axe-core: 4.14.1
+    transitivePeerDependencies:
+      - '@internationalized/date'
+
   '@zag-js/types@2.0.0-next.6':
     dependencies:
       csstype: 3.2.4
@@ -2973,6 +3139,14 @@ snapshots:
   '@zag-js/utils@2.0.0-next.6(@internationalized/date@3.12.4)':
     optionalDependencies:
       '@internationalized/date': 3.12.4
+
+  '@zag-js/vanilla@2.0.0-next.6(@internationalized/date@3.12.4)':
+    dependencies:
+      '@zag-js/core': 2.0.0-next.6(@internationalized/date@3.12.4)
+      '@zag-js/types': 2.0.0-next.6
+      '@zag-js/utils': 2.0.0-next.6(@internationalized/date@3.12.4)
+    transitivePeerDependencies:
+      - '@internationalized/date'
 
   ajv-draft-04@1.0.0(ajv@8.20.0):
     optionalDependencies:
@@ -3428,6 +3602,8 @@ snapshots:
   node-fetch-native@1.6.7: {}
 
   node-mock-http@1.0.5: {}
+
+  node@runtime:26.15.0: {}
 
   normalize-path@3.0.0: {}
 

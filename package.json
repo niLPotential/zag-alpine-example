@@ -33,6 +33,7 @@
     "@zag-js/radio-group": "2.0.0-next.6",
     "@zag-js/rating-group": "2.0.0-next.6",
     "@zag-js/tabs": "2.0.0-next.6",
+    "@zag-js/testing": "2.0.0-next.6",
     "@zag-js/types": "^2.0.0-next.6",
     "@zag-js/utils": "2.0.0-next.6",
     "alpinejs": "^3.17.6",
@@ -45,6 +46,13 @@
     "@types/node": "^26.6.12",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "26.15.0",
+      "onFail": "download"
+    }
   },
   "engines": {
     "node": ">=22.23.4"

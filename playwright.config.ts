@@ -12,7 +12,7 @@ import { defineConfig } from "@playwright/test";
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
-  testDir: "./e2e",
+  testDir: "./e2e/src",
   outputDir: "./e2e/results",
   testMatch: "*.e2e.ts",
   timeout: 15_000,
