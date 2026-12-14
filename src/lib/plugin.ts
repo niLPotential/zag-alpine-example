@@ -73,7 +73,13 @@ export function useZagPlugin<T extends MachineSchema>(
         const propsRef = Alpine.reactive({ value: {} as Record<string, any> });
         effect(() => {
           evaluateProps((props) => {
-            propsRef.value = (Alpine.$data(el) as any)[key][getPartProps](props);
+            const { style, ...other } = (Alpine.$data(el) as any)[key][getPartProps](props);
+            if (style) {
+              Object.entries(style).forEach(([key, value]) => {
+                el.style.setProperty(key, value as string);
+              });
+            }
+            propsRef.value = other;
           });
         });
 

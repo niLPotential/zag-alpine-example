@@ -18,16 +18,27 @@ const preserveKeys = new Set<string>(
   ),
 );
 
+function toAlpineStyle(style: Record<string, unknown>) {
+  const normalized: Record<string, unknown> = {};
+  for (const key in style) {
+    if (style[key] === undefined) continue;
+    const name = key.replace(/([A-Z])/g, "-$1").toLowerCase();
+    normalized[name] = style[key];
+  }
+
+  return normalized;
+}
+
 function toAlpineProp(key: string) {
   if (key in propMap) return propMap[key];
   if (preserveKeys.has(key)) return key;
   return key.toLowerCase();
 }
 
-export const normalizeProps = createNormalizer((props: Record<string, string>) => {
-  const normalized: Record<string, string> = {};
+export const normalizeProps = createNormalizer((props: Record<string, unknown>) => {
+  const normalized: Record<string, unknown> = {};
   for (const key in props) {
-    const value = props[key];
+    const value = key === "style" ? toAlpineStyle(props[key] as any) : props[key];
     normalized[toAlpineProp(key)] = value;
   }
   return normalized;
