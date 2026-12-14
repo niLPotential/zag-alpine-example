@@ -1,6 +1,5 @@
 ---
-import HalfStar from "~/components/HalfStar.svg";
-import Star from "~/components/Star.svg";
+import Star from "~/components/Star.astro";
 import StateVisualizer from "~/components/StateVisualizer.astro";
 import Toolbar from "~/components/Toolbar.astro";
 import Layout from "~/layouts/Layout.astro";
@@ -22,16 +21,8 @@ import "~/styles/rating-group.css";
           <label x-rating:label>Rate:</label>
           <div x-rating:control>
             <template x-for="index in $rating().items" :key="index">
-              <span
-                x-rating:item="{ index }"
-                x-data="{get state() { return  $rating().getItemState({ index })} }"
-              >
-                <template x-if="state.half">
-                  <HalfStar />
-                </template>
-                <template x-if="! state.half">
-                  <Star />
-                </template>
+              <span x-rating:item="{ index }">
+                <Star />
               </span>
             </template>
           </div>
