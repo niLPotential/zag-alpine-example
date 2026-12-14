@@ -17,7 +17,13 @@ import "~/styles/checkbox.css";
       class="checkbox"
       x-checkbox={`{ id: $id('checkbox'), ${Object.keys(checkboxControls).join(",")}}`}
     >
-      <form class="vstack gap-4">
+      <form
+        class="vstack gap-4"
+        @change="(e) => {
+          const result = $serializeForm(e.currentTarget);
+          console.log(result);
+        }"
+      >
         <label x-checkbox:root>
           <div x-checkbox:control>
             <span x-checkbox:indicator>

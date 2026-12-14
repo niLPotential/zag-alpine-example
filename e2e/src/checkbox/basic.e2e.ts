@@ -1,5 +1,5 @@
-import { expect, test, type Page } from "./_test";
-import { a11y, controls, part, testid } from "./_utils";
+import { expect, test, type Page } from "../../_test";
+import { a11y, controls, part, testid } from "../../_utils";
 
 const root = part("checkbox", "root");
 const label = part("checkbox", "label");

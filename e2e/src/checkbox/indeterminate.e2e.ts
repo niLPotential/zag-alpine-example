@@ -1,5 +1,5 @@
-import { expect, test } from "./_test";
-import { testid } from "./_utils";
+import { expect, test } from "../../_test";
+import { testid } from "../../_utils";
 
 test("should sync the native input when initially indeterminate", async ({ page }) => {
   await page.goto("/checkbox/indeterminate");

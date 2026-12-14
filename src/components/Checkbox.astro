@@ -1,0 +1,34 @@
+---
+import { Check, Minus } from "@lucide/astro";
+
+interface Props extends Record<string, string | undefined> {
+  label: string;
+  description?: string;
+  "data-testid"?: string;
+}
+
+const { label, description, "data-testid": testId, ...machineProps } = Astro.props;
+
+const props = Object.entries(machineProps).reduce(
+  (str, [key, value]) => str + ` ${key}: ${value},`,
+  "",
+);
+---
+
+<label x-checkbox={`{id: $id('checkbox'), ${props}}`} x-checkbox:root>
+  <div x-checkbox:control>
+    <span x-checkbox:indicator>
+      <template x-if="$checkbox().indeterminate">
+        <Minus />
+      </template>
+      <template x-if="! $checkbox().indeterminate">
+        <Check />
+      </template>
+    </span>
+  </div>
+  <span x-checkbox:label>
+    {label}
+    {description && <span class="checkbox-description">{description}</span>}
+  </span>
+  <input x-checkbox:hidden-input data-testid={testId} />
+</label>

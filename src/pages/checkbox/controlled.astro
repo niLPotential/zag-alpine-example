@@ -1,0 +1,31 @@
+---
+import Checkbox from "~/components/Checkbox.astro";
+import Layout from "~/layouts/Layout.astro";
+
+import "~/styles/checkbox.css";
+---
+
+<script src="~/scripts/checkbox.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data="{checked: false}">
+    <main class="checkbox">
+      <div class="vstack gap-4">
+        <Checkbox
+          label="Email me product updates"
+          description="State lives in the parent; the checkbox reports changes."
+          checked="checked"
+          onCheckedChange="(details) => {checked = (details.checked === true)}"
+          data-testid="hidden-input"
+        />
+
+        <div class="hstack">
+          <button type="button" @click="checked = ! checked">
+            Toggle from outside
+          </button>
+          <span class="checkbox-description" x-text="`checked: ${checked}`"></span>
+        </div>
+      </div>
+    </main>
+  </div>
+</Layout>
