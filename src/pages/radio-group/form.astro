@@ -29,8 +29,8 @@ import "~/styles/radio-group.css";
           @submit="(e) => {
             e.preventDefault();
             submitted = true;
-            const data = Object.fromEntries(new FormData(e.currentTarget));
-            output = 'contact' in data ? JSON.stringify(data, null, 2) : '';
+            const values = $serializeForm(e.currentTarget);
+            output = ('contact' in values ? JSON.stringify(values, null, 2) : '');
           }"
           @reset="() => {
             submitted = false;

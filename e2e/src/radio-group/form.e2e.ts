@@ -1,4 +1,4 @@
-import { expect, test } from "./_test";
+import { expect, test } from "../../_test";
 
 test.describe("radio-group form", () => {
   test.beforeEach(async ({ page }) => {

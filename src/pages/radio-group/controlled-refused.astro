@@ -1,0 +1,59 @@
+---
+import Layout from "~/layouts/Layout.astro";
+
+import "~/styles/radio-group.css";
+
+const plans = [
+  { value: "free", label: "Free" },
+  { value: "pro", label: "Pro" },
+  { value: "enterprise", label: "Enterprise" },
+];
+---
+
+<script src="~/scripts/radio-group.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data="{plan: 'free', output: 'null'}">
+    <main
+      x-radio="{
+        id: $id('radio'),
+        name: 'plan',
+        value: plan,
+        onValueChange: (details) => {
+          if (details.value !== 'enterprise') {
+            plan = details.value;
+          }
+        },
+      }"
+    >
+      <div class="radio-form">
+        <p class="hint">Enterprise needs a sales call, so picking it is refused.</p>
+        <form
+          @submit="(e) => {
+            e.preventDefault();
+            const params = new URLSearchParams($serializeForm(e.currentTarget));
+            output = (params.toString() || '(no fields sent)');
+          }"
+        >
+          <div x-radio:root>
+            <span x-radio:label>Plan</span>
+            {plans.map((item) => (
+              <label x-radio:item={`{value: '${item.value}'}`}>
+                <div x-radio:item-control={`{value: '${item.value}'}`} />
+                <span x-radio:item-text={`{value: '${item.value}'}`}>{item.label}</span>
+                <input x-radio:item-hidden-input={`{value: '${item.value}'}`} />
+              </label>
+            ))}
+          </div>
+          <div class="actions">
+            <button type="submit">Save plan</button>
+          </div>
+        </form>
+        <p class="hint" x-text="`play: ${plan}`"></p>
+        <template x-if="output">
+          <pre class="output" data-testid="form-output" x-text="output"></pre>
+        </template>
+      </div>
+    </main>
+  </div>
+</Layout>

@@ -19,8 +19,13 @@ import "~/styles/radio-group.css";
         ${Object.keys(radioControls).join(",")},
       }`}
     >
-      <form @change="(e) => { console.log(e) }">
-        <fieldset class="vstack gap-5" :disabled="false">
+      <form
+        @change="(e) => {
+          const result = $serializeForm(e.currentTarget);
+          console.log(result);
+        }"
+      >
+        <fieldset class="vstack gap-5" :disabled="false" 1>
           <div x-radio:root>
             <h3 x-radio:label>Fruits</h3>
             <div x-radio:indicator />
