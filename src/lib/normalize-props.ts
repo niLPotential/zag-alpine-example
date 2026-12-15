@@ -21,11 +21,9 @@ const preserveKeys = new Set<string>(
 function toAlpineStyle(style: Record<string, unknown>) {
   const normalized: Record<string, unknown> = {};
   for (const key in style) {
-    if (style[key] === undefined) continue;
     const name = key.replace(/([A-Z])/g, "-$1").toLowerCase();
-    normalized[name] = style[key];
+    normalized[name] = style[key] ?? null;
   }
-
   return normalized;
 }
 
