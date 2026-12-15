@@ -1,0 +1,67 @@
+---
+import { GripVertical } from "@lucide/astro";
+
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
+import Layout from "~/layouts/Layout.astro";
+
+import styles from "~/styles/dnd-list.module.css";
+---
+
+<script src="~/scripts/dnd.ts"></script>
+
+<Layout>
+  <div
+    class="pg-body"
+    x-data="{
+      items: Array.from({length: 30}, (_, i) => ({
+        id: String(i + 1),
+        label: `Item ${i + 1}`,
+      })),
+    }"
+  >
+    <main
+      class={styles.main}
+      x-dnd="{
+        id: $id('dnd'),
+        orientation: 'vertical',
+        scrollThreshold: 30,
+        onDrop(details) {
+          items = $reorder(items, {...details, itemToValue: (i) => i.id});
+        },
+      }"
+    >
+      <div x-dnd:root class={styles.root}>
+        <h3>Auto-Scroll (30 items in scrollable container)</h3>
+        <ul class={`${styles.items} ${styles.scrollList}`}>
+          <template x-for="item in items" :key="item.id">
+            <li class={styles.item}>
+              <div
+                x-dnd:drop-indicator="{value: item.id, placement: 'before'}"
+                class={styles.dropIndicator}
+              />
+              <div
+                x-dnd:draggable="{value: item.id}"
+                x-dnd:drop-target="{value: item.id}"
+                class={`${styles.draggable} ${styles.dropTarget}`}
+              >
+                <span x-dnd:drag-handle="{value: item.id}" class={styles.dragHandle}>
+                  <GripVertical size={14} />
+                </span>
+                <span x-text="item.label"></span>
+              </div>
+              <div
+                x-dnd:drop-indicator="{value: item.id, placement: 'after'}"
+                class={styles.dropIndicator}
+              />
+            </li>
+          </template>
+        </ul>
+      </div>
+    </main>
+
+    <Toolbar>
+      <StateVisualizer name="dnd" />
+    </Toolbar>
+  </div>
+</Layout>

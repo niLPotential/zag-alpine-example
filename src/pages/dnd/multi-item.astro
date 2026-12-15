@@ -1,0 +1,89 @@
+---
+import { GripVertical } from "@lucide/astro";
+
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
+import Layout from "~/layouts/Layout.astro";
+
+import styles from "~/styles/dnd-list.module.css";
+---
+
+<script src="~/scripts/dnd.ts"></script>
+
+<Layout>
+  <div
+    class="pg-body"
+    x-data="{
+      items: $listItems,
+      selectedIds: [],
+      get itemMap() {
+        return new Map(this.items.map((i) => [i.id, i]));
+      },
+    }"
+  >
+    <main
+      class={styles.main}
+      x-dnd="{
+        id: $id('dnd'),
+        orientation: 'vertical',
+        selectedValues: selectedIds,
+        getValueText: (value) => itemMap.get(value)?.label ?? value,
+        onDrop(details) {
+          items = $reorder(items, { ...details, source: details.values, itemToValue: (i) => i.id });
+          selectedIds = [];
+        },
+      }"
+    >
+      <div x-dnd:root class={styles.root}>
+        <h3>Multi-Item Drag</h3>
+        <p class={styles.helperText}>
+          Click items to select, then drag any selected item.
+          <template x-if="selectedIds.length > 0">
+            <strong x-text="`(${selectedIds.length} selected)`"></strong>
+          </template>
+        </p>
+        <ul class={styles.items}>
+          <template x-for="item in items" :key="item.id">
+            <li class={styles.item}>
+              <div
+                x-dnd:drop-indicator="{value: item.id, placement: 'before'}"
+                class={styles.dropIndicator}
+              />
+              <div
+                x-dnd:draggable="{value: item.id}"
+                x-dnd:drop-target="{value: item.id}"
+                class={`${styles.draggable} ${styles.dropTarget}`}
+                :data-selected="selectedIds.includes(item.id) ? '' : undefined"
+                @click="() => {
+                  selectedIds = (selectedIds.includes(item.id) ? selectedIds.filter((v) => v !== item.id) : [...selectedIds, item.id]);
+                }"
+              >
+                <span x-dnd:drag-handle="{value: item.id}" class={styles.dragHandle}>
+                  <GripVertical size={14} />
+                </span>
+                <span x-text="item.label"></span>
+              </div>
+              <div
+                x-dnd:drop-indicator="{value: item.id, placement: 'after'}"
+                class={styles.dropIndicator}
+              />
+            </li>
+            );
+          </template>
+        </ul>
+
+        <template x-if="$dnd().isDragging && $dnd().dragValues.length > 1">
+          <div
+            x-dnd:drag-preview
+            class={styles.dragPreview}
+            x-text="`${$dnd().dragValues.length} items`"
+          ></div>
+        </template>
+      </div>
+    </main>
+
+    <Toolbar>
+      <StateVisualizer name="dnd" />
+    </Toolbar>
+  </div>
+</Layout>

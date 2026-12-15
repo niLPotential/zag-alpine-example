@@ -1,0 +1,124 @@
+---
+import { GripVertical } from "@lucide/astro";
+
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
+import Layout from "~/layouts/Layout.astro";
+
+import styles from "~/styles/dnd-list.module.css";
+---
+
+<script src="~/scripts/dnd.ts"></script>
+
+<Layout>
+  <div
+    class="pg-body"
+    x-data="{
+      fruits: $fruitsData,
+      veggies: $veggiesData,
+      get itemMap() {
+        const map = new Map();
+        for (const i of this.fruits) map.set(i.id, i);
+        for (const i of this.veggies) map.set(i.id, i);
+        return map;
+      },
+      get fruitIds() {
+        return new Set(this.fruits.map((i) => i.id))
+      },
+    }"
+  >
+    <main
+      class={styles.main}
+      x-dnd="{
+        id: $id('dnd'),
+        orientation: 'vertical',
+        getValueText: (value) => itemMap.get(value)?.label ?? value,
+        onDrop({ source, target, placement }) {
+          if (placement === 'on') return;
+
+          const sourceItem = itemMap.get(source);
+          if (!sourceItem) return;
+
+          const fromFruits = fruitIds.has(source);
+          const toFruits = fruitIds.has(target);
+
+          if (fromFruits && toFruits) {
+            fruits = $reorder(fruits, { source, target, placement, itemToValue: (i) => i.id });
+          } else if (!fromFruits && !toFruits) {
+            veggies = $reorder(veggies, { source, target, placement, itemToValue: (i) => i.id });
+          } else if (fromFruits && !toFruits) {
+            fruits = fruits.filter((i) => i.id !== source);
+            veggies = $insertAt(veggies, target, placement, sourceItem);
+          } else {
+            veggies = veggies.filter((i) => i.id !== source);
+            fruits = $insertAt(fruits, target, placement, sourceItem);
+          }
+        },
+      }"
+    >
+      <div x-dnd:root class={styles.root}>
+        <h3>Multi-Container Transfer</h3>
+        <div class={styles.transferLayout}>
+          <div class={styles.transferColumn}>
+            <h4 x-text="`Fruits (${fruits.length})`"></h4>
+            <ul class={styles.transferList}>
+              <template x-for="item in fruits" :key="item.id">
+                <li class={styles.item}>
+                  <div
+                    x-dnd:drop-indicator="{value: item.id, placement: 'before'}"
+                    class={styles.dropIndicator}
+                  />
+                  <div
+                    x-dnd:draggable="{value: item.id}"
+                    x-dnd:drop-target="{value: item.id}"
+                    class={`${styles.draggable} ${styles.dropTarget}`}
+                  >
+                    <span x-dnd:drag-handle="{value: item.id}" class={styles.dragHandle}>
+                      <GripVertical size={14} />
+                    </span>
+                    <span x-text="item.label"></span>
+                  </div>
+                  <div
+                    x-dnd:drop-indicator="{value: item.id, placement: 'after'}"
+                    class={styles.dropIndicator}
+                  />
+                </li>
+              </template>
+            </ul>
+          </div>
+          <div class={styles.transferColumn}>
+            <h4 x-text="`Veggies (${veggies.length})`"></h4>
+            <ul class={styles.transferList}>
+              <template x-for="item in veggies" :key="item.id">
+                <li class={styles.item}>
+                  <div
+                    x-dnd:drop-indicator="{value: item.id, placement: 'before'}"
+                    class={styles.dropIndicator}
+                  />
+                  <div
+                    x-dnd:draggable="{value: item.id}"
+                    x-dnd:drop-target="{value: item.id}"
+                    class={`${styles.draggable} ${styles.dropTarget}`}
+                  >
+                    <span x-dnd:drag-handle="{value: item.id}" class={styles.dragHandle}>
+                      <GripVertical size={14} />
+                    </span>
+                    <span x-text="item.label"></span>
+                  </div>
+                  <div
+                    x-dnd:drop-indicator="{value: item.id, placement: 'after'}"
+                    class={styles.dropIndicator}
+                  />
+                </li>
+              </template>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <Toolbar>
+      <StateVisualizer name="dnd" />
+    </Toolbar>
+  </div>
+</Layout>
