@@ -28,7 +28,6 @@ import "~/styles/radio-group.css";
         <fieldset class="vstack gap-5" :disabled="false" 1>
           <div x-radio:root>
             <h3 x-radio:label>Fruits</h3>
-            <div x-radio:indicator />
             {radioData.map((opt) => (
               <label data-testid={`radio-${opt.id}`} x-radio:item={`{value: '${opt.id}'}`}>
                 <div
