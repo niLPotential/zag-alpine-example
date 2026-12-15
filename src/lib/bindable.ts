@@ -22,17 +22,17 @@ export function useBindable(Alpine: Alpine) {
         return (controlled() ? props().value : v.value) as T;
       },
       set(val: T | ((prev: T) => T)) {
-        queueMicrotask(() => {
-          const prev = controlled() ? props().value : v.value;
-          const next = isFunction(val) ? val(prev as T) : val;
-          if (props().debug) {
-            console.log(`[bindable > ${props().debug}] setValue`, { next, prev });
-          }
-          if (!controlled()) v.value = next;
-          if (!eq(next, prev)) {
+        const prev = controlled() ? props().value : v.value;
+        const next = isFunction(val) ? val(prev as T) : val;
+        if (props().debug) {
+          console.log(`[bindable > ${props().debug}] setValue`, { next, prev });
+        }
+        if (!controlled()) v.value = next;
+        if (!eq(next, prev)) {
+          queueMicrotask(() => {
             props().onChange?.(next, prev);
-          }
-        });
+          });
+        }
       },
       invoke(nextValue: T, prevValue: T) {
         props().onChange?.(nextValue, prevValue);
