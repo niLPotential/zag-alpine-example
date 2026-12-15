@@ -1,0 +1,30 @@
+---
+import Layout from "~/layouts/Layout.astro";
+
+import "~/styles/progress.css";
+---
+
+<script src="~/scripts/progress.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data>
+    <main class="progress">
+      <div class="vstack gap-8">
+        <div x-progress="{id: $id('progress'), value: null}" x-progress:root>
+          <span x-progress:label>Loading files</span>
+          <div x-progress:track>
+            <div x-progress:range />
+          </div>
+        </div>
+
+        <div x-progress="{id: $id('progress'), value: null}" x-progress:root>
+          <span x-progress:label>Connecting</span>
+          <svg x-progress:circle>
+            <circle x-progress:circle-track />
+            <circle x-progress:circle-range />
+          </svg>
+        </div>
+      </div>
+    </main>
+  </div>
+</Layout>

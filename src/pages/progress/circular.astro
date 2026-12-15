@@ -2,7 +2,6 @@
 import StateVisualizer from "~/components/StateVisualizer.astro";
 import Toolbar from "~/components/Toolbar.astro";
 import Layout from "~/layouts/Layout.astro";
-import { getControlDefaults, progressControls } from "~/shared";
 
 import "~/styles/progress.css";
 ---
@@ -10,12 +9,8 @@ import "~/styles/progress.css";
 <script src="~/scripts/progress.ts"></script>
 
 <Layout>
-  <div class="pg-body" x-data={JSON.stringify(getControlDefaults(progressControls))}>
-    <main
-      class="progress"
-      x-data="{value: 40}"
-      x-progress={`{id: $id('progress'), value, ${Object.keys(progressControls).join(",")}}`}
-    >
+  <div class="pg-body" x-data="{value: 40}">
+    <main class="progress" x-progress="{id: $id('progress'), value}">
       <div class="vstack gap-4">
         <div x-progress:root>
           <span x-progress:label>Syncing</span>
@@ -35,7 +30,7 @@ import "~/styles/progress.css";
       </div>
     </main>
 
-    <Toolbar controls={progressControls}>
+    <Toolbar>
       <StateVisualizer name="progress" />
     </Toolbar>
   </div>

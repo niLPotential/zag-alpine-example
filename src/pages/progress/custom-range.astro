@@ -1,0 +1,46 @@
+---
+import Layout from "~/layouts/Layout.astro";
+
+import "~/styles/progress.css";
+---
+
+<script src="~/scripts/progress.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data="{value: 10}">
+    <main
+      class="progress"
+      x-progress="{
+        id: $id('progress'),
+        min: -20,
+        max: 40,
+        value,
+        formatOptions: {style: 'unit', unit: 'celsius'},
+      }"
+    >
+      <div class="vstack gap-4">
+        <div x-progress:root>
+          <div class="progress-header">
+            <span x-progress:label>Temperature</span>
+            <span x-progress:value-text x-text="$progress().valueAsString"></span>
+          </div>
+          <div x-progress:track>
+            <div x-progress:range />
+          </div>
+        </div>
+
+        <div class="hstack">
+          <button @click="value = -30">Set -30</button>
+          <button @click="value = 25">Set 25</button>
+          <button @click="value = 50">Set 50</button>
+        </div>
+
+        <div x-progress.sync="{id: $id('progress'), value: 60}" x-progress:root.sync>
+          <div x-progress:track.sync aria-label="Syncing">
+            <div x-progress:range.sync />
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</Layout>
