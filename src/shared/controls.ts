@@ -85,25 +85,19 @@ export const autocompleteControls = defineControls({
 });
 
 export const editableControls = defineControls({
-  readOnly: { type: "boolean", defaultValue: false },
   disabled: { type: "boolean", defaultValue: false },
-  autoResize: { type: "boolean", defaultValue: false },
-  maxLength: { type: "number", defaultValue: 1000 },
-  submitMode: {
-    type: "select",
-    options: ["enter", "blur", "both", "none"] as const,
-    defaultValue: "both",
-  },
   activationMode: {
     type: "select",
-    options: ["focus", "dblclick", "click"] as const,
-    defaultValue: "focus",
+    options: ["click", "dblclick", "manual"] as const,
+    defaultValue: "click",
   },
 });
 
 export const menuControls = defineControls({
   closeOnSelect: { type: "boolean", defaultValue: true },
   loopFocus: { type: "boolean", defaultValue: false },
+  modal: { type: "boolean", defaultValue: false },
+  dismissable: { type: "boolean", defaultValue: true },
 });
 
 export const hoverCardControls = defineControls({
@@ -113,20 +107,22 @@ export const hoverCardControls = defineControls({
 
 export const numberFlowControls = defineControls({
   dir: { type: "select", options: ["ltr", "rtl"] as const, defaultValue: "ltr" },
-  trend: {
+  spinMode: {
     type: "select",
-    options: ["false", "true", "1", "-1"] as const,
-    defaultValue: "false",
-    transformValue(value) {
-      if (value === "true") return true;
-      if (value === "false") return false;
-      return Number(value);
-    },
+    options: ["auto", "shorter", "increasing", "decreasing", "continuous"] as const,
+    defaultValue: "auto",
   },
-  continuous: { type: "boolean", defaultValue: false },
-  respectMotionPreference: { type: "boolean", defaultValue: true },
-  live: { type: "boolean", defaultValue: false },
-  stagger: { type: "string", defaultValue: "25ms" },
+  "aria-live": {
+    type: "select",
+    options: ["off", "polite", "assertive"] as const,
+    defaultValue: "off",
+  },
+  spinTiming: {
+    type: "string",
+    label: "spinTiming.stagger",
+    defaultValue: "25ms",
+    transformValue: (stagger) => ({ stagger }),
+  },
 });
 
 export const tooltipControls = defineControls({
@@ -177,7 +173,7 @@ export const pinInputControls = defineControls({
   required: { type: "boolean", defaultValue: false },
   readOnly: { type: "boolean", defaultValue: false },
   disabled: { type: "boolean", defaultValue: false },
-  type: {
+  validationType: {
     type: "select",
     options: ["numeric", "alphanumeric", "alphabetic"] as const,
     defaultValue: "numeric",
@@ -186,7 +182,12 @@ export const pinInputControls = defineControls({
 
 export const popoverControls = defineControls({
   modal: { type: "boolean", defaultValue: false },
-  autoFocus: { type: "boolean", defaultValue: true },
+  initialFocusEl: {
+    type: "boolean",
+    label: "Auto focus",
+    defaultValue: true,
+    transformValue: (value) => (value ? undefined : false),
+  },
   closeOnEsc: { type: "boolean", defaultValue: true },
 });
 
@@ -204,6 +205,7 @@ export const radioControls = defineControls({
 export const segmentControls = defineControls({
   disabled: { type: "boolean", defaultValue: false },
   readOnly: { type: "boolean", defaultValue: false },
+  previewOnHover: { type: "boolean", defaultValue: false },
 });
 
 export const sliderControls = defineControls({
@@ -240,6 +242,7 @@ export const tabsControls = defineControls({
   },
   deselectable: { type: "boolean", defaultValue: false },
   loopFocus: { type: "boolean", defaultValue: true },
+  previewOnHover: { type: "boolean", defaultValue: false },
   dir: { type: "select", options: ["ltr", "rtl"] as const, defaultValue: "ltr" },
   orientation: {
     type: "select",
@@ -312,24 +315,10 @@ export const listboxControls = defineControls({
 export const gridListControls = defineControls({
   selectionMode: {
     type: "select",
-    options: ["none", "single", "multiple"] as const,
+    options: ["none", "single", "multiple", "extended"] as const,
     defaultValue: "multiple",
   },
-  selectionBehavior: {
-    type: "select",
-    options: ["toggle", "replace"] as const,
-    defaultValue: "toggle",
-  },
-  keyboardNavigationBehavior: {
-    type: "select",
-    options: ["arrow", "tab"] as const,
-    defaultValue: "arrow",
-  },
-  escapeKeyBehavior: {
-    type: "select",
-    options: ["clearSelection", "none"] as const,
-    defaultValue: "clearSelection",
-  },
+  disallowSelectAll: { type: "boolean", defaultValue: false },
   deselectable: { type: "boolean", defaultValue: true },
   disabled: { type: "boolean", defaultValue: false },
   loopFocus: { type: "boolean", defaultValue: false },
@@ -348,6 +337,12 @@ export const datePickerControls = defineControls({
     options: ["en-US", "en-GB", "fr-FR", "de-DE", "cs-CZ", "ja-JP", "mk-MK", "zh-CN"] as const,
     defaultValue: "en-US",
   },
+});
+
+export const datePickerRangeUnavailableControls = defineControls({
+  allowUnavailableInRange: { type: "boolean", defaultValue: false },
+  readOnly: { type: "boolean", defaultValue: false },
+  disabled: { type: "boolean", defaultValue: false },
 });
 
 export const dateInputControls = defineControls({
@@ -430,7 +425,7 @@ export const fileUploadControls = defineControls({
   minFileSize: { type: "number", defaultValue: 0 },
   maxFileSize: { type: "number", defaultValue: 5_000_000 },
   directory: { type: "boolean", defaultValue: false },
-  documentDropBehavior: {
+  pageDropBehavior: {
     type: "select",
     options: ["prevent", "accept", "allow"] as const,
     defaultValue: "prevent",
@@ -487,6 +482,7 @@ export const treeviewControls = defineControls({
     defaultValue: "single",
   },
   openOnClick: { type: "boolean", defaultValue: true },
+  typeahead: { type: "boolean", defaultValue: true },
 });
 
 export const clipboardControls = defineControls({
@@ -494,9 +490,9 @@ export const clipboardControls = defineControls({
 });
 
 export const tourControls = defineControls({
+  dir: { type: "select", options: ["ltr", "rtl"] as const, defaultValue: "ltr" },
   keyboardNavigation: { type: "boolean", defaultValue: true },
-  closeOnEsc: { type: "boolean", defaultValue: true },
-  closeOnInteractOutside: { type: "boolean", defaultValue: true },
+  dismissable: { type: "boolean", defaultValue: true },
   preventInteraction: { type: "boolean", defaultValue: true },
 });
 
@@ -515,6 +511,7 @@ export const signaturePadControls = defineControls({
   dir: { type: "select", options: ["ltr", "rtl"] as const, defaultValue: "ltr" },
   disabled: { type: "boolean", defaultValue: false },
   readOnly: { type: "boolean", defaultValue: false },
+  required: { type: "boolean", defaultValue: false },
   "drawing.size": { type: "number", defaultValue: 2 },
   "drawing.simulatePressure": { type: "boolean", defaultValue: true },
 });
@@ -523,6 +520,22 @@ export const qrCodeControls = defineControls({
   value: { type: "string", defaultValue: "https://chakra-ui.com/" },
   "encoding.ecc": { type: "select", options: ["L", "M", "Q", "H"] as const, defaultValue: "H" },
   "encoding.boostEcc": { type: "boolean", defaultValue: false },
+  "shape.pattern": {
+    type: "select",
+    options: ["square", "rounded", "circle"] as const,
+    defaultValue: "square",
+  },
+  "shape.finder": {
+    type: "select",
+    options: ["square", "rounded", "circle"] as const,
+    defaultValue: "square",
+  },
+  "shape.finderDot": {
+    type: "select",
+    options: ["square", "rounded", "circle"] as const,
+    defaultValue: "square",
+  },
+  excavate: { type: "boolean", defaultValue: false },
 });
 
 export const stepsControls = defineControls({
@@ -555,8 +568,8 @@ export const angleSliderControls = defineControls({
 
 export const navigationMenuControls = defineControls({
   dir: { type: "select", options: ["ltr", "rtl"] as const, defaultValue: "ltr" },
-  openDelay: { type: "number", defaultValue: 200 },
-  closeDelay: { type: "number", defaultValue: 300 },
+  openDelay: { type: "number", defaultValue: 50 },
+  closeDelay: { type: "number", defaultValue: 50 },
 });
 
 export const passwordInputControls = defineControls({
