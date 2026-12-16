@@ -1,0 +1,55 @@
+---
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
+import Layout from "~/layouts/Layout.astro";
+import { getControlDefaults, pinInputControls } from "~/shared";
+
+import "~/styles/pin-input.css";
+---
+
+<script src="~/scripts/pin-input.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data={JSON.stringify(getControlDefaults(pinInputControls))}>
+    <main
+      class="pin-input"
+      x-pin-input={`{
+        name: 'test',
+        id: $id('pin-input'),
+        count: 3,
+        ${Object.keys(pinInputControls).join(",")},
+      }`}
+    >
+      <form
+        class="vstack gap-4"
+        @submit="(e) => {
+          e.preventDefault();
+          const formData = $serializeForm(e.currentTarget);
+          console.log(formData);
+        }"
+      >
+        <div x-pin-input:root>
+          <label x-pin-input:label>Enter code:</label>
+          <div x-pin-input:control>
+            <template x-for="index in $pinInput().items" :key="index">
+              <input :data-testid="`input-${index + 1}`" x-pin-input:input="{ index }" />
+            </template>
+          </div>
+          <input x-pin-input:hidden-input />
+        </div>
+        <div class="hstack">
+          <button type="button" data-testid="clear-button" @click="$pinInput().clearValue()">
+            Clear
+          </button>
+          <button type="button" @click="$pinInput().focus()">
+            Focus
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <Toolbar controls={pinInputControls}>
+      <StateVisualizer name="pin-input" context={["value", "focusedIndex"]} />
+    </Toolbar>
+  </div>
+</Layout>

@@ -28,6 +28,7 @@
     "@zag-js/dom-query": "2.0.0-next.6",
     "@zag-js/listbox": "2.0.0-next.6",
     "@zag-js/password-input": "2.0.0-next.6",
+    "@zag-js/pin-input": "2.0.0-next.6",
     "@zag-js/presence": "2.0.0-next.6",
     "@zag-js/progress": "2.0.0-next.6",
     "@zag-js/radio-group": "2.0.0-next.6",

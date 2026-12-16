@@ -1,0 +1,71 @@
+---
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
+import Layout from "~/layouts/Layout.astro";
+
+import "~/styles/pin-input.css";
+---
+
+<script src="~/scripts/pin-input.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data="{rejected: false, output: ''}">
+    <main
+      x-pin-input="{
+        id: $id('pin-input'),
+        name: 'invite',
+        count: 6,
+        validationType: 'alphanumeric',
+        autoSubmit: true,
+        normalizeValue: (value) => value.toUpperCase(),
+        translations: { inputLabel: (index, length) => `Character ${index + 1} of ${length}` },
+        onValueChange() {
+          rejected = false;
+        },
+        onValueInvalid() {
+          rejected = true;
+        },
+      }"
+    >
+      <div class="pin-input-invite-code">
+        <form
+          @submit="(event) => {
+            event.preventDefault();
+            const values = $serializeForm(event.currentTarget);
+            setOutput(`invite=${values.invite ?? ''}`);
+          }"
+        >
+          <div x-pin-input:root>
+            <label x-pin-input:label>Invite code</label>
+            <div x-pin-input:control>
+              <template x-for="index in $pinInput().items" :key="index">
+                <div>
+                  <template x-if="index === 3">
+                    <span class="separator" aria-hidden="true">
+                      –
+                    </span>
+                  </template>
+                  <input x-pin-input:input="{ index }" />
+                </div>
+              </template>
+            </div>
+            <input x-pin-input:hidden-input />
+          </div>
+          <template x-if="rejected">
+            <p class="error" role="alert">
+              Use letters and numbers only
+            </p>
+          </template>
+          <button type="submit">Join team</button>
+        </form>
+        <template x-if="output">
+          <pre data-testid="form-output" x-text="output"></pre>
+        </template>
+      </div>
+    </main>
+
+    <Toolbar viz>
+      <StateVisualizer name="pin-input" context={["value", "focusedIndex"]} />
+    </Toolbar>
+  </div>
+</Layout>

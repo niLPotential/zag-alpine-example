@@ -50,6 +50,9 @@ importers:
       '@zag-js/password-input':
         specifier: 2.0.0-next.6
         version: 2.0.0-next.6(@internationalized/date@3.12.4)
+      '@zag-js/pin-input':
+        specifier: 2.0.0-next.6
+        version: 2.0.0-next.6(@internationalized/date@3.12.4)
       '@zag-js/presence':
         specifier: 2.0.0-next.6
         version: 2.0.0-next.6(@internationalized/date@3.12.4)
@@ -1163,6 +1166,9 @@ packages:
 
   '@zag-js/password-input@2.0.0-next.6':
     resolution: {integrity: sha512-ARYVuX2CNSSoKQ7khkjHwFfhle8b6H/N+qgRx5OXJjg2h4tsAJzYD1QH+pLHotTO1t/OXMVF1pIdoI8+4YtQMw==}
+
+  '@zag-js/pin-input@2.0.0-next.6':
+    resolution: {integrity: sha512-9ZocghyiIgShaYfl8ZdqSa1ivwX2qdvxu+tdMR1uwohyw26OGAO56kR9AArtV9Yt0sdnI9HUV/1qXvOkqsapSQ==}
 
   '@zag-js/presence@2.0.0-next.6':
     resolution: {integrity: sha512-vdxGG7DFc9XATou/9OmkGC8GKqYmbMr5Y4vEbkCgAegfYcAvLrmRsqODNcniiQuB3TzbDCp9koQ2S1XY8c4NwA==}
@@ -3225,6 +3231,16 @@ snapshots:
       - '@internationalized/date'
 
   '@zag-js/password-input@2.0.0-next.6(@internationalized/date@3.12.4)':
+    dependencies:
+      '@zag-js/anatomy': 2.0.0-next.6
+      '@zag-js/core': 2.0.0-next.6(@internationalized/date@3.12.4)
+      '@zag-js/dom-query': 2.0.0-next.6(@internationalized/date@3.12.4)
+      '@zag-js/types': 2.0.0-next.6
+      '@zag-js/utils': 2.0.0-next.6(@internationalized/date@3.12.4)
+    transitivePeerDependencies:
+      - '@internationalized/date'
+
+  '@zag-js/pin-input@2.0.0-next.6(@internationalized/date@3.12.4)':
     dependencies:
       '@zag-js/anatomy': 2.0.0-next.6
       '@zag-js/core': 2.0.0-next.6(@internationalized/date@3.12.4)
