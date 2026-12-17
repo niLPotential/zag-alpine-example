@@ -1,0 +1,17 @@
+---
+import EditableField from "~/components/EditableField.astro";
+import Layout from "~/layouts/Layout.astro";
+
+import "~/styles/editable.css";
+---
+
+<script src="~/scripts/editable.ts"></script>
+
+<Layout>
+  <div class="pg-body">
+    <main class="editable">
+      <EditableField name="no-digits" format="(value) => value.replace(/\d/g, '')" />
+      <EditableField name="uppercase" format="(value) => value.toUpperCase()" />
+    </main>
+  </div>
+</Layout>

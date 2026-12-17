@@ -26,6 +26,7 @@
     "@zag-js/date-input": "2.0.0-next.7",
     "@zag-js/dnd": "2.0.0-next.7",
     "@zag-js/dom-query": "2.0.0-next.7",
+    "@zag-js/editable": "2.0.0-next.7",
     "@zag-js/listbox": "2.0.0-next.7",
     "@zag-js/password-input": "2.0.0-next.7",
     "@zag-js/pin-input": "2.0.0-next.7",

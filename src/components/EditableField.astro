@@ -1,0 +1,24 @@
+---
+interface Props {
+  name: string;
+  format: string;
+}
+
+const { name, format } = Astro.props;
+---
+
+<div data-testid={name} x-data={`{value: 'abc', format: ${format}}`}>
+  <div
+    x-editable="{
+      id: $id('editable'),
+      getValueText: () => value,
+      onCommit(details) {
+        value = format(details.text);
+      },
+    }"
+  >
+    <input data-testid="input" x-editable:input aria-label={name} />
+    <span data-testid="preview" x-editable:preview x-text="value"></span>
+  </div>
+  <output data-testid="value" x-text="value"></output>
+</div>

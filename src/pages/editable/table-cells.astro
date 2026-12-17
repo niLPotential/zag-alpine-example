@@ -1,0 +1,71 @@
+---
+import Layout from "~/layouts/Layout.astro";
+
+import "~/styles/editable.css";
+---
+
+<script src="~/scripts/editable.ts"></script>
+
+<Layout>
+  <div
+    class="pg-body"
+    x-data="{
+      people: $initialPeople,
+      activity: [],
+      log(entry) {
+        $data.activity.unshift(entry);
+      },
+      nameOf(id) {
+        return $data.people.find((person) => person.id === id)?.name ?? '';
+      },
+    }"
+  >
+    <main
+      x-editable="{
+        id: $id('editable'),
+        activationMode: 'dblclick',
+        getValueText: nameOf,
+        validate: ({value, text}) =>
+          text.trim() !== '' &&
+          !people.some((person) => person.id !== value && person.name === text.trim()),
+        onCommit({ value, text }) {
+          log(`Renamed ${nameOf(value)} to ${text.trim()}`);
+          people = people.map((person) => (person.id === value ? { ...person, name: text.trim() } : person));
+        },
+        onCancel: ({ value }) => log(`Kept ${nameOf(value)}`),
+      }"
+    >
+      <div class="editable-table-cells">
+        <p class="hint">Double-click a name, or focus it and press Enter or F2, to rename it</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Team</th>
+            </tr>
+          </thead>
+          <tbody>
+            <template x-for="person in people" :key="person.id">
+              <tr>
+                <td>
+                  <template x-if="$editable().isEditing(person.id)">
+                    <input x-editable:input :aria-label="`Name of ${person.name}`" />
+                  </template>
+                  <template x-if="! $editable().isEditing(person.id)">
+                    <span x-editable:preview="{value: person.id}" x-text="person.name"></span>
+                  </template>
+                </td>
+                <td x-text="person.role"></td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+        <ol class="activity" aria-label="Activity" reversed>
+          <template x-for="(entry, index) in activity" :key="activity.length - index">
+            <li x-text="entry"></li>
+          </template>
+        </ol>
+      </div>
+    </main>
+  </div>
+</Layout>

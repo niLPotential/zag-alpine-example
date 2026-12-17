@@ -1,0 +1,59 @@
+---
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
+import Layout from "~/layouts/Layout.astro";
+import { editableControls, getControlDefaults } from "~/shared";
+
+import "~/styles/editable.css";
+---
+
+<script src="~/scripts/editable.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data={JSON.stringify(getControlDefaults(editableControls))}>
+    <main
+      class="editable"
+      x-data="{text: 'Hello World'}"
+      x-editable={`{
+        id: $id('editable'),
+        getValueText: () => text,
+        onInteractOutside(details) {
+          if (details.target instanceof Element && details.target.closest('.editable-actions')) {
+            details.preventDefault();
+          }
+        },
+        onCommit(details) {
+          text = details.text;
+        },
+        ${Object.keys(editableControls).join(",")},
+      }`}
+    >
+      <div>
+        <div>
+          <input data-testid="input" x-editable:input aria-label="Display name" />
+          <span data-testid="preview" x-editable:preview x-text="text"></span>
+        </div>
+        <div class="editable-actions">
+          <template x-if="! $editable().editing">
+            <button data-testid="edit-button" type="button" @click="$editable().edit()">
+              Edit
+            </button>
+          </template>
+          <template x-if="$editable().editing">
+            <div>
+              <button data-testid="save-button" type="button" @click="$editable().commit()">
+                Save
+              </button>
+              <button data-testid="cancel-button" type="button" @click="$editable().cancel()">
+                Cancel
+              </button>
+            </div>
+          </template>
+        </div>
+      </div>
+    </main>
+    <Toolbar controls={editableControls}>
+      <StateVisualizer name="editable" />
+    </Toolbar>
+  </div>
+</Layout>

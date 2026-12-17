@@ -1,0 +1,55 @@
+---
+import Layout from "~/layouts/Layout.astro";
+
+import "~/styles/editable.css";
+---
+
+<script src="~/scripts/editable.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data="{text: 'Hello World', editingValue: null}">
+    <main
+      class="editable"
+      x-editable="{
+        id: $id('editable'),
+        getValueText: () => text,
+        onInteractOutside(details) {
+          if (details.target instanceof Element && details.target.closest('.editable-actions')) {
+            details.preventDefault();
+          }
+        },
+        onCommit(details) {
+          text = details.text;
+        },
+        editingValue,
+        onEditingValueChange(details) {
+          editingValue = details.editingValue;
+        },
+      }"
+    >
+      <div>
+        <div>
+          <input data-testid="input" x-editable:input />
+          <span data-testid="preview" x-editable:preview x-text="text"></span>
+        </div>
+        <div class="editable-actions">
+          <template x-if="! $editable().editing">
+            <button data-testid="edit-button" type="button" @click="$editable().edit()">
+              Edit
+            </button>
+          </template>
+          <template x-if="$editable().editing">
+            <div>
+              <button data-testid="save-button" type="button" @click="$editable().commit()">
+                Save
+              </button>
+              <button data-testid="cancel-button" type="button" @click="$editable().cancel()">
+                Cancel
+              </button>
+            </div>
+          </template>
+        </div>
+      </div>
+    </main>
+  </div>
+</Layout>

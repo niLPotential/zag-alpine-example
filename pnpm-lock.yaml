@@ -44,6 +44,9 @@ importers:
       '@zag-js/dom-query':
         specifier: 2.0.0-next.7
         version: 2.0.0-next.7(@internationalized/date@3.12.4)
+      '@zag-js/editable':
+        specifier: 2.0.0-next.7
+        version: 2.0.0-next.7(@internationalized/date@3.12.4)
       '@zag-js/listbox':
         specifier: 2.0.0-next.7
         version: 2.0.0-next.7(@internationalized/date@3.12.4)
@@ -1160,6 +1163,9 @@ packages:
 
   '@zag-js/dom-query@2.0.0-next.7':
     resolution: {integrity: sha512-66TKj4Wem34skR338d1Th7Izg+lr93hNUNn+XMKNuOqxDgqkxJA+mAHFeAdSBY78lvKSZFzCB5oljfL0mtFujA==}
+
+  '@zag-js/editable@2.0.0-next.7':
+    resolution: {integrity: sha512-x6ldm5ifLkYcTO+zvk+5B/cZNYkW8T7UGvbh71Z7pa2WjFimENdfUpOCOm+DhmI4m6p+iEcSbNB0FtM7Zv3gCQ==}
 
   '@zag-js/listbox@2.0.0-next.7':
     resolution: {integrity: sha512-9Y6Nhi4QwcQvGrTe4lNtVOQDMbbknFO1IZalG5M6Ran2Ie4LXPfGPXBUoS6ca/0qvpXVCtFE5NmIyDrFA60KWA==}
@@ -3217,6 +3223,16 @@ snapshots:
 
   '@zag-js/dom-query@2.0.0-next.7(@internationalized/date@3.12.4)':
     dependencies:
+      '@zag-js/types': 2.0.0-next.7
+      '@zag-js/utils': 2.0.0-next.7(@internationalized/date@3.12.4)
+    transitivePeerDependencies:
+      - '@internationalized/date'
+
+  '@zag-js/editable@2.0.0-next.7(@internationalized/date@3.12.4)':
+    dependencies:
+      '@zag-js/anatomy': 2.0.0-next.7
+      '@zag-js/core': 2.0.0-next.7(@internationalized/date@3.12.4)
+      '@zag-js/dom-query': 2.0.0-next.7(@internationalized/date@3.12.4)
       '@zag-js/types': 2.0.0-next.7
       '@zag-js/utils': 2.0.0-next.7(@internationalized/date@3.12.4)
     transitivePeerDependencies:
