@@ -58,7 +58,14 @@ const keys = Object.keys(config).sort(
         return (
           <div class="text">
             <label for={label}>{label}</label>
-            <input data-testid={key} id={label} type="number" min={min} max={max} x-model={key} />
+            <input
+              data-testid={key}
+              id={label}
+              type="number"
+              min={min}
+              max={max}
+              x-model.number={key}
+            />
           </div>
         );
       case "date":
