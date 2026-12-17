@@ -1,0 +1,47 @@
+---
+import Layout from "~/layouts/Layout.astro";
+
+import "~/styles/splitter.css";
+---
+
+<script src="~/scripts/splitter.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data="layouts">
+    <main
+      class="splitter"
+      x-splitter="{
+        id: $id('splitter'),
+        panels,
+        defaultSize: saved[layout],
+        onResizeEnd({ size }) {
+          layouts.set({ ...layouts.get(), [layout]: size })
+        },
+      }"
+    >
+      <pre x-text="JSON.stringify($splitter().getSizes())"></pre>
+      <button
+        @click="showInspector = ! showInspector"
+        x-text="showInspector ? 'Hide Inspector' : 'Show Inspector'"
+      ></button>
+
+      <div x-splitter:root>
+        <div x-splitter:panel="{id: 'nav'}">
+          <p>Nav</p>
+        </div>
+        <div x-splitter:resize-trigger="{id: 'nav:content'}" />
+        <div x-splitter:panel="{id: 'content'}">
+          <p>Content</p>
+        </div>
+        <template x-if="showInspector">
+          <div x-splitter:resize-trigger="{id: 'content:inspector'}" />
+        </template>
+        <template x-if="showInspector">
+          <div x-splitter:panel="{id: 'inspector'}">
+            <p>Inspector</p>
+          </div>
+        </template>
+      </div>
+    </main>
+  </div>
+</Layout>
