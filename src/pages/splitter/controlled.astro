@@ -1,0 +1,49 @@
+---
+import Layout from "~/layouts/Layout.astro";
+
+import "~/styles/splitter.css";
+---
+
+<script src="~/scripts/splitter.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data="{size: [25, 50, 25]}">
+    <main
+      class="splitter"
+      x-splitter="{
+        id: $id('splitter'),
+        panels: [
+          { id: 'left', minSize: 15 },
+          { id: 'center', minSize: 20 },
+          { id: 'right', minSize: 15 },
+        ],
+        size,
+        onResize(details) {
+          size = details.size;
+        },
+      }"
+    >
+      <pre x-text="JSON.stringify(size)"></pre>
+      <div style={{ display: "flex", gap: 8, marginBottom: 8 }}>
+        <button @click="size = [25, 50, 25]">Reset</button>
+        <button @click="size = [50, 25, 25]">Left wide</button>
+        <button @click="size = [25, 25, 50]">Right wide</button>
+        <button @click="size = [15, 70, 15]">Center wide</button>
+      </div>
+
+      <div x-splitter:root>
+        <div x-splitter:panel="{id: 'left'}">
+          <p>Left</p>
+        </div>
+        <div x-splitter:resize-trigger="{id: 'left:center'}" />
+        <div x-splitter:panel="{id: 'center'}">
+          <p>Center</p>
+        </div>
+        <div x-splitter:resize-trigger="{id: 'center:right'}" />
+        <div x-splitter:panel="{id: 'right'}">
+          <p>Right</p>
+        </div>
+      </div>
+    </main>
+  </div>
+</Layout>

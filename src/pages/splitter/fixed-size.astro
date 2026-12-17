@@ -1,0 +1,49 @@
+---
+import Layout from "~/layouts/Layout.astro";
+
+import "~/styles/splitter.css";
+---
+
+<script src="~/scripts/splitter.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data>
+    <main
+      class="splitter"
+      x-splitter="{
+        id: $id('splitter'),
+        defaultSize: [50, 50],
+        panels: [
+          { id: 'left', minSize: 20 },
+          { id: 'right', minSize: 20 },
+        ],
+      }"
+    >
+      <pre x-text="JSON.stringify($splitter().getSizes())"></pre>
+      <div x-splitter:root>
+        <div x-splitter:panel="{id: 'left'}">
+          <p>Left</p>
+        </div>
+        <div x-splitter:resize-trigger="{id: 'left'}" />
+        <div
+          style={{
+            flex: "0 0 180px",
+            width: "180px",
+            display: "grid",
+            placeItems: "center",
+            overflow: "auto",
+            background: "#334155",
+            color: "white",
+            padding: "16px",
+          }}
+        >
+          Fixed sized element
+        </div>
+        <div x-spllitter:resize-trigger="{id: 'right'}" />
+        <div x-spllitter:panel="{id: 'right'}">
+          <p>Right</p>
+        </div>
+      </div>
+    </main>
+  </div>
+</Layout>

@@ -71,6 +71,9 @@ importers:
       '@zag-js/slider':
         specifier: 2.0.0-next.7
         version: 2.0.0-next.7(@internationalized/date@3.12.4)
+      '@zag-js/splitter':
+        specifier: 2.0.0-next.7
+        version: 2.0.0-next.7(@internationalized/date@3.12.4)
       '@zag-js/tabs':
         specifier: 2.0.0-next.7
         version: 2.0.0-next.7(@internationalized/date@3.12.4)
@@ -1193,6 +1196,9 @@ packages:
 
   '@zag-js/slider@2.0.0-next.7':
     resolution: {integrity: sha512-Vd/rhNkUBk5TL+dy//xW8whCAqfRy+sIt4wckCVFDp8zQEFU77CEOOT7gkM/INpyP9TzaxCd8HT29Qu1CSG8hQ==}
+
+  '@zag-js/splitter@2.0.0-next.7':
+    resolution: {integrity: sha512-oznUOx3dbf09WHKUlSGDwkE9Mb4BtKAwqqVVq3rXgooPtUEtgY0DltRUEicg9Sn6jdgw7AKqGL5o01UXA2H/yQ==}
 
   '@zag-js/tabs@2.0.0-next.7':
     resolution: {integrity: sha512-AG/UugBQUD0qoJ1qPDJ1dTygCoZaQvryz0ot8B5bcSYX+ray8QG3RbSVs3FCa37yzo2IU6nJDz/gSVQ4oNNnXQ==}
@@ -3314,6 +3320,16 @@ snapshots:
       - '@internationalized/date'
 
   '@zag-js/slider@2.0.0-next.7(@internationalized/date@3.12.4)':
+    dependencies:
+      '@zag-js/anatomy': 2.0.0-next.7
+      '@zag-js/core': 2.0.0-next.7(@internationalized/date@3.12.4)
+      '@zag-js/dom-query': 2.0.0-next.7(@internationalized/date@3.12.4)
+      '@zag-js/types': 2.0.0-next.7
+      '@zag-js/utils': 2.0.0-next.7(@internationalized/date@3.12.4)
+    transitivePeerDependencies:
+      - '@internationalized/date'
+
+  '@zag-js/splitter@2.0.0-next.7(@internationalized/date@3.12.4)':
     dependencies:
       '@zag-js/anatomy': 2.0.0-next.7
       '@zag-js/core': 2.0.0-next.7(@internationalized/date@3.12.4)

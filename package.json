@@ -35,6 +35,7 @@
     "@zag-js/radio-group": "2.0.0-next.7",
     "@zag-js/rating-group": "2.0.0-next.7",
     "@zag-js/slider": "2.0.0-next.7",
+    "@zag-js/splitter": "2.0.0-next.7",
     "@zag-js/tabs": "2.0.0-next.7",
     "@zag-js/testing": "2.0.0-next.7",
     "@zag-js/types": "^2.0.0-next.7",

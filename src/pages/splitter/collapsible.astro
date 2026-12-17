@@ -1,0 +1,47 @@
+---
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
+import Layout from "~/layouts/Layout.astro";
+import { getControlDefaults, splitterControls } from "~/shared";
+
+import "~/styles/splitter.css";
+---
+
+<script src="~/scripts/splitter.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data={JSON.stringify(getControlDefaults(splitterControls))}>
+    <main
+      class="splitter"
+      x-splitter={`{
+        id: $id('splitter'),
+        panels: [
+          { id: 'a', collapsible: true, collapsedSize: 5, minSize: 10, maxSize: 20 },
+          { id: 'b', minSize: 50 },
+        ],
+        defaultSize: [15, 85],
+        onCollapse: (details) => {
+          console.log('onCollapse', details);
+        },
+        onExpand: (details) => {
+          console.log('onExpand', details);
+        },
+        ${Object.keys(splitterControls).join(",")},
+      }`}
+    >
+      <div x-splitter:root>
+        <div x-splitter:panel="{id: 'a'}">
+          <p>A</p>
+        </div>
+        <div x-splitter:resize-trigger="{id: 'a:b'}" />
+        <div x-splitter:panel="{id: 'b'}">
+          <p>B</p>
+        </div>
+      </div>
+    </main>
+
+    <Toolbar controls={splitterControls}>
+      <StateVisualizer name="splitter" />
+    </Toolbar>
+  </div>
+</Layout>

@@ -1,0 +1,56 @@
+---
+import Layout from "~/layouts/Layout.astro";
+
+import "~/styles/splitter.css";
+---
+
+<script src="~/scripts/splitter.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data="{hideLeft: false, hideRight: false}">
+    <main
+      class="splitter"
+      x-splitter="{
+        id: $id('splitter'),
+        get panels() {
+          return [
+            !hideLeft && { id: 'left', minSize: 20 },
+            { id: 'center', minSize: 30 },
+            !hideRight && { id: 'right', minSize: 20 },
+          ].filter(Boolean);
+        },
+      }"
+    >
+      <pre x-text="JSON.stringify($splitter().getSizes())"></pre>
+      <button @click="hideLeft = ! hideLeft" x-text="hideLeft ? 'Show Left' : 'Hide Left'"></button>
+      <button
+        @click="hideRight = ! hideRight"
+        x-text="hideRight ? 'Show Right' : 'Hide Right'"
+      ></button>
+
+      <div x-splitter:root>
+        <template x-if="! hideLeft">
+          <div x-splitter:panel="{id: 'left'}">
+            <p>Left</p>
+          </div>
+        </template>
+        <template x-if="! hideLeft">
+          <div x-splitter:resize-trigger="{id: 'left:center'}" />
+        </template>
+
+        <div x-splitter:panel="{id: 'center'}">
+          <p>Center</p>
+        </div>
+
+        <template x-if="! hideRight">
+          <div x-splitter:resize-trigger="{id: 'center:right'}" />
+        </template>
+        <template x-if="! hideRight">
+          <div x-splitter:panel="{id: 'right'}">
+            <p>Right</p>
+          </div>
+        </template>
+      </div>
+    </main>
+  </div>
+</Layout>

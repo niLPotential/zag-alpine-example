@@ -1,0 +1,95 @@
+---
+import Layout from "~/layouts/Layout.astro";
+
+import "~/styles/splitter.css";
+---
+
+<script src="~/scripts/splitter.ts"></script>
+
+<Layout>
+  <div
+    class="pg-body"
+    x-data="{
+      disabled: false,
+      lockA: false,
+      disableAll: false,
+      resizeCount: 0,
+      resizeEnd: [],
+      collapseLog: [],
+    }"
+  >
+    <main
+      class="splitter"
+      x-splitter="{
+        id: $id('splitter'),
+        defaultSize: [25, 50, 25],
+        disabled: disableAll,
+        panels: [
+          { id: 'a', collapsible: true, collapsedSize: 5, minSize: 10, maxSize: 40, disabled: lockA },
+          { id: 'b', minSize: 20 },
+          { id: 'c', minSize: 20 },
+        ],
+        onResize() {
+          resizeCount++;
+        },
+        onResizeEnd({ size }) {
+          resizeEnd.push(size.map(Math.round).join('/'));
+        },
+        onCollapse({ panelId }) {
+          collapseLog.push(`collapse:${panelId}`);
+        },
+        onExpand({ panelId }){
+          collapseLog.push(`expand:${panelId}`);
+        },
+      }"
+    >
+      <div class="controls">
+        <button @click="$splitter().collapsePanel('a')">Collapse A</button>
+        <button @click="$splitter().expandPanel('a')">Expand A</button>
+        <button
+          @click="disabled = ! disabled"
+          x-text="(disabled ? 'Enable' : 'Disable') + ' second handle'"
+        ></button>
+        <button @click="$splitter().resizePanel('a', '200px')">Resize A to 200px</button>
+        <button @click="lockA = ! lockA" x-text="(lockA ? 'Unlock' : 'Lock') + ' A'"></button>
+        <button
+          @click="disableAll = ! disableAll"
+          x-text="(disableAll ? 'Enable' : 'Disable') + ' splitter'"
+        ></button>
+      </div>
+
+      <div x-splitter:root>
+        <div x-splitter:panel="{id: 'a'}">
+          <p>A</p>
+        </div>
+        <div x-splitter:resize-trigger="{id: 'a:b'}" />
+        <div x-splitter:panel="{id: 'b'}">
+          <p>B</p>
+        </div>
+        <div x-splitter:resize-trigger="{id: 'b:c', disabled}" />
+        <div x-splitter:panel="{id: 'c'}">
+          <p>C</p>
+        </div>
+      </div>
+
+      <p>
+        Sizes:
+        <output
+          aria-label="Sizes"
+          x-text="$splitter().getSizes().map(Math.round).join('/')"
+        ></output>
+      </p>
+      <p>
+        onResize calls: <output aria-label="Resize count" x-text="resizeCount"></output>
+      </p>
+      <p>
+        onResizeEnd:
+        <output aria-label="Resize end reports" x-text="resizeEnd.join(',') || '-'"></output>
+      </p>
+      <p>
+        onCollapse / onExpand:
+        <output aria-label="Collapse reports" x-text="collapseLog.join(',') || '-'"></output>
+      </p>
+    </main>
+  </div>
+</Layout>
