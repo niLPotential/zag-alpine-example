@@ -21,7 +21,18 @@ import "~/styles/radio-group.css";
       },
     }"
   >
-    <main x-radio="{id: $id('radio'), name: 'contact', defaultValue: null, required: true, invalid, onValueChange(details) {value = details.value}}">
+    <main
+      x-radio="{
+        id: $id('radio'),
+        name: 'contact',
+        defaultValue: null,
+        required: true,
+        invalid,
+        onValueChange(details) {
+          value = details.value;
+        },
+      }"
+    >
       <div class="radio-form">
         <p class="hint">Save without choosing to see the invalid state, then pick one.</p>
         <form
