@@ -24,7 +24,7 @@ import "~/styles/splitter.css";
         <div x-splitter:panel="{id: 'left'}">
           <p>Left</p>
         </div>
-        <div x-splitter:resize-trigger="{id: 'left'}" />
+        <div x-splitter:resize-trigger="{id: 'left:'}" />
         <div
           style={{
             flex: "0 0 180px",
@@ -39,8 +39,8 @@ import "~/styles/splitter.css";
         >
           Fixed sized element
         </div>
-        <div x-spllitter:resize-trigger="{id: 'right'}" />
-        <div x-spllitter:panel="{id: 'right'}">
+        <div x-splitter:resize-trigger="{id: ':right'}" />
+        <div x-splitter:panel="{id: 'right'}">
           <p>Right</p>
         </div>
       </div>
