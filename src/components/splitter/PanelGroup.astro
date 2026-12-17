@@ -1,0 +1,7 @@
+---
+const props = Astro.props;
+---
+
+<div x-splitter={`{...${JSON.stringify(props)}, id: $id('splitter'), registry}`} x-splitter:root>
+  <slot />
+</div>
