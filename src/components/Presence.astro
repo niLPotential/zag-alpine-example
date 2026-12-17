@@ -42,7 +42,7 @@ const { hidden, lazyMount, skipAnimationOnMount, unmountOnExit, ...rest } = Astr
     x-init="$presence().setNode($el)"
     data-scope="presence"
     :data-state="($presence().skip && skipAnimationOnMount)
-      ? undefined
+      ? null
       : present
         ? 'open'
         : 'closed'"
