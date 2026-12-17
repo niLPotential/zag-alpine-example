@@ -1,0 +1,42 @@
+---
+import StateVisualizer from "~/components/StateVisualizer.astro";
+import Toolbar from "~/components/Toolbar.astro";
+import Layout from "~/layouts/Layout.astro";
+import { getControlDefaults, sliderControls } from "~/shared";
+
+import "~/styles/slider.css";
+---
+
+<script src="~/scripts/slider.ts"></script>
+
+<Layout>
+  <div class="pg-body" x-data={JSON.stringify(getControlDefaults(sliderControls))}>
+    <main
+      x-slider={`{
+        id: $id('slider'),
+        name: 'quantity',
+        defaultValue: [20, 60],
+        thumbSize: 20,
+        ${Object.keys(sliderControls).join(",")},
+      }`}
+    >
+      <div x-slider:root>
+        <label x-slider:label>Quantity</label>
+        <output x-slider:value-text x-text="$slider().value.join(' \u2013 ')"></output>
+        <div x-slider:control>
+          <div x-slider:track>
+            <div x-slider:range />
+          </div>
+          <template x-for="(_, index) in $slider().value" :key="index">
+            <div x-slider:thumb="{ index }">
+              <input x-slider:hidden-input="{ index }" />
+            </div>
+          </template>
+        </div>
+      </div>
+    </main>
+    <Toolbar controls={sliderControls}>
+      <StateVisualizer name="slider" />
+    </Toolbar>
+  </div>
+</Layout>
