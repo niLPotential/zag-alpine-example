@@ -29,9 +29,7 @@ export function useBindable(Alpine: Alpine) {
         }
         if (!controlled()) v.value = next;
         if (!eq(next, prev)) {
-          queueMicrotask(() => {
-            props().onChange?.(next, prev);
-          });
+          props().onChange?.(next, prev);
         }
       },
       invoke(nextValue: T, prevValue: T) {
