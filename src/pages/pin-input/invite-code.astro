@@ -32,7 +32,7 @@ import "~/styles/pin-input.css";
           @submit="(event) => {
             event.preventDefault();
             const values = $serializeForm(event.currentTarget);
-            setOutput(`invite=${values.invite ?? ''}`);
+            output = `invite=${values.invite ?? ''}`;
           }"
         >
           <div x-pin-input:root>
