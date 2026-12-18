@@ -89,11 +89,9 @@ export function useZagPlugin<T extends MachineSchema>(
             Object.keys(propsRef.value).map((key) =>
               key === "children"
                 ? ["x-html", () => propsRef.value["children"]]
-                : key === "hidden"
-                  ? ["x-show", () => !propsRef.value["hidden"]]
-                  : key.startsWith("on")
-                    ? ["@" + key.substring(2), (...args: any[]) => propsRef.value[key]?.(...args)]
-                    : [":" + key, () => propsRef.value[key]],
+                : key.startsWith("on")
+                  ? ["@" + key.substring(2), (...args: any[]) => propsRef.value[key]?.(...args)]
+                  : [":" + key, () => propsRef.value[key]],
             ),
           ),
         );
