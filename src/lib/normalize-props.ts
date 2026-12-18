@@ -9,7 +9,6 @@ const propMap: Record<string, string> = {
   className: "class",
   defaultValue: "value",
   defaultChecked: "checked",
-  children: " x-html",
 };
 
 const preserveKeys = new Set<string>(
