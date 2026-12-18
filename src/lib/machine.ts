@@ -57,15 +57,22 @@ export function useMachine<T extends MachineSchema>(
   };
 
   const propsRef = Alpine.reactive({ value: {} as T["props"] });
-  Alpine.effect(() => {
-    evaluateProps((props) => {
-      propsRef.value =
-        machine.props?.({
-          props: compact(props),
-          scope: scopeRef.value,
-        }) ?? props;
+  const updateProps = (props: Partial<T["props"]>) => {
+    propsRef.value =
+      machine.props?.({
+        props: compact(props),
+        scope: scopeRef.value,
+      }) ?? props;
+  };
+  // Alpine.watch does not initialize value
+  evaluateProps(updateProps);
+  Alpine.watch(() => {
+    let props: Partial<T["props"]> = {};
+    evaluateProps((value) => {
+      props = value;
     });
-  });
+    return props;
+  }, updateProps);
 
   const prop: PropFn<T> = (key: any) => propsRef.value?.[key];
 
