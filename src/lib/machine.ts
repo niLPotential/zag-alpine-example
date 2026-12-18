@@ -314,10 +314,9 @@ export function useMachine<T extends MachineSchema>(
 
   const send = (event: any) => {
     const key = event.replaces;
-    if (!key) return processEvent(event);
     const token = replaceTracker.claim(key);
     queueMicrotask(() => {
-      if (replaceTracker.isReplaced(key, token)) return;
+      if (key && token && replaceTracker.isReplaced(key, token)) return;
       processEvent(event);
     });
   };
