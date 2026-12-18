@@ -46,7 +46,7 @@ const { hidden, lazyMount, skipAnimationOnMount, unmountOnExit, ...rest } = Astr
       : present
         ? 'open'
         : 'closed'"
-    :hidden="! $presence().present"
+    x-show="$presence().present"
   >
     <slot />
   </div>

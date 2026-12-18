@@ -162,6 +162,10 @@
 }
 
 @keyframes tabs-panel-out {
+  from {
+    display: flex;
+  }
+
   to {
     opacity: 0;
     transform: translateX(calc(var(--slide) * -1));
