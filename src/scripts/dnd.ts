@@ -9,9 +9,18 @@ const listItems = [
   { id: "3", label: "Cherry", emoji: "🍒" },
   { id: "4", label: "Date", emoji: "🌴" },
   { id: "5", label: "Elderberry", emoji: "🫐" },
-  // { id: "6", label: "Fig", emoji: "" },
 ];
 Alpine.magic("listItems", () => listItems);
+
+const multiItems = [
+  { id: "1", label: "Apple" },
+  { id: "2", label: "Banana" },
+  { id: "3", label: "Cherry" },
+  { id: "4", label: "Date" },
+  { id: "5", label: "Elderberry" },
+  { id: "6", label: "Fig" },
+];
+Alpine.magic("multiItems", () => multiItems);
 
 const gridItems = Array.from({ length: 9 }, (_, i) => ({
   id: String(i + 1),
